@@ -79,6 +79,13 @@
         <button type="button" onclick="closeSubmitModal()" class="text-stone-500 hover:text-stone-900 text-xl">✕</button>
       </div>
 
+      <div id="submitLoginNotice" class="hidden p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3 mb-4">
+        <p class="text-sm text-amber-950 font-medium">নতুন লেখা জমা দিতে আগে জিমেইল দিয়ে লগইন করুন।</p>
+        <a href="profile.html" class="inline-block px-5 py-2.5 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900">
+            লগইন পেজে যান →
+        </a>
+        </div>
+      
       <form id="submissionForm" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">লেখকের নাম</label>
@@ -121,80 +128,139 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/app.js"></script>
 
-  <script>
-    const CATEGORIES = ['সব', 'কবিতা', 'উপন্যাস', 'ছোট গল্প', 'অণু গল্প', 'অণু কবিতা', 'ভ্রমণ কাহিনী', 'প্রবন্ধ'];
-    const params = new URLSearchParams(window.location.search);
-    let activeCategory = CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'সব';
+<script>
+  const CATEGORIES = ['সব', 'কবিতা', 'উপন্যাস', 'ছোট গল্প', 'অণু গল্প', 'অণু কবিতা', 'ভ্রমণ কাহিনী', 'প্রবন্ধ'];
+  const params = new URLSearchParams(window.location.search);
+  let activeCategory = CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'সব';
+  let currentSession = null;
 
-    function openSubmitModal() {
-      const m = document.getElementById('submitModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+  function getClient() {
+    if (typeof db !== 'undefined' && db) return db;
+    if (window.db) return window.db;
+    if (window.supabaseClient) return window.supabaseClient;
+    return null;
+  }
+
+  function ensureLoginNotice(form) {
+    let notice = document.getElementById('submitLoginNotice');
+    if (!notice && form && form.parentNode) {
+      notice = document.createElement('div');
+      notice.id = 'submitLoginNotice';
+      notice.className = 'hidden p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3 mb-4';
+      notice.innerHTML = `
+        <p class="text-sm text-amber-950 font-medium">নতুন লেখা জমা দিতে আগে জিমেইল দিয়ে লগইন করুন।</p>
+        <a href="profile.html" class="inline-block px-5 py-2.5 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900">
+          লগইন পেজে যান →
+        </a>
+      `;
+      form.parentNode.insertBefore(notice, form);
+    }
+    return notice;
+  }
+
+  async function syncSubmitAuthState() {
+    const client = getClient();
+    const form = document.getElementById('submissionForm');
+    if (!client || !form) return;
+
+    const notice = ensureLoginNotice(form);
+    const { data: { session } } = await client.auth.getSession();
+    currentSession = session || null;
+
+    if (!currentSession) {
+      form.classList.add('hidden');
+      if (notice) notice.classList.remove('hidden');
+      return;
     }
 
-    function closeSubmitModal() {
-      const m = document.getElementById('submitModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+    form.classList.remove('hidden');
+    if (notice) notice.classList.add('hidden');
+
+    const authorInput = document.getElementById('authorName');
+    const { data: profile } = await client
+      .from('profiles')
+      .select('display_name')
+      .eq('id', currentSession.user.id)
+      .single();
+
+    if (authorInput && profile?.display_name && !authorInput.value.trim()) {
+      authorInput.value = profile.display_name;
+    }
+  }
+
+  async function openSubmitModal() {
+    const m = document.getElementById('submitModal');
+    if (!m) return;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    await syncSubmitAuthState();
+  }
+
+  function closeSubmitModal() {
+    const m = document.getElementById('submitModal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCategory = urlParams.get('category');
+  if (initialCategory && CATEGORIES.includes(initialCategory)) {
+    activeCategory = initialCategory;
+  }
+
+  function renderTabs() {
+    const wrap = document.getElementById('categoryTabs');
+    if (!wrap) return;
+    wrap.innerHTML = CATEGORIES.map(cat => {
+      const active = cat === activeCategory;
+      return `<button type="button" onclick="selectCategory('${cat}')"
+        class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+          active
+            ? 'bg-amber-950 text-amber-50 border-amber-950'
+            : 'bg-white text-stone-700 border-stone-300 hover:border-amber-700'
+        }">${cat}</button>`;
+    }).join('');
+  }
+
+  async function selectCategory(cat) {
+    activeCategory = cat;
+    renderTabs();
+    await loadWritings();
+  }
+
+  async function loadWritings() {
+    const feed = document.getElementById('writingsFeed');
+    const client = getClient();
+    if (!feed) return;
+
+    if (!client) {
+      feed.innerHTML = '<p class="text-sm text-stone-600">এখনো কোনো প্রকাশিত লেখা নেই। উপরের «লেখা জমা দিন +» থেকে প্রথম লেখা পাঠান।</p>';
+      return;
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialCategory = urlParams.get('category');
-    if (initialCategory && CATEGORIES.includes(initialCategory)) {
-      activeCategory = initialCategory;
-    }
-    if (window.location.hash === '#submit' && typeof openSubmitModal === 'function') {
-      openSubmitModal();
-    }
+    let q = client
+      .from('submissions')
+      .select('*')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
 
-    function renderTabs() {
-      const wrap = document.getElementById('categoryTabs');
-      wrap.innerHTML = CATEGORIES.map(cat => {
-        const active = cat === activeCategory;
-        return `<button type="button" onclick="selectCategory('${cat}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
-            active
-              ? 'bg-amber-950 text-amber-50 border-amber-950'
-              : 'bg-white text-stone-700 border-stone-300 hover:border-amber-700'
-          }">${cat}</button>`;
-      }).join('');
+    if (activeCategory !== 'সব') {
+      q = q.eq('category', activeCategory);
     }
 
-    async function selectCategory(cat) {
-      activeCategory = cat;
-      renderTabs();
-      await loadWritings();
+    const { data, error } = await q;
+    if (error) {
+      feed.innerHTML = '<p class="text-sm text-red-700">লেখা লোড করা যায়নি।</p>';
+      return;
     }
 
-    async function loadWritings() {
-      const feed = document.getElementById('writingsFeed');
-      if (typeof db === 'undefined') {
-        feed.innerHTML = '<p class="text-sm text-stone-600">এখনো কোনো প্রকাশিত লেখা নেই। উপরের «লেখা জমা দিন +» থেকে প্রথম লেখা পাঠান।</p>';
-        return;
-      }
+    if (!data || !data.length) {
+      feed.innerHTML = `<p class="text-sm text-stone-500">${activeCategory} বিভাগে এখনো প্রকাশিত লেখা নেই।</p>`;
+      return;
+    }
 
-      let q = db
-        .from('submissions')
-        .select('*')
-        .eq('status', 'published')
-        .order('created_at', { ascending: false });
-
-      if (activeCategory !== 'সব') {
-        q = q.eq('category', activeCategory);
-      }
-
-      const { data, error } = await q;
-      if (error) {
-        feed.innerHTML = '<p class="text-sm text-red-700">লেখা লোড করা যায়নি।</p>';
-        return;
-      }
-
-      if (!data || !data.length) {
-        feed.innerHTML = `<p class="text-sm text-stone-500">${activeCategory} বিভাগে এখনো প্রকাশিত লেখা নেই।</p>`;
-        return;
-      }
-
-     feed.innerHTML = data.map(item => `
+    feed.innerHTML = data.map(item => `
       <article class="p-5 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-sm">
         <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">${item.category || ''}</span>
         <h2 class="text-lg font-bold text-stone-900">
@@ -211,39 +277,52 @@
         </div>
       </article>
     `).join('');
+  }
+
+  document.getElementById('submissionForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById('submitStatus');
+    const client = getClient();
+    if (!client) {
+      statusEl.textContent = '`assets/app.js`-এ Supabase `db` ইনিশিয়ালাইজ করা নেই।';
+      return;
     }
 
-    document.getElementById('submissionForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById('submitStatus');
-      if (typeof db === 'undefined') {
-        statusEl.textContent = '`assets/app.js`-এ Supabase `db` ইনিশিয়ালাইজ করা নেই।';
-        return;
-      }
-
-      const payload = {
-        author_name: document.getElementById('authorName').value.trim(),
-        category: document.getElementById('categorySelect').value,
-        title: document.getElementById('titleInput').value.trim(),
-        content: document.getElementById('bodyInput').value.trim(),
-        status: 'pending'
-      };
-
-      const { error } = await db.from('submissions').insert(payload);
-      if (error) {
-        statusEl.textContent = 'জমা দেওয়া যায়নি। RLS বা কলামের নাম চেক করুন।';
-      } else {
-        statusEl.textContent = 'আপনার লেখা জমা হয়েছে—সম্পাদনা পর্ষদের অনুমোদনের পর প্রকাশিত হবে।';
-        e.target.reset();
-      }
-    });
-
-    if (window.location.hash === '#submit') {
-      openSubmitModal();
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) {
+      statusEl.textContent = 'লেখা জমা দিতে আগে জিমেইল দিয়ে লগইন করুন।';
+      await syncSubmitAuthState();
+      return;
     }
 
+    const payload = {
+      user_id: session.user.id,
+      author_name: document.getElementById('authorName').value.trim(),
+      category: document.getElementById('categorySelect').value,
+      title: document.getElementById('titleInput').value.trim(),
+      content: document.getElementById('bodyInput').value.trim(),
+      status: 'pending'
+    };
+
+    const { error } = await client.from('submissions').insert(payload);
+    if (error) {
+      statusEl.textContent = 'জমা দেওয়া যায়নি। RLS বা কলামের নাম চেক করুন।';
+    } else {
+      statusEl.textContent = 'আপনার লেখা জমা হয়েছে—সম্পাদনা পর্ষদের অনুমোদনের পর প্রকাশিত হবে।';
+      e.target.reset();
+      await syncSubmitAuthState();
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
     renderTabs();
-    loadWritings();
-  </script>
+    await loadWritings();
+    await syncSubmitAuthState();
+    if (window.location.hash === '#submit') {
+      await openSubmitModal();
+    }
+  });
+</script>
+  
 </body>
 </html>
