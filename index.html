@@ -294,11 +294,9 @@
         <span>•</span>
         <span>প্রকাশিত</span>
       </div>
-      <h2 class="text-xl font-bold text-stone-900 mb-2">${item.title}</h2>
-      <p class="text-stone-700 text-sm whitespace-pre-line mb-4">${item.content}</p>
-      <div class="text-xs text-stone-600 pt-3 border-t border-stone-100">
-        <span class="font-semibold text-stone-800">লেখক: ${item.author_name}</span>
-      </div>
+      <h2 class="text-xl font-bold text-stone-900 mb-1">${item.title}</h2>
+      <p class="text-xs md:text-sm text-stone-600 font-medium mb-4 pb-2 border-b border-stone-100">লেখক: ${item.author_name}</p>
+      <p class="text-stone-700 text-[15px] md:text-base whitespace-pre-line leading-loose">${item.content}</p>
     </article>
   `).join('');
 
