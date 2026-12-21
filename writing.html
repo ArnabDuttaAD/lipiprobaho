@@ -6,8 +6,19 @@
   <title>লিপিপ্রবাহ — লেখা পড়ুন</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    body, button, input, select, textarea {
+      font-family: 'Adorsho Lipi', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Kalpurush', 'Adorsho Lipi', serif;
+    }
+    .reader-body {
+      font-family: 'Adorsho Lipi', 'Kalpurush', 'Hind Siliguri', serif;
+    }
+  </style>
 </head>
-<body class="bg-[#fdfbf7] text-stone-800 font-sans antialiased">
+<body class="bg-[#fdfbf7] text-stone-800 antialiased">
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-[#fdfbf7]/90 backdrop-blur border-b border-stone-200">
@@ -78,8 +89,8 @@
           <span>লেখক: <strong class="text-stone-700">${data.author_name || 'অজ্ঞাত'}</strong></span>
           ${dateText ? `<span>•</span><span>${dateText}</span>` : ''}
         </div>
-        <div class="text-base md:text-lg leading-relaxed text-stone-800 whitespace-pre-line">
-          ${data.content || data.body || ''}
+        <div class="reader-body text-base md:text-lg leading-relaxed text-stone-800 whitespace-pre-line">
+        ${data.content || data.body || ''}
         </div>
       `;
     }
