@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রোফাইল — লিপিপ্রবাহ</title>
+  <link rel="icon" href="assets/lipiprobaho-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    body, button, input, select, textarea { font-family: 'Hind Siliguri', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Noto Serif Bengali', serif; }
+  </style>
+</head>
+<body class="bg-[#fdfbf7] text-stone-800 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#fdfbf7]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="h-9 w-9 rounded-lg object-cover border border-stone-200" />
+        <span class="font-display text-2xl font-bold text-amber-950">লিপিপ্রবাহ</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="index.html" class="hover:text-amber-900">হোম</a>
+        <a href="writings.html" class="hover:text-amber-900">আপনাদের লেখনী</a>
+        <a href="archive.html" class="hover:text-amber-900">🔒 সুরক্ষিত আর্কাইভ</a>
+        <a href="about.html" class="hover:text-amber-900">আমাদের কথা</a>
+      </nav>
+      <div id="authAction"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <!-- Login Prompt (When logged out & no ?id= in URL) -->
+    <section id="loginBox" class="hidden bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-4 shadow-sm">
+      <h1 class="text-2xl font-bold text-amber-950">আপনার লেখক প্রোফাইল</h1>
+      <p class="text-sm text-stone-600 max-w-md mx-auto">
+        জিমেইল দিয়ে লগইন করলে আপনার নিজের প্রোফাইল, বায়ো, ছবি এবং প্রকাশিত সব লেখনী এক জায়গায় সাজিয়ে রাখতে পারবেন।
+      </p>
+      <button id="googleLoginBtn" class="px-6 py-3 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900 transition">
+        Google (Gmail) দিয়ে লগইন করুন
+      </button>
+    </section>
+
+    <!-- Profile Card -->
+    <section id="profileCard" class="hidden bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
+      <div class="h-32 md:h-40 bg-gradient-to-r from-amber-900 via-amber-800 to-stone-800"></div>
+      <div class="px-6 md:px-8 pb-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 -mt-12 mb-5">
+          <img id="profileAvatar" src="assets/lipiprobaho-logo.png" alt="Avatar" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow bg-stone-100" />
+          <button id="editProfileToggle" class="hidden px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">
+            প্রোফাইল এডিট করুন
+          </button>
+        </div>
+
+        <h1 id="profileName" class="text-2xl md:text-3xl font-bold text-amber-950">লেখক</h1>
+        <p id="profileLocation" class="text-sm text-stone-500 mt-1"></p>
+        <p id="profileBio" class="text-sm md:text-base text-stone-700 leading-relaxed mt-4 whitespace-pre-line"></p>
+
+        <!-- Edit Form (Owner only) -->
+        <form id="editProfileForm" class="hidden mt-6 pt-6 border-t border-stone-200 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">নাম</label>
+              <input id="editName" type="text" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" required />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">প্রোফাইল ছবির লিংক (Avatar URL)</label>
+              <input id="editAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">শহর</label>
+              <input id="editCity" type="text" placeholder="যেমন: কলকাতা" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">দেশ</label>
+              <input id="editCountry" type="text" placeholder="যেমন: ভারত" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">নিজের কথা (Bio)</label>
+            <textarea id="editBio" rows="4" placeholder="আপনার লেখালেখি ও পরিচয় সম্পর্কে কিছু লিখুন..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-900 text-white text-sm font-semibold hover:bg-amber-800">সেভ করুন</button>
+            <span id="saveStatus" class="text-xs text-stone-500"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Published Writings -->
+    <section id="writingsSection" class="hidden bg-white rounded-3xl border border-stone-200 p-6 md:p-8 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h2 class="text-xl font-bold text-amber-950">প্রকাশিত লেখনী</h2>
+        <span id="writingsCount" class="text-xs font-medium text-stone-500">০টি লেখা</span>
+      </div>
+      <div id="authorWritingsList" class="space-y-3">
+        <p class="text-sm text-stone-500">লোড হচ্ছে...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function getDb() {
+      if (typeof db !== 'undefined' && db) return db;
+      if (window.db) return window.db;
+      if (window.supabaseClient) return window.supabaseClient;
+      return null;
+    }
+
+    async function signInWithGoogle() {
+      const client = getDb();
+      if (!client) return;
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/lipiprobaho/profile.html`
+        }
+      });
+      if (error) alert('লগইন শুরু করা যায়নি: ' + error.message);
+    }
+
+    async function signOut() {
+      const client = getDb();
+      if (!client) return;
+      await client.auth.signOut();
+      window.location.reload();
+    }
+
+    async function initProfilePage() {
+      const client = getDb();
+      if (!client) return;
+
+      const { data: { session } } = await client.auth.getSession();
+      const params = new URLSearchParams(window.location.search);
+      const targetId = params.get('id') || session?.user?.id;
+      const authAction = document.getElementById('authAction');
+
+      if (session) {
+        authAction.innerHTML = `<button id="logoutBtn" class="px-4 py-1.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100">লগআউট</button>`;
+        document.getElementById('logoutBtn').addEventListener('click', signOut);
+      } else {
+        authAction.innerHTML = `<button id="headerLoginBtn" class="px-4 py-1.5 rounded-full bg-amber-900 text-white text-xs font-semibold hover:bg-amber-800">লগইন</button>`;
+        document.getElementById('headerLoginBtn').addEventListener('click', signInWithGoogle);
+      }
+
+      if (!targetId) {
+        document.getElementById('loginBox').classList.remove('hidden');
+        document.getElementById('googleLoginBtn').addEventListener('click', signInWithGoogle);
+        return;
+      }
+
+      const isOwner = Boolean(session && session.user.id === targetId);
+      let { data: profile } = await client
+        .from('profiles')
+        .select('*')
+        .eq('id', targetId)
+        .single();
+
+      // প্রথম লগইনে ট্রিগার মিস হলে নিজেই রো তৈরি করে নেওয়া
+      if (!profile && isOwner) {
+        const meta = session.user.user_metadata || {};
+        const fallback = {
+          id: session.user.id,
+          full_name: meta.full_name || meta.name || 'নতুন লেখক',
+          avatar_url: meta.avatar_url || meta.picture || ''
+        };
+        const { data: created } = await client.from('profiles').insert(fallback).select().single();
+        profile = created || fallback;
+      }
+
+      if (!profile) {
+        document.getElementById('loginBox').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('profileCard').classList.remove('hidden');
+      document.getElementById('writingsSection').classList.remove('hidden');
+
+      document.getElementById('profileName').textContent = profile.full_name || 'লেখক';
+      if (profile.avatar_url) document.getElementById('profileAvatar').src = profile.avatar_url;
+
+      const locParts = [profile.city, profile.country].filter(Boolean);
+      document.getElementById('profileLocation').textContent = locParts.length ? locParts.join(', ') : '';
+      document.getElementById('profileBio').textContent = profile.bio || (isOwner ? 'এখনো কোনো বায়ো যোগ করা হয়নি। "প্রোফাইল এডিট করুন" বাটনে ক্লিক করে লিখুন।' : '');
+
+      if (isOwner) {
+        const toggleBtn = document.getElementById('editProfileToggle');
+        const form = document.getElementById('editProfileForm');
+        toggleBtn.classList.remove('hidden');
+
+        document.getElementById('editName').value = profile.full_name || '';
+        document.getElementById('editAvatar').value = profile.avatar_url || '';
+        document.getElementById('editCity').value = profile.city || '';
+        document.getElementById('editCountry').value = profile.country || '';
+        document.getElementById('editBio').value = profile.bio || '';
+
+        toggleBtn.addEventListener('click', () => form.classList.toggle('hidden'));
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const status = document.getElementById('saveStatus');
+          status.textContent = 'সেভ হচ্ছে...';
+
+          const updates = {
+            full_name: document.getElementById('editName').value.trim(),
+            avatar_url: document.getElementById('editAvatar').value.trim(),
+            city: document.getElementById('editCity').value.trim(),
+            country: document.getElementById('editCountry').value.trim(),
+            bio: document.getElementById('editBio').value.trim(),
+            updated_at: new Date().toISOString()
+          };
+
+          const { error } = await client.from('profiles').update(updates).eq('id', session.user.id);
+          if (error) {
+            status.textContent = 'সেভ হয়নি: ' + error.message;
+          } else {
+            status.textContent = 'সফলভাবে সেভ হয়েছে!';
+            setTimeout(() => window.location.reload(), 600);
+          }
+        });
+      }
+
+      // লেখকের প্রকাশিত লেখা লোড
+      const { data: writings } = await client
+        .from('submissions')
+        .select('id, title, category, created_at')
+        .eq('user_id', targetId)
+        .in('status', ['approved', 'published'])
+        .order('created_at', { ascending: false });
+
+      const list = document.getElementById('authorWritingsList');
+      const countEl = document.getElementById('writingsCount');
+      const items = writings || [];
+      countEl.textContent = `${items.length.toLocaleString('bn-BD')}টি লেখা`;
+
+      if (!items.length) {
+        list.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো প্রকাশিত লেখা এই প্রোফাইলে যুক্ত হয়নি।</p>';
+        return;
+      }
+
+      list.innerHTML = items.map(w => `
+        <a href="writing.html?id=${encodeURIComponent(w.id)}" class="block p-4 rounded-xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-bold text-amber-950">${escapeHtml(w.title || 'শিরোনামহীন')}</h3>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.category || 'অন্যান্য')}</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', initProfilePage);
+  </script>
+</body>
+</html>
