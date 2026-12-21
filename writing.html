@@ -150,25 +150,25 @@
     }
 
     async function loadRatings(submissionId) {
-      const summary = document.getElementById('ratingSummary');
-      const { data, error } = await db
-        .from('ratings')
-        .select('stars')
-        .eq('submission_id', submissionId);
+  const summary = document.getElementById('ratingSummary');
+  const { data, error } = await db
+    .from('ratings')
+    .select('stars')
+    .eq('submission_id', submissionId);
 
-      if (error) {
-        summary.textContent = 'রেটিং লোড করা যায়নি।';
-        return;
-      }
+  if (error) {
+    summary.textContent = 'রেটিং লোড করা যায়নি।';
+    return;
+  }
 
-      if (!data || !data.length) {
-        summary.textContent = 'এখনো কোনো রেটিং পড়েনি — প্রথম রেটিং দিন!';
-        return;
-      }
+  if (!data || !data.length) {
+    summary.textContent = 'এখনো কোনো রেটিং পড়েনি — প্রথম রেটিং দিন!';
+    return;
+  }
 
-      const avg = (data.reduce((sum, r) => sum + Number(r.stars || 0), 0) / data.length).toFixed(1);
-      summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
-    }
+  const avg = (data.reduce((sum, r) => sum + Number(r.stars || 0), 0) / data.length).toFixed(1);
+  summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
+}
 
     function setupStarButtons(submissionId) {
       const buttons = document.querySelectorAll('.star-btn');
