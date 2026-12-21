@@ -51,10 +51,10 @@
         <h1 class="text-2xl md:text-3xl font-bold text-amber-950">আপনাদের লেখনী</h1>
         <p class="text-sm text-stone-600 mt-1">৭টি বিভাগ থেকে লেখা বেছে পড়ুন অথবা নিজের লেখা জমা দিন।</p>
       </div>
-      <button type="button" onclick="openSubmitModal()"
+     <!-- <button type="button" onclick="openSubmitModal()"
         class="px-4 py-2 rounded-xl bg-amber-950 text-amber-50 text-sm font-semibold hover:bg-amber-900 transition">
         নতুন লেখা পাঠান
-      </button>
+      </button> -->
     </div>
 
     <!-- ৭টি ক্যাটাগরি ট্যাব -->
@@ -153,7 +153,7 @@
     async function loadWritings() {
       const feed = document.getElementById('writingsFeed');
       if (typeof db === 'undefined') {
-        feed.innerHTML = '<p class="text-sm text-stone-600">Supabase কানেকশন (`assets/app.js`) চেক করুন—তবে ফর্ম ও ৭টি বিভাগ লোড হয়েছে।</p>';
+        feed.innerHTML = '<p class="text-sm text-stone-600">এখনো কোনো প্রকাশিত লেখা নেই। উপরের «লেখা জমা দিন +» থেকে প্রথম লেখা পাঠান।</p>';
         return;
       }
 
