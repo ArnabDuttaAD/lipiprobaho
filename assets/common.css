@@ -1,3 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap');
+
+html, body {
+  font-family: 'Hind Siliguri', 'Adorsho Lipi', 'Kalpurush', sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Noto Serif Bengali', 'Kalpurush', 'Adorsho Lipi', serif;
+}
+
+.reader-body, article p {
+  font-family: 'Hind Siliguri', 'Adorsho Lipi', 'Kalpurush', sans-serif;
+  line-height: 1.8;
+}
 
 /* লিপিপ্রবাহ — গ্লোবাল টাইপোগ্রাফি */
 html, body {
