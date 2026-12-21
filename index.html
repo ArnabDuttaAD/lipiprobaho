@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লিপিপ্রবাহ - বাংলার মুক্ত সাহিত্য ও সুরক্ষিত আর্কাইভ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Authentic Bengali Editorial Serif Fonts (Kalpurush / Adorsho Lipi style via Noto Serif Bengali) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Noto Serif Bengali', serif; 
+        }
+        /* USP Protection: Prevent text selection, copying, and right-click */
+        .secure-reader {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased" oncontextmenu="return false;">
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold text-amber-900 tracking-wide">লিপিপ্রবাহ</span>
+                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium hidden sm:inline-block">ই-পত্রিকা</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-stone-700">
+                <a href="#feed" class="hover:text-amber-800 transition">কবিতা ও গল্প</a>
+                <a href="#archive" class="text-amber-800 font-semibold flex items-center gap-1">🔒 সুরক্ষিত আর্কাইভ</a>
+                <a href="#about" class="hover:text-amber-800 transition">আমাদের কথা</a>
+            </nav>
+            <div>
+                <button onclick="openSubmitModal()" class="bg-amber-800 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-amber-900 transition shadow-sm">
+                    লেখা জমা দিন +
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 rounded-2xl p-8 md:p-12 text-stone-100 shadow-xl relative overflow-hidden">
+            <span class="bg-amber-500/20 text-amber-300 text-xs px-3 py-1 rounded-full uppercase tracking-wider border border-amber-500/30">স্বাধীন লেখার অবিরত ধারা</span>
+            <h1 class="text-3xl md:text-5xl font-bold mt-4 mb-3 leading-tight">সাহিত্যের মুক্তাঙ্গনে আপনাকে স্বাগতম</h1>
+            <p class="text-stone-300 max-w-xl text-sm md:text-base mb-6">আপনার ভেতরের সৃজনশীলতাকে দিন মুক্ত প্রকাশ। কোনো জটিলতা ছাড়াই আজই প্রকাশ করুন আপনার কবিতা বা গল্প। সঙ্গে থাকছে সম্পূর্ণ সুরক্ষিত ফ্রি বুক আর্কাইভ।</p>
+            <div class="flex gap-4">
+                <a href="#archive" class="bg-amber-700 text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-amber-600 transition shadow">
+                    সুরক্ষিত আর্কাইভ দেখুন
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Section: Community Feed + Secure Archive USP -->
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-12">
+        
+        <!-- Community Content Feed -->
+        <section id="feed" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-2 font-bold text-lg text-stone-900">
+                    <span>সাম্প্রতিক সাহিত্য সৃষ্টি</span>
+                </div>
+
+                <!-- Feed Card 1 -->
+                <article class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center space-x-2 text-xs text-stone-500 mb-2">
+                        <span class="bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-medium border border-amber-200">কবিতা</span>
+                        <span>•</span>
+                        <span>১০ মিনিট আগে প্রকাশিত</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-stone-900 hover:text-amber-800 cursor-pointer mb-2">শরতের শেষ রোদ্দুর</h2>
+                    <p class="text-stone-700 text-sm line-clamp-2 mb-4">শিউলিঝরা ভোরে কুয়াশার চাদর সরিয়ে যখন রোদ এসে পড়ে মেঠো পথে, মন তখন ফিরে যেতে চায় হারানো শৈশবের দিনগুলোতে...</p>
+                    <div class="flex items-center justify-between text-xs text-stone-600 pt-3 border-t border-stone-100">
+                        <span class="font-semibold text-stone-800">লেখক: প্রদীপ্ত রায়</span>
+                        <div class="flex space-x-4">
+                            <span>❤️ ৪৪ লাইক</span>
+                            <span>💬 ১২ মন্তব্য</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Feed Card 2 -->
+                <article class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center space-x-2 text-xs text-stone-500 mb-2">
+                        <span class="bg-stone-100 text-stone-800 px-2 py-0.5 rounded font-medium border border-stone-200">ছোটগল্প</span>
+                        <span>•</span>
+                        <span>১ ঘণ্টা আগে প্রকাশিত</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-stone-900 hover:text-amber-800 cursor-pointer mb-2">পুরনো ঘড়িটার টিকটিক শব্দ</h2>
+                    <p class="text-stone-700 text-sm line-clamp-2 mb-4">দেওয়ালের কোনায় ঝুলে থাকা প্রাচীন ঘড়িটা যেন থামিয়ে দিতে চায় সময়ের গতি। সুমিত্রবাবু চশমার ফাঁক দিয়ে তাকালেন পুরনো ডায়রির পাতার দিকে...</p>
+                    <div class="flex items-center justify-between text-xs text-stone-600 pt-3 border-t border-stone-100">
+                        <span class="font-semibold text-stone-800">লেখক: অনামিকা সেন</span>
+                        <div class="flex space-x-4">
+                            <span>❤️ ৬৮ লাইক</span>
+                            <span>💬 ১৯ মন্তব্য</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="space-y-6">
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 mb-3 border-b pb-2">বিভাগসমূহ</h3>
+                    <div class="space-y-2 text-sm text-stone-700">
+                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">✨ কবিতার ধারা</a>
+                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">📖 ছোটগল্পের ঝুলি</a>
+                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">🖋️ প্রবন্ধ ও মতামত</a>
+                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">🌿 অণুকবিতা</a>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- USP FEATURE: Secure Archive Book Library -->
+        <section id="archive" class="bg-amber-50/60 border border-amber-200/60 rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                <div>
+                    <span class="bg-amber-800 text-white text-xs px-3 py-1 rounded-full font-medium">স্বতন্ত্র বৈশিষ্ট্য (USP)</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-stone-900 mt-2">লিপিপ্রবাহ সুরক্ষিত আর্কাইভ লাইব্রেরি</h2>
+                    <p class="text-stone-700 text-sm mt-1">বিনামূল্যে পড়ুন ক্লাসিক ও দুর্লভ গ্রন্থাবলী। সম্পূর্ণ কপিরাইট সুরক্ষিত—ডাউনলোড, টেক্সট কপি বা স্ক্রিনশট নিষিদ্ধ।</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-xs bg-white px-4 py-2 rounded-lg border border-amber-300 text-amber-900 font-medium shadow-sm">
+                    🛡️ Anti-Copy & Secure Reader Active
+                </div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                
+                <!-- Book Card 1 -->
+                <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br from-stone-900 to-amber-950 rounded-lg flex items-center justify-center text-amber-100 text-lg font-bold mb-4 shadow-inner">
+                            নির্বাচিত কাব্য সংকলন
+                        </div>
+                        <h3 class="font-bold text-stone-900">সঞ্চয়িতা ও অন্যান্য</h3>
+                        <p class="text-xs text-stone-500 mt-1">সংকলক: লিপিপ্রবাহ সম্পাদনা পর্ষদ</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <span class="text-xs text-emerald-700 font-medium">● ফ্রি অনলাইন রিডিং</span>
+                        <button onclick="openSecureReader('সঞ্চয়িতা ও অন্যান্য')" class="bg-amber-800 hover:bg-amber-900 text-white text-xs px-3 py-1.5 rounded transition font-medium">
+                            পড়ুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book Card 2 -->
+                <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="h-40 bg-gradient-to-br from-amber-900 to-stone-900 rounded-lg flex items-center justify-center text-amber-100 text-lg font-bold mb-4 shadow-inner">
+                            চিরায়ত ছোটগল্প
+                        </div>
+                        <h3 class="font-bold text-stone-900">কালের যাত্রার সাক্ষী</h3>
+                        <p class="text-xs text-stone-500 mt-1">বিশেষ সংস্করণ</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <span class="text-xs text-emerald-700 font-medium">● ফ্রি অনলাইন রিডিং</span>
+                        <button onclick="openSecureReader('কালের যাত্রার সাক্ষী')" class="bg-amber-800 hover:bg-amber-900 text-white text-xs px-3 py-1.5 rounded transition font-medium">
+                            পড়ুন
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Submission Modal (Frictionless Novice Form) -->
+    <div id="submitModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-stone-900 text-stone-100 px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-lg">আপনার লেখা জমা দিন</h3>
+                <button onclick="closeSubmitModal()" class="text-stone-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">আপনার নাম / লেখকের নাম</label>
+                    <input type="text" placeholder="যেমন: সুমিত্র সেনগুপ্ত" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">লেখার শিরোনাম</label>
+                    <input type="text" placeholder="লেখার নাম দিন" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">আপনার কবিতা বা গল্প এখানে লিখুন বা পেস্ট করুন</label>
+                    <textarea rows="5" placeholder="আপনার লেখাটি এখানে লিখুন..." class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800"></textarea>
+                </div>
+                <button onclick="handleSubmission()" class="w-full bg-amber-800 hover:bg-amber-900 text-white py-2.5 rounded-lg text-sm font-semibold transition">
+                    প্রকাশের জন্য পাঠান
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secure Reader Modal (Protected Archive Screen) -->
+    <div id="secureReaderModal" class="fixed inset-0 bg-stone-950/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-stone-900 text-stone-100 px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 id="modalBookTitle" class="font-bold text-lg">বইয়ের নাম</h3>
+                    <p class="text-xs text-amber-400">⚠️ সুরক্ষিত রিডার মোড: ডাউনলোড, কপি ও স্ক্রিনশট নিষিদ্ধ</p>
+                </div>
+                <button onclick="closeSecureReader()" class="text-stone-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <!-- Protected Content Layer -->
+            <div class="p-8 overflow-y-auto secure-reader bg-stone-50 select-none text-stone-800 leading-loose text-base space-y-4">
+                <p>পৃষ্ঠা ১: এই অংশটি সম্পূর্ণ নিরাপদ এবং এনক্রিপ্টেড মোডে প্রদর্শিত হচ্ছে। ব্রাউজারের কপি বা ডাউনলোড সুরক্ষা সক্রিয় থাকার কারণে এই পৃষ্ঠার কোনো লেখা কপি করা সম্ভব নয়।</p>
+                <p>অধ্যায় প্রথম: বাংলার মাঠঘাট, নদীমাতৃক প্রকৃতি এবং মানব মনের গভীরে লুকিয়ে থাকা আবেগগুলোই আমাদের সাহিত্যের মূল উৎস। লিপিপ্রবাহ এই ঐতিহ্যকে বাঁচিয়ে রাখতে বদ্ধপরিকর।</p>
+                <p>পৃষ্ঠা ২: সুরক্ষিত আর্কাইভের মূল উদ্দেশ্য হলো লেখকদের বুদ্ধিবৃত্তিক অধিকার রক্ষা করা এবং পাঠকদের সামনে বিশুদ্ধ সাহিত্য তুলে ধরা।</p>
+            </div>
+            <div class="bg-stone-100 px-6 py-3 border-t text-center text-xs text-stone-500">
+                লিপিপ্রবাহ ডিজিটাল প্রটেকশন সিস্টেম দ্বারা সুরক্ষিত © ২০২৬
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Handlers -->
+    <script>
+        function openSubmitModal() {
+            document.getElementById('submitModal').classList.remove('hidden');
+        }
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+        }
+        function handleSubmission() {
+            alert('আপনার লেখা সফলভাবে জমা হয়েছে! প্রাথমিক পর্যালোচনার পর এটি লিপিপ্রবাহে প্রকাশিত হবে।');
+            closeSubmitModal();
+        }
+        function openSecureReader(bookName) {
+            document.getElementById('modalBookTitle').innerText = bookName;
+            document.getElementById('secureReaderModal').classList.remove('hidden');
+        }
+        function closeSecureReader() {
+            document.getElementById('secureReaderModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
