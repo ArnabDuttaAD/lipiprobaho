@@ -153,7 +153,7 @@
       const summary = document.getElementById('ratingSummary');
       const { data, error } = await db
         .from('ratings')
-        ..select('stars')
+        .select('stars')
         .eq('submission_id', submissionId);
 
       if (error) {
