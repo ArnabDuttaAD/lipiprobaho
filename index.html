@@ -39,6 +39,7 @@
       <a href="writings.html#submit" class="px-4 py-2 rounded-full bg-amber-900 text-white text-sm font-medium hover:bg-amber-800 transition shrink-0">
         লেখা জমা দিন +
       </a>
+      <div id="navAuthBox" class="flex items-center gap-2"></div>
     </div>
   </header>
 
@@ -295,5 +296,22 @@
       trackAndLoadVisits();
     });
   </script>
+  <script>
+  (async function renderHeaderAuth() {
+    const box = document.getElementById('navAuthBox');
+    const client = (typeof db !== 'undefined' && db) || window.db || window.supabaseClient;
+    if (!box) return;
+
+    if (!client || !client.auth) {
+      box.innerHTML = `<a href="login.html" class="px-3.5 py-1.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100">লগইন</a>`;
+      return;
+    }
+
+    const { data: { session } } = await client.auth.getSession();
+    box.innerHTML = session
+      ? `<a href="profile.html" class="px-3.5 py-1.5 rounded-full border border-amber-900 text-amber-950 text-xs font-semibold hover:bg-amber-50">প্রোফাইল</a>`
+      : `<a href="login.html" class="px-3.5 py-1.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100">লগইন</a>`;
+  })();
+</script>
 </body>
 </html>
