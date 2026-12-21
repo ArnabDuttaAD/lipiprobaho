@@ -102,7 +102,7 @@
     }
 
     async function initLoginPage() {
-      const client = get();
+      const client = getClient();
       const errEl = document.getElementById('loginError');
       const reasonEl = document.getElementById('loginReason');
       const nextUrl = getSafeNextUrl();
