@@ -311,36 +311,53 @@ async function signInWithGoogle() {
     });
     if (error) document.getElementById('authStatus').textContent = error.message;
 }
+    function setAuthStatus(msg) {
+    document.getElementById('authStatus').textContent = msg;
+}
 
-async function sendMagicLink() {
+        function getAuthInputs() {
     const email = document.getElementById('authEmail').value.trim();
-    if (!email) return;
+    const password = document.getElementById('authPassword').value;
+    if (!email) {
+        setAuthStatus('অনুগ্রহ করে একটি ইমেইল ঠিকানা লিখুন।');
+        return null;
+    }
+    return { email, password };
+}
+        
+async function sendMagicLink() {
+    const input = getAuthInputs();
+    if (!input) return;
     const { error } = await db.auth.signInWithOtp({
-        email,
+        email: input.email,
         options: { emailRedirectTo: window.location.origin }
     });
-    document.getElementById('authStatus').textContent = error
-        ? error.message
-        : 'আপনার ইমেইলে লগইন লিঙ্ক/কোড পাঠানো হয়েছে।';
+    setAuthStatus(error ? 'লগইন লিঙ্ক পাঠানো যায়নি। আবার চেষ্টা করুন।' : 'আপনার ইমেইলের ইনবক্স (বা Spam) চেক করুন—লগইন লিঙ্ক পাঠানো হয়েছে।');
 }
 
 async function signInWithPassword() {
-    const email = document.getElementById('authEmail').value.trim();
-    const password = document.getElementById('authPassword').value;
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    document.getElementById('authStatus').textContent = error ? error.message : 'লগইন সফল!';
+    const input = getAuthInputs();
+    if (!input) return;
+    if (!input.password) {
+        setAuthStatus('পাসওয়ার্ড লিখুন।');
+        return;
+    }
+    const { error } = await db.auth.signInWithPassword({ email: input.email, password: input.password });
+    setAuthStatus(error ? 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।' : 'লগইন সফল!');
     if (!error) closeAuthModal();
 }
 
 async function signUpWithPassword() {
-    const email = document.getElementById('authEmail').value.trim();
-    const password = document.getElementById('authPassword').value;
-    const { error } = await db.auth.signUp({ email, password });
-    document.getElementById('authStatus').textContent = error
-        ? error.message
-        : 'সাইন আপ সম্পন্ন। ইমেইল ভেরিফাই করে লগইন করুন।';
+    const input = getAuthInputs();
+    if (!input) return;
+    if (input.password.length < 6) {
+        setAuthStatus('পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।');
+        return;
+    }
+    const { error } = await db.auth.signUp({ email: input.email, password: input.password });
+    setAuthStatus(error ? 'অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।' : 'সাইন আপ সম্পন্ন। ইমেইল ভেরিফাই করে লগইন করুন।');
 }
-
+        
 async function signOutUser() {
     await db.auth.signOut();
 }
