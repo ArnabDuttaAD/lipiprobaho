@@ -141,21 +141,9 @@
     return null;
   }
 
-  function ensureLoginNotice(form) {
-    let notice = document.getElementById('submitLoginNotice');
-    if (!notice && form && form.parentNode) {
-      notice = document.createElement('div');
-      notice.id = 'submitLoginNotice';
-      notice.className = 'hidden p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3 mb-4';
-      notice.innerHTML = `
-        <p class="text-sm text-amber-950 font-medium">নতুন লেখা জমা দিতে আগে জিমেইল দিয়ে লগইন করুন।</p>
-        <a href="profile.html" class="inline-block px-5 py-2.5 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900">
-          লগইন পেজে যান →
-        </a>
-      `;
-      form.parentNode.insertBefore(notice, form);
-    }
-    return notice;
+  function redirectToLogin() {
+    const next = encodeURIComponent('writings.html#submit');
+    window.location.href = `login.html?next=${next}`;
   }
 
   async function syncSubmitAuthState() {
@@ -163,18 +151,14 @@
     const form = document.getElementById('submissionForm');
     if (!client || !form) return;
 
-    const notice = ensureLoginNotice(form);
     const { data: { session } } = await client.auth.getSession();
     currentSession = session || null;
 
     if (!currentSession) {
-      form.classList.add('hidden');
-      if (notice) notice.classList.remove('hidden');
+      closeSubmitModal();
+      redirectToLogin();
       return;
     }
-
-    form.classList.remove('hidden');
-    if (notice) notice.classList.add('hidden');
 
     const authorInput = document.getElementById('authorName');
     const { data: profile } = await client
@@ -189,10 +173,18 @@
   }
 
   async function openSubmitModal() {
+    const client = getClient();
+    const { data: { session } } = client ? await client.auth.getSession() : { data: { session: null } };
+    if (!session) {
+      redirectToLogin();
+      return;
+    }
+
     const m = document.getElementById('submitModal');
     if (!m) return;
     m.classList.remove('hidden');
-    m.classList.add('flex');
+    m.classList.add('flex', 'bg-stone-950/60', 'backdrop-blur-sm');
+    document.body.classList.add('overflow-hidden');
     await syncSubmitAuthState();
   }
 
@@ -201,6 +193,7 @@
     if (!m) return;
     m.classList.add('hidden');
     m.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
   }
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -290,8 +283,7 @@
 
     const { data: { session } } = await client.auth.getSession();
     if (!session) {
-      statusEl.textContent = 'লেখা জমা দিতে আগে জিমেইল দিয়ে লগইন করুন।';
-      await syncSubmitAuthState();
+      redirectToLogin();
       return;
     }
 
@@ -310,14 +302,12 @@
     } else {
       statusEl.textContent = 'আপনার লেখা জমা হয়েছে—সম্পাদনা পর্ষদের অনুমোদনের পর প্রকাশিত হবে।';
       e.target.reset();
-      await syncSubmitAuthState();
     }
   });
 
   document.addEventListener('DOMContentLoaded', async () => {
     renderTabs();
     await loadWritings();
-    await syncSubmitAuthState();
     if (window.location.hash === '#submit') {
       await openSubmitModal();
     }
