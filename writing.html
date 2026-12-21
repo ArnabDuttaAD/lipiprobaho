@@ -90,10 +90,20 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/app.js"></script>
   <script>
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
     async function loadSingleWriting() {
       const container = document.getElementById('writingContainer');
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
+
+      if (!container) return;
 
       if (!id) {
         container.innerHTML = '<p class="text-sm text-red-600">লেখাটি খুঁজে পাওয়া যায়নি (ID নেই)।</p>';
@@ -105,156 +115,172 @@
         return;
       }
 
-      const { data, error } = await db
-        .from('submissions')
-        .select('*')
-        .eq('id', id)
-        .in('status', ['approved', 'published'])
-        .single();
+      try {
+        const { data, error } = await db
+          .from('submissions')
+          .select('*')
+          .eq('id', id)
+          .in('status', ['approved', 'published'])
+          .single();
 
-      if (error || !data) {
-        container.innerHTML = '<p class="text-sm text-red-600">লেখাটি পাওয়া যায়নি বা এখনো প্রকাশিত হয়নি।</p>';
-        return;
+        if (error || !data) {
+          container.innerHTML = '<p class="text-sm text-red-600">লেখাটি পাওয়া যায়নি বা এখনো প্রকাশিত হয়নি।</p>';
+          return;
+        }
+
+        document.title = `${data.title || 'লেখনী'} — লিপিপ্রবাহ`;
+
+        const dateText = data.created_at
+          ? new Date(data.created_at).toLocaleDateString('bn-BD', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })
+          : '';
+
+        container.innerHTML = `
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium mb-4">
+            ${escapeHtml(data.category || 'অন্যান্য')}
+          </span>
+          <h1 class="text-2xl md:text-3xl font-bold text-amber-950 mb-3">
+            ${escapeHtml(data.title || 'শিরোনামহীন')}
+          </h1>
+          <div class="flex flex-wrap items-center gap-3 text-sm text-stone-500 pb-6 mb-6 border-b border-stone-200">
+            <span>লেখক: <strong class="text-stone-700">${escapeHtml(data.author_name || 'অজ্ঞাত')}</strong></span>
+            ${dateText ? `<span>•</span><span>${escapeHtml(dateText)}</span>` : ''}
+          </div>
+          <div class="reader-body text-base md:text-lg leading-relaxed text-stone-800 whitespace-pre-line">${escapeHtml(data.content || data.body || '')}</div>
+        `;
+
+        loadRatings(data.id);
+        setupStarButtons(data.id);
+        loadComments(data.id);
+        setupCommentForm(data.id);
+      } catch (err) {
+        console.error('loadSingleWriting error:', err);
+        container.innerHTML = '<p class="text-sm text-red-600">লেখা লোড করতে সমস্যা হয়েছে।</p>';
       }
-
-      document.title = `${data.title} — লিপিপ্রবাহ`;
-
-      const dateText = data.created_at
-        ? new Date(data.created_at).toLocaleDateString('bn-BD', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          })
-        : '';
-
-      container.innerHTML = `
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium mb-4">
-          ${data.category || 'অন্যান্য'}
-        </span>
-        <h1 class="text-2xl md:text-3xl font-bold text-amber-950 mb-3">
-          ${data.title || 'শিরোনামহীন'}
-        </h1>
-        <div class="flex flex-wrap items-center gap-3 text-sm text-stone-500 pb-6 mb-6 border-b border-stone-200">
-          <span>লেখক: <strong class="text-stone-700">${data.author_name || 'অজ্ঞাত'}</strong></span>
-          ${dateText ? `<span>•</span><span>${dateText}</span>` : ''}
-        </div>
-        <div class="reader-body text-base md:text-lg leading-relaxed text-stone-800 whitespace-pre-line">
-        ${data.content || data.body || ''}
-        </div>
-      `;
-      loadRatings(data.id);
-      setupStarButtons(data.id);
-      loadComments(data.id);
-      setupCommentForm(data.id);
-      
     }
 
     async function loadRatings(submissionId) {
-  const summary = document.getElementById('ratingSummary');
-  const { data, error } = await db
-    .from('ratings')
-    .select('stars')
-    .eq('writing_id', submissionId);
+      const summary = document.getElementById('ratingSummary');
+      if (!summary) return;
 
-  if (error) {
-    summary.textContent = 'রেটিং লোড করা যায়নি।';
-    return;
-  }
+      const { data, error } = await db
+        .from('ratings')
+        .select('stars')
+        .eq('writing_id', submissionId);
 
-  if (!data || !data.length) {
-    summary.textContent = 'এখনো কোনো রেটিং পড়েনি — প্রথম রেটিং দিন!';
-    return;
-  }
-
-  const avg = (data.reduce((sum, r) => sum + Number(r.stars || 0), 0) / data.length).toFixed(1);
-  summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
-}
-
-function setupStarButtons(submissionId) {
-  const buttons = document.querySelectorAll('.star-btn');
-  const msg = document.getElementById('ratingMessage');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const score = Number(btn.dataset.star);
-      buttons.forEach(b => {
-        b.classList.toggle('text-amber-500', Number(b.dataset.star) <= score);
-        b.classList.toggle('text-stone-300', Number(b.dataset.star) > score);
-      });
-
-      const { error } = await db.from('ratings').insert({
-        writing_id: submissionId,
-        stars: score
-      });
-
-      msg.classList.remove('hidden');
       if (error) {
-        msg.className = 'text-xs text-red-600 mt-2';
-        msg.textContent = 'রেটিং সেভ হয়নি — RLS বা কলামের নাম চেক করুন।';
-      } else {
-        msg.className = 'text-xs text-emerald-700 mt-2';
-        msg.textContent = `ধন্যবাদ! আপনি ${score} স্টার দিয়েছেন।`;
-        loadRatings(submissionId);
+        summary.textContent = 'রেটিং লোড করা যায়নি।';
+        return;
       }
-    });
-  });
-}
+
+      if (!data || !data.length) {
+        summary.textContent = 'এখনো কোনো রেটিং পড়েনি — প্রথম রেটিং দিন!';
+        return;
+      }
+
+      const avg = (data.reduce((sum, r) => sum + Number(r.stars || 0), 0) / data.length).toFixed(1);
+      summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
+    }
+
+    function setupStarButtons(submissionId) {
+      const buttons = document.querySelectorAll('.star-btn');
+      const msg = document.getElementById('ratingMessage');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const score = Number(btn.dataset.star);
+          buttons.forEach(b => {
+            b.classList.toggle('text-amber-500', Number(b.dataset.star) <= score);
+            b.classList.toggle('text-stone-300', Number(b.dataset.star) > score);
+          });
+
+          const { error } = await db.from('ratings').insert({
+            writing_id: submissionId,
+            stars: score
+          });
+
+          if (!msg) return;
+          msg.classList.remove('hidden');
+          if (error) {
+            msg.className = 'text-xs text-red-600 mt-2';
+            msg.textContent = 'রেটিং সেভ হয়নি — RLS বা কলামের নাম চেক করুন।';
+          } else {
+            msg.className = 'text-xs text-emerald-700 mt-2';
+            msg.textContent = `ধন্যবাদ! আপনি ${score} স্টার দিয়েছেন।`;
+            loadRatings(submissionId);
+          }
+        });
+      });
+    }
 
     async function loadComments(submissionId) {
-  const list = document.getElementById('commentsList');
-  const { data, error } = await db
-    .from('comments')
-    .select('*')
-    .eq('submission_id', submissionId)
-    .order('created_at', { ascending: false });
+      const list = document.getElementById('commentsList');
+      if (!list) return;
 
-  if (error) {
-    list.innerHTML = '<p class="text-sm text-red-600">মন্তব্য লোড করা যায়নি।</p>';
-    return;
-  }
+      const { data, error } = await db
+        .from('comments')
+        .select('*')
+        .eq('submission_id', submissionId)
+        .order('created_at', { ascending: false });
 
-  if (!data || !data.length) {
-    list.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি করুন!</p>';
-    return;
-  }
+      if (error) {
+        list.innerHTML = '<p class="text-sm text-red-600">মন্তব্য লোড করা যায়নি।</p>';
+        return;
+      }
 
-  list.innerHTML = data.map(c => {
-    const d = c.created_at ? new Date(c.created_at).toLocaleDateString('bn-BD') : '';
-    return `
-      <div class="p-4 rounded-xl bg-[#fdfbf7] border border-stone-200">
-        <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
-          <strong class="text-stone-800">${c.author_name || 'অজ্ঞাত'}</strong>
-          <span>${d}</span>
-        </div>
-        <p class="text-sm text-stone-700 whitespace-pre-line">${c.comment_text || c.content || ''}</p>
-      </div>
-    `;
-  }).join('');
-}
+      if (!data || !data.length) {
+        list.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি করুন!</p>';
+        return;
+      }
 
-function setupCommentForm(submissionId) {
-  const form = document.getElementById('commentForm');
-  const status = document.getElementById('commentStatus');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const author = document.getElementById('commentAuthor').value.trim();
-    const text = document.getElementById('commentBody').value.trim();
-    if (!author || !text) return;
-
-    status.textContent = 'জমা হচ্ছে...';
-    const { error } = await db.from('comments').insert({
-      submission_id: submissionId,
-      author_name: author,
-      comment_text: text
-    });
-
-    if (error) {
-      status.textContent = 'মন্তব্য জমা হয়নি — RLS বা কলামের নাম চেক করুন।';
-    } else {
-      status.textContent = 'আপনার মন্তব্য যুক্ত হয়েছে!';
-      form.reset();
-      loadComments(submissionId);
+      list.innerHTML = data.map(c => {
+        const d = c.created_at ? new Date(c.created_at).toLocaleDateString('bn-BD') : '';
+        return `
+          <div class="p-4 rounded-xl bg-[#fdfbf7] border border-stone-200">
+            <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+              <strong class="text-stone-800">${escapeHtml(c.author_name || 'অজ্ঞাত')}</strong>
+              <span>${escapeHtml(d)}</span>
+            </div>
+            <p class="text-sm text-stone-700 whitespace-pre-line">${escapeHtml(c.comment_text || c.content || '')}</p>
+          </div>
+        `;
+      }).join('');
     }
-  });
-}
+
+    function setupCommentForm(submissionId) {
+      const form = document.getElementById('commentForm');
+      const status = document.getElementById('commentStatus');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const author = document.getElementById('commentAuthor').value.trim();
+        const text = document.getElementById('commentBody').value.trim();
+        if (!author || !text) return;
+
+        if (status) status.textContent = 'জমা হচ্ছে...';
+        const { error } = await db.from('comments').insert({
+          submission_id: submissionId,
+          author_name: author,
+          comment_text: text
+        });
+
+        if (error) {
+          if (status) status.textContent = 'মন্তব্য জমা হয়নি — RLS বা কলামের নাম চেক করুন।';
+        } else {
+          if (status) status.textContent = 'আপনার মন্তব্য যুক্ত হয়েছে!';
+          form.reset();
+          loadComments(submissionId);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadSingleWriting);
+    } else {
+      loadSingleWriting();
+    }
+  </script>
