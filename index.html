@@ -21,41 +21,46 @@
 <body class="bg-stone-50 text-stone-900 antialiased" oncontextmenu="return false;">
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <span class="text-2xl font-bold text-amber-900 tracking-wide">লিপিপ্রবাহ</span>
-                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium hidden sm:inline-block">ই-পত্রিকা</span>
-            </div>
-            <nav class="hidden md:flex space-x-6 text-sm font-medium text-stone-700">
-                <a href="#feed" class="hover:text-amber-800 transition">কবিতা ও গল্প</a>
-                <a href="#archive" class="text-amber-800 font-semibold flex items-center gap-1">🔒 সুরক্ষিত আর্কাইভ</a>
-                <a href="#about" class="hover:text-amber-800 transition">আমাদের কথা</a>
-            </nav>
-            <div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="openSubmitModal()" class="bg-amber-800 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-amber-900 transition shadow-sm whitespace-nowrap">
-                    লেখা জমা দিন +
-                    </button>
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center space-x-2 shrink-0">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="w-8 h-8 object-contain mix-blend-multiply" />
+        <span class="text-2xl font-bold text-amber-900 tracking-wide">লিপিপ্রবাহ</span>
+      </a>
+      <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium hidden sm:inline-block">ই-পত্রিকা</span>
+    </div>
 
-    <div id="authArea" class="flex items-center gap-2">
+    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-700">
+      <a href="index.html" class="text-amber-900 font-semibold transition">হোম</a>
+      <a href="writings.html" class="hover:text-amber-800 transition">আপনাদের লেখনী</a>
+      <a href="archive.html" class="hover:text-amber-800 transition flex items-center gap-1">🔒 সুরক্ষিত আর্কাইভ</a>
+      <a href="about.html" class="hover:text-amber-800 transition">আমাদের কথা</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="openSubmitModal()"
+        class="bg-amber-800 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-amber-900 transition shadow-sm whitespace-nowrap">
+        লেখা জমা দিন +
+      </button>
+
+      <div id="authArea" class="flex items-center gap-2">
         <button id="openAuthBtn" type="button" onclick="openAuthModal()"
-            class="text-xs md:text-sm px-3.5 py-2 rounded-full border border-stone-300 text-stone-800 hover:bg-stone-50 transition whitespace-nowrap">
-            লগইন / সাইন আপ
+          class="text-xs md:text-sm px-3.5 py-2 rounded-full border border-stone-300 text-stone-800 hover:bg-stone-50 transition whitespace-nowrap">
+          লগইন / সাইন আপ
         </button>
         <div id="userBadge" class="hidden items-center gap-2">
-            <img id="userAvatar" src="" alt="" class="w-7 h-7 rounded-full object-cover border border-stone-300 hidden" />
-            <span id="userName" class="text-xs md:text-sm font-semibold text-stone-800 whitespace-nowrap"></span>
-            <button type="button" onclick="signOutUser()"
-                class="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 whitespace-nowrap">
-                লগআউট
-            </button>
+          <img id="userAvatar" src="" alt="" class="w-7 h-7 rounded-full object-cover border border-stone-300 hidden" />
+          <span id="userName" class="text-xs md:text-sm font-semibold text-stone-800 whitespace-nowrap"></span>
+          <button type="button" onclick="signOutUser()"
+            class="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 whitespace-nowrap">
+            লগআউট
+          </button>
         </div>
+      </div>
     </div>
-</div>
-            </div>
-        </div>
-    </header>
+  </div>
+</header>
 
     <!-- Hero Section -->
     <section class="max-w-6xl mx-auto px-4 py-8">
