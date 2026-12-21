@@ -182,6 +182,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/app.js"></script>
   <script>
+    
     async function loadLatestWritings() {
       const box = document.getElementById('latestWritings');
       if (typeof db === 'undefined' || !db) {
@@ -193,30 +194,39 @@
         .from('submissions')
         .select('*')
         .in('status', ['approved', 'published'])
-        .order('created_at', { ascending: false })
-        .limit(3);
+        .limit(6);
 
-      if (error || !data || !data.length) {
+      if (error) {
+        console.error('latest writings error:', error);
+        box.innerHTML = '<p class="text-sm text-stone-500">সাম্প্রতিক লেখা লোড করা যায়নি। <a href="writings.html" class="underline text-amber-900">সব লেখা দেখুন</a></p>';
+        return;
+      }
+
+      if (!data || !data.length) {
         box.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো প্রকাশিত লেখা নেই।</p>';
         return;
       }
 
-     box.innerHTML = data.map(item => `
+      const latestThree = [...data]
+        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+        .slice(0, 3);
+
+      box.innerHTML = latestThree.map(item => `
         <article class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-col justify-between shadow-sm">
           <div class="space-y-2">
             <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">${item.category || 'অন্যান্য'}</span>
             <h3 class="text-lg font-bold text-amber-950">
               <a href="writing.html?id=${encodeURIComponent(item.id)}" class="hover:underline">${item.title || ''}</a>
             </h3>
-            <p class="text-sm text-stone-600 whitespace-pre-line line-clamp-3">${item.content || item.body || ''}</p>
+            <p class="text-sm text-stone-600 whitespace-pre-line line-clamp-3">${item.content || ''}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-            <span class="text-stone-500">লেখক: ${item.author_name || item.author || 'অজ্ঞাত'}</span>
+            <span class="text-stone-500">লেখক: ${item.author_name || 'অজ্ঞাত'}</span>
             <a href="writing.html?id=${encodeURIComponent(item.id)}" class="font-semibold text-amber-900 hover:underline">পুরোটা পড়ুন →</a>
           </div>
         </article>
       `).join('');
-    }
+    }}
 
     document.addEventListener('DOMContentLoaded', loadLatestWritings);
   </script>
