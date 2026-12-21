@@ -172,6 +172,25 @@
         .eq('id', targetId)
         .single();
 
+      const nextAfterProfile = new URLSearchParams(window.location.search).get('next') || '';
+    const safeNext = !/^(https?:|\/\/|javascript:|data:)/i.test(nextAfterProfile.trim())
+      ? nextAfterProfile.trim()
+      : '';
+
+    if (isOwner && safeNext) {
+      const bar = document.createElement('div');
+      bar.className = 'bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3';
+      const ctaLabel = safeNext.includes('writings.html') ? 'লেখা জমা দিন →' : 'পরবর্তী পাতায় যান →';
+      bar.innerHTML = `
+        <span class="text-sm text-amber-950">লগইন সম্পন্ন! চাইলে এখনই পরবর্তী ধাপে যেতে পারেন।</span>
+        <div class="flex items-center gap-2">
+          <a href="${escapeHtml(safeNext)}" class="px-4 py-1.5 rounded-xl bg-amber-950 text-white text-xs font-semibold">${ctaLabel}</a>
+          <a href="index.html" class="px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white">হোম ফিড</a>
+        </div>
+      `;
+      document.querySelector('main').prepend(bar);
+    }
+
       if (!profile && isOwner) {
         const meta = session.user.user_metadata || {};
         const fallback = {
