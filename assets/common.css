@@ -1,1 +1,13 @@
 
+/* লিপিপ্রবাহ — গ্লোবাল টাইপোগ্রাফি */
+html, body {
+  font-family: 'Adorsho Lipi', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Kalpurush', 'Adorsho Lipi', 'Hind Siliguri', serif;
+}
+
+.reader-body, article p {
+  font-family: 'Adorsho Lipi', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', serif;
+}
