@@ -188,43 +188,41 @@
 
     </main>
 
-    <!-- Auth Modal -->
+    <!-- Auth Modal (Floating Logo + Side-by-Side Header, No Watermark) -->
 <div id="authModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-[2px] hidden items-center justify-center z-50 p-4">
-  <div class="bg-[#fdfcf9] w-full max-w-md rounded-3xl p-7 md:p-8 border border-stone-200/90 shadow-2xl relative space-y-5 overflow-hidden">
-    <!-- হালকা ব্যাকগ্রাউন্ড ওয়াটারমার্ক (পড়ায় বিরক্তি তৈরি করবে না) -->
-    <img src="assets/lipiprobaho-logo.png" alt="" aria-hidden="true"
-      class="pointer-events-none select-none absolute -bottom-10 -right-10 w-56 h-56 object-contain opacity-[0.06]" />
-
+  <div class="bg-[#fdfcf9] w-full max-w-md rounded-3xl p-7 md:p-8 border border-stone-200/90 shadow-2xl relative space-y-5">
     <button type="button" onclick="closeAuthModal()" aria-label="বন্ধ করুন"
-      class="relative z-10 ml-auto w-9 h-9 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 flex items-center justify-center text-lg transition">
+      class="absolute top-5 right-5 w-9 h-9 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 flex items-center justify-center text-lg transition">
       ✕
     </button>
 
-    <div class="relative z-10 space-y-2 -mt-6">
-      <div class="w-16 h-16 rounded-2xl bg-white border border-stone-200/90 p-1.5 flex items-center justify-center shadow-sm">
-        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ লোগো" class="w-full h-full object-contain" />
+    <!-- বাম পাশে বড় ভাসমান লোগো (বর্ডার ছাড়া শুধু শ্যাডো) + ডান পাশে শিরোনাম -->
+    <div class="flex items-center gap-4 pr-8">
+      <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ লোগো"
+        class="w-24 h-24 md:w-28 md:h-28 object-contain shrink-0 mix-blend-multiply drop-shadow-[0_10px_18px_rgba(69,26,3,0.18)]" />
+
+      <div class="space-y-1">
+          <h3 class="text-2xl md:text-3xl font-bold text-stone-900 leading-tight">
+          লিপিপ্রবাহে <span class="text-amber-800">স্বাগতম</span>
+            </h3>
+        <p class="text-xs text-stone-600 leading-relaxed pt-0.5">
+          জিমেইল বা ইমেইলে পাঠানো OTP / Magic Link দিয়ে প্রবেশ করুন।
+        </p>
       </div>
-      <p class="text-xs font-medium text-stone-500 pt-1">আবার স্বাগতম</p>
-      <h3 class="text-2xl md:text-3xl font-bold text-stone-900 leading-tight">
-        লিপিপ্রবাহে <span class="text-amber-800">লগইন</span>
-      </h3>
-      <p class="text-sm text-stone-600 leading-relaxed">
-        আপনার ইমেইল ঠিকানায় পাঠানো লগইন লিঙ্ক/কোড বা জিমেইল দিয়ে প্রবেশ করুন।
-      </p>
     </div>
 
     <button type="button" onclick="signInWithGoogle()"
-      class="relative z-10 w-full py-3 px-4 rounded-xl bg-white border border-stone-300 text-sm font-semibold text-stone-800 hover:bg-amber-50/50 hover:border-amber-700/40 transition flex items-center justify-center gap-2.5 shadow-sm">
-      <span>Google (Gmail) দিয়ে চালিয়ে যান</span>
+      class="w-full py-3 px-4 rounded-xl bg-white border border-stone-300 text-sm font-semibold text-stone-800 hover:bg-amber-50/50 hover:border-amber-700/40 transition flex items-center justify-center gap-2.5 shadow-sm">
+      <span>Gmail দিয়ে চালিয়ে যান</span>
     </button>
 
-    <div class="relative z-10 flex items-center py-0.5">
+    <div class="flex items-center py-0.5">
       <div class="flex-grow border-t border-stone-200"></div>
-      <span class="px-3 text-[11px] text-stone-400">অথবা ইমেইল দিয়ে</span>
+      <span class="px-3 text-[11px] text-stone-400">অথবা</span>
       <div class="flex-grow border-t border-stone-200"></div>
     </div>
 
-    <div class="relative z-10 space-y-3">
+    <div class="space-y-3">
       <div>
         <label for="authEmail" class="block text-xs font-semibold text-stone-800 mb-1.5">ইমেইল ঠিকানা</label>
         <input id="authEmail" type="email" placeholder="আপনার ইমেইল"
@@ -254,13 +252,13 @@
           </button>
           <button type="button" onclick="signUpWithPassword()"
             class="text-xs py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-800 font-semibold hover:bg-stone-50 transition">
-            নতুন অ্যাকাউন্ট
+            নতুন অ্যাকাউন্ট তৈরি
           </button>
         </div>
       </div>
     </div>
 
-    <p id="authStatus" class="relative z-10 text-xs text-stone-600 min-h-[1rem] border-t border-stone-100 pt-3"></p>
+    <p id="authStatus" class="text-xs text-stone-600 min-h-[1rem] border-t border-stone-100 pt-3"></p>
   </div>
 </div>
     
