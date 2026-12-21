@@ -71,7 +71,7 @@
 
   <footer class="border-t border-stone-200 bg-white">
     <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500">
-      <span>©️ Arnab Dutta Originals — লিপিপ্রবাহ</span>
+      <span>©️ Team লিপিপ্রবাহ</span>
       <div class="flex items-center gap-4">
         <a href="index.html" class="hover:text-amber-900">হোম</a>
         <a href="writings.html" class="hover:text-amber-900">আপনাদের লেখনী</a>
@@ -102,7 +102,7 @@
     }
 
     async function initLoginPage() {
-      const client = getClient();
+      const  = get();
       const errEl = document.getElementById('loginError');
       const reasonEl = document.getElementById('loginReason');
       const nextUrl = getSafeNextUrl();
@@ -131,6 +131,21 @@
       document.getElementById('goProfileBtn').href = profileTarget;
 
       const { data: { session } } = await client.auth.getSession();
+      if (session) {
+        document.getElementById('alreadyLoggedInBox').classList.remove('hidden');
+        document.getElementById('loggedInEmail').textContent = `লগইন করা আছে: ${session.user.email || ''}`;
+        if (window.location.hash.includes('access_token') || urlParams.get('code')) {
+          window.location.replace(profileTarget);
+          return;
+        }
+      }
+
+      // এই অংশটা এখানে যোগ করুন
+      client.auth.onAuthStateChange((event, authSession) => {
+        if (authSession && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) {
+          window.location.replace(profileTarget);
+        }
+      });
       if (session) {
         document.getElementById('alreadyLoggedInBox').classList.remove('hidden');
         document.getElementById('loggedInEmail').textContent = `লগইন করা আছে: ${session.user.email || ''}`;
