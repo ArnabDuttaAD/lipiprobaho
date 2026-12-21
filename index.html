@@ -254,34 +254,41 @@
     }
 
     async function trackAndLoadVisits() {
-      const el = document.getElementById('visitCount');
-      const client = getDb();
-      if (!el || !client) return;
+  const el = document.getElementById('visitCount');
+  const client = getDb();
+  if (!el || !client) return;
 
-      const sessionKey = 'lipiprobaho_counted_home';
-      try {
-        if (!sessionStorage.getItem(sessionKey)) {
-          const { data, error } = await client.rpc('increment_page_view', { p_key: 'home' });
-          if (!error && data !== null && data !== undefined) {
-            sessionStorage.setItem(sessionKey, '1');
-            el.textContent = Number(data).toLocaleString('bn-BD');
-            return;
-          }
-        }
+  const sessionKey = 'lipiprobaho_counted_home';
+  const cacheKey = 'lipiprobaho_last_views';
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached) el.textContent = Number(cached).toLocaleString('bn-BD');
 
-        const { data, error } = await client
-          .from('site_stats')
-          .select('views')
-          .eq('page_key', 'home')
-          .single();
-
-        if (!error && data && typeof data.views === 'number') {
-          el.textContent = data.views.toLocaleString('bn-BD');
-        }
-      } catch (err) {
-        console.error('visit counter error:', err);
+  try {
+    if (!sessionStorage.getItem(sessionKey)) {
+      const { data, error } = await client.rpc('increment_page_view', { p_key: 'home' });
+      if (!error && data !== null && data !== undefined) {
+        const num = Number(data);
+        sessionStorage.setItem(sessionKey, '1');
+        sessionStorage.setItem(cacheKey, String(num));
+        el.textContent = num.toLocaleString('bn-BD');
+        return;
       }
     }
+
+    const { data, error } = await client
+      .from('site_stats')
+      .select('views')
+      .eq('page_key', 'home')
+      .single();
+
+    if (!error && data && typeof data.views === 'number') {
+      sessionStorage.setItem(cacheKey, String(data.views));
+      el.textContent = data.views.toLocaleString('bn-BD');
+    }
+  } catch (err) {
+    console.error('visit counter error:', err);
+  }
+}
 
     document.addEventListener('DOMContentLoaded', () => {
       loadLatestWritings();
