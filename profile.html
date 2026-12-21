@@ -177,7 +177,8 @@
         const meta = session.user.user_metadata || {};
         const fallback = {
           id: session.user.id,
-          full_name: meta.full_name || meta.name || 'নতুন লেখক',
+          email: session.user.email || '',
+          display_name: meta.full_name || meta.name || 'নতুন লেখক',
           avatar_url: meta.avatar_url || meta.picture || ''
         };
         const { data: created } = await client.from('profiles').insert(fallback).select().single();
@@ -192,7 +193,7 @@
       document.getElementById('profileCard').classList.remove('hidden');
       document.getElementById('writingsSection').classList.remove('hidden');
 
-      document.getElementById('profileName').textContent = profile.full_name || 'লেখক';
+      document.getElementById('profileName').textContent = profile.display_name || 'লেখক';
       if (profile.avatar_url) document.getElementById('profileAvatar').src = profile.avatar_url;
 
       const locParts = [profile.city, profile.country].filter(Boolean);
@@ -204,7 +205,7 @@
         const form = document.getElementById('editProfileForm');
         toggleBtn.classList.remove('hidden');
 
-        document.getElementById('editName').value = profile.full_name || '';
+        document.getElementById('editName').value = profile.display_name || '';
         document.getElementById('editAvatar').value = profile.avatar_url || '';
         document.getElementById('editCity').value = profile.city || '';
         document.getElementById('editCountry').value = profile.country || '';
@@ -218,7 +219,7 @@
           status.textContent = 'সেভ হচ্ছে...';
 
           const updates = {
-            full_name: document.getElementById('editName').value.trim(),
+            display_name: document.getElementById('editName').value.trim(),
             avatar_url: document.getElementById('editAvatar').value.trim(),
             city: document.getElementById('editCity').value.trim(),
             country: document.getElementById('editCountry').value.trim(),
