@@ -184,7 +184,7 @@
         <article class="p-5 rounded-2xl bg-white border border-stone-200 space-y-2 shadow-sm">
           <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">${item.category || ''}</span>
           <h2 class="text-lg font-bold text-stone-900">${item.title || ''}</h2>
-          <p class="text-sm text-stone-600 whitespace-pre-line line-clamp-4">${item.body || ''}</p>
+          <p class="text-sm text-stone-600 whitespace-pre-line line-clamp-4">${item.content || item.body || ''}</p>
           <p class="text-xs text-stone-500 pt-1">লেখক: ${item.author_name || 'অজানা'}</p>
         </article>
       `).join('');
@@ -202,7 +202,7 @@
         author_name: document.getElementById('authorName').value.trim(),
         category: document.getElementById('categorySelect').value,
         title: document.getElementById('titleInput').value.trim(),
-        body: document.getElementById('bodyInput').value.trim(),
+        content: document.getElementById('bodyInput').value.trim(),
         status: 'pending'
       };
 
