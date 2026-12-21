@@ -1,679 +1,224 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>লিপিপ্রবাহ - বাংলার মুক্ত সাহিত্য ও সুরক্ষিত আর্কাইভ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Noto Serif Bengali', serif;
-        }
-        .secure-reader {
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-লেখকের আর্কাইভ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    body, button, input, select, textarea {
+      font-family: 'Adorsho Lipi', 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Kalpurush', 'Adorsho Lipi', 'Hind Siliguri', serif;
+    }
+  </style>
 </head>
-<body class="bg-stone-50 text-stone-900 antialiased" oncontextmenu="return false;">
+<body class="bg-[#fdfbf7] text-stone-800 antialiased">
 
-    <!-- Header -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-    <div class="flex items-center space-x-2 shrink-0">
-      <a href="index.html" class="flex items-center gap-2">
-        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="w-8 h-8 object-contain mix-blend-multiply" />
-        <span class="text-2xl font-bold text-amber-900 tracking-wide">লিপিপ্রবাহ</span>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#fdfbf7]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="h-9 w-9 rounded-lg object-cover border border-stone-200" />
+        <span class="font-display text-2xl font-bold text-amber-950">লিপিপ্রবাহ</span>
       </a>
-      <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium hidden sm:inline-block">ই-পত্রিকা</span>
-    </div>
 
-    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-700">
-      <a href="index.html" class="text-amber-900 font-semibold transition">হোম</a>
-      <a href="writings.html" class="hover:text-amber-800 transition">আপনাদের লেখনী</a>
-      <a href="archive.html" class="hover:text-amber-800 transition flex items-center gap-1">🔒 সুরক্ষিত আর্কাইভ</a>
-      <a href="about.html" class="hover:text-amber-800 transition">আমাদের কথা</a>
-    </nav>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="index.html" class="text-amber-950 font-semibold border-b-2 border-amber-900 pb-0.5">হোম</a>
+        <a href="writings.html" class="hover:text-amber-900 transition">আপনাদের লেখনী</a>
+        <a href="archive.html" class="hover:text-amber-900 transition">🔒 সুরক্ষিত আর্কাইভ</a>
+        <a href="about.html" class="hover:text-amber-900 transition">আমাদের কথা</a>
+      </nav>
 
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="openSubmitModal()"
-        class="bg-amber-800 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-amber-900 transition shadow-sm whitespace-nowrap">
+      <a href="writings.html#submit" class="px-4 py-2 rounded-full bg-amber-900 text-white text-sm font-medium hover:bg-amber-800 transition shrink-0">
         লেখা জমা দিন +
-      </button>
-
-      <div id="authArea" class="flex items-center gap-2">
-        <button id="openAuthBtn" type="button" onclick="openAuthModal()"
-          class="text-xs md:text-sm px-3.5 py-2 rounded-full border border-stone-300 text-stone-800 hover:bg-stone-50 transition whitespace-nowrap">
-          লগইন / সাইন আপ
-        </button>
-        <div id="userBadge" class="hidden items-center gap-2">
-          <img id="userAvatar" src="" alt="" class="w-7 h-7 rounded-full object-cover border border-stone-300 hidden" />
-          <span id="userName" class="text-xs md:text-sm font-semibold text-stone-800 whitespace-nowrap"></span>
-          <button type="button" onclick="signOutUser()"
-            class="text-xs px-2.5 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 whitespace-nowrap">
-            লগআউট
-          </button>
-        </div>
-      </div>
+      </a>
     </div>
-  </div>
-</header>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 py-8">
-        <div class="bg-gradient-to-r from-stone-900 via-stone-800 to-amber-950 rounded-2xl p-8 md:p-12 text-stone-100 shadow-xl relative overflow-hidden">
-            <span class="bg-amber-500/20 text-amber-300 text-xs px-3 py-1 rounded-full uppercase tracking-wider border border-amber-500/30">স্বাধীন লেখার অবিরত ধারা</span>
-            <h1 class="text-3xl md:text-5xl font-bold mt-4 mb-3 leading-tight">সাহিত্যের মুক্তাঙ্গনে আপনাকে স্বাগতম</h1>
-            <p class="text-stone-300 max-w-xl text-sm md:text-base mb-6">আপনার ভেতরের সৃজনশীলতাকে দিন মুক্ত প্রকাশ। কোনো জটিলতা ছাড়াই আজই প্রকাশ করুন আপনার কবিতা বা গল্প। সঙ্গে থাকছে সম্পূর্ণ সুরক্ষিত ফ্রি বুক আর্কাইভ।</p>
-            <div class="flex gap-4">
-                <a href="archive.html" class="bg-amber-700 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-600 transition shadow">
-                    সুরক্ষিত আর্কাইভ দেখুন
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Section -->
-    <main class="max-w-6xl mx-auto px-4 py-6 space-y-12">
-
-        <!-- Community Feed -->
-        <section id="feed" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 space-y-4">
-                <div class="flex items-center justify-between border-b border-stone-200 pb-2 font-bold text-lg text-stone-900">
-                    <span>সাম্প্রতিক সাহিত্য সৃষ্টি</span>
-                </div>
-
-                <article class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center space-x-2 text-xs text-stone-500 mb-2">
-                        <span class="bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-medium border border-amber-200">কবিতা</span>
-                        <span>•</span>
-                        <span>১০ মিনিট আগে প্রকাশিত</span>
-                    </div>
-                    <h2 class="text-xl font-bold text-stone-900 hover:text-amber-800 cursor-pointer mb-2">শরতের শেষ রোদ্দুর</h2>
-                    <p class="text-stone-700 text-sm line-clamp-2 mb-4">শিউলিঝরা ভোরে কুয়াশার চাদর সরিয়ে যখন রোদ এসে পড়ে মেঠো পথে, মন তখন ফিরে যেতে চায় হারানো শৈশবের দিনগুলোতে...</p>
-                    <div class="flex items-center justify-between text-xs text-stone-600 pt-3 border-t border-stone-100">
-                        <span class="font-semibold text-stone-800">লেখক: প্রদীপ্ত রায়</span>
-                        <div class="flex space-x-4">
-                            <span>❤️ ৪৪ লাইক</span>
-                            <span>💬 ১২ মন্তব্য</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center space-x-2 text-xs text-stone-500 mb-2">
-                        <span class="bg-stone-100 text-stone-800 px-2 py-0.5 rounded font-medium border border-stone-200">ছোটগল্প</span>
-                        <span>•</span>
-                        <span>১ ঘণ্টা আগে প্রকাশিত</span>
-                    </div>
-                    <h2 class="text-xl font-bold text-stone-900 hover:text-amber-800 cursor-pointer mb-2">পুরনো ঘড়িটার টিকটিক শব্দ</h2>
-                    <p class="text-stone-700 text-sm line-clamp-2 mb-4">দেওয়ালের কোনায় ঝুলে থাকা প্রাচীন ঘড়িটা যেন থামিয়ে দিতে চায় সময়ের গতি। সুমিত্রবাবু চশমার ফাঁক দিয়ে তাকালেন পুরনো ডায়রির পাতার দিকে...</p>
-                    <div class="flex items-center justify-between text-xs text-stone-600 pt-3 border-t border-stone-100">
-                        <span class="font-semibold text-stone-800">লেখক: অনামিকা সেন</span>
-                        <div class="flex space-x-4">
-                            <span>❤️ ৬৮ লাইক</span>
-                            <span>💬 ১৯ মন্তব্য</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Sidebar -->
-            <aside class="space-y-6">
-                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-                    <h3 class="font-bold text-stone-900 mb-3 border-b pb-2">বিভাগসমূহ</h3>
-                    <div class="space-y-2 text-sm text-stone-700">
-                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">✨ কবিতার ধারা</a>
-                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">📖 ছোটগল্পের ঝুলি</a>
-                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">🖋️ প্রবন্ধ ও মতামত</a>
-                        <a href="#" class="block p-2 rounded hover:bg-stone-50 transition">🌿 অণুকবিতা</a>
-                    </div>
-                </div>
-            </aside>
-        </section>
-
-        <!-- USP Archive Library -->
-        <section id="archive" class="bg-amber-50/60 border border-amber-200/60 rounded-2xl p-6 md:p-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
-                <div>
-                    <span class="bg-amber-800 text-white text-xs px-3 py-1 rounded-full font-medium">স্বতন্ত্র বৈশিষ্ট্য (USP)</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-stone-900 mt-2">লিপিপ্রবাহ সুরক্ষিত আর্কাইভ লাইব্রেরি</h2>
-                    <p class="text-stone-700 text-sm mt-1">বিনামূল্যে পড়ুন ক্লাসিক ও দুর্লভ গ্রন্থাবলী। সম্পূর্ণ কপিরাইট সুরক্ষিত—ডাউনলোড, টেক্সট কপি বা স্ক্রিনশট নিষিদ্ধ।</p>
-                </div>
-                <div class="mt-4 md:mt-0 text-xs bg-white px-4 py-2 rounded-lg border border-amber-300 text-amber-900 font-medium shadow-sm">
-                    🛡️ Anti-Copy & Secure Reader Active
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="h-40 bg-gradient-to-br from-stone-900 to-amber-950 rounded-lg flex items-center justify-center text-amber-100 text-lg font-bold mb-4 shadow-inner">
-                            নির্বাচিত কাব্য সংকলন
-                        </div>
-                        <h3 class="font-bold text-stone-900">সঞ্চয়িতা ও অন্যান্য</h3>
-                        <p class="text-xs text-stone-500 mt-1">সংকলক: লিপিপ্রবাহ সম্পাদনা পর্ষদ</p>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-stone-100 flex items-center justify-between">
-                        <span class="text-xs text-emerald-700 font-medium">● ফ্রি অনলাইন রিডিং</span>
-                        <button onclick="openSecureReader('সঞ্চয়িতা ও অন্যান্য')" class="bg-amber-800 hover:bg-amber-900 text-white text-xs px-3 py-1.5 rounded transition font-medium">
-                            পড়ুন
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="h-40 bg-gradient-to-br from-amber-900 to-stone-900 rounded-lg flex items-center justify-center text-amber-100 text-lg font-bold mb-4 shadow-inner">
-                            চিরায়ত ছোটগল্প
-                        </div>
-                        <h3 class="font-bold text-stone-900">কালের যাত্রার সাক্ষী</h3>
-                        <p class="text-xs text-stone-500 mt-1">বিশেষ সংস্করণ</p>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-stone-100 flex items-center justify-between">
-                        <span class="text-xs text-emerald-700 font-medium">● ফ্রি অনলাইন রিডিং</span>
-                        <button onclick="openSecureReader('কালের যাত্রার সাক্ষী')" class="bg-amber-800 hover:bg-amber-900 text-white text-xs px-3 py-1.5 rounded transition font-medium">
-                            পড়ুন
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="bg-white border border-stone-200 rounded-2xl p-6 md:p-8 shadow-sm">
-            <h2 class="text-2xl font-bold text-stone-900 mb-3">আমাদের কথা</h2>
-            <p class="text-stone-700 text-sm md:text-base leading-relaxed">
-                লিপিপ্রবাহ হলো বাংলা কবিতা, গল্প, প্রবন্ধ ও সুরক্ষিত গ্রন্থপাঠের একটি উন্মুক্ত ডিজিটাল আঙিনা। প্রথম ছয় মাস পাঠক ও লেখকদের জন্য সবকিছু সম্পূর্ণ বিনামূল্যে রাখা হয়েছে—যাতে নতুন ও অভিজ্ঞ লেখকেরা ঝামেলামুক্তভাবে তাঁদের লেখা প্রকাশ করতে পারেন।
-            </p>
-        </section>
-
-    </main>
-
-    <!-- Auth Modal (Floating Logo + Side-by-Side Header, No Watermark) -->
-<div id="authModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-[2px] hidden items-center justify-center z-50 p-4">
-  <div class="bg-[#fdfcf9] w-full max-w-lg max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-3xl p-7 md:p-8 border border-stone-200/90 shadow-2xl relative space-y-5">
-    <button type="button" onclick="closeAuthModal()" aria-label="বন্ধ করুন"
-      class="absolute top-5 right-5 w-9 h-9 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 flex items-center justify-center text-lg transition">
-      ✕
-    </button>
-
-    <!-- বাম পাশে বড় ভাসমান লোগো (বর্ডার ছাড়া শুধু শ্যাডো) + ডান পাশে শিরোনাম -->
-    <div class="flex items-center gap-4 min-w-0 pr-8">
-      <!--<img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ লোগো"
-        class="w-24 h-24 md:w-28 md:h-28 object-contain shrink-0 mix-blend-multiply drop-shadow-[0_10px_18px_rgba(69,26,3,0.18)]" />-->
-        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ লোগো"
-  class="w-20 h-20 md:w-24 md:h-24 object-contain shrink-0 rounded-2xl mix-blend-multiply drop-shadow-[0_10px_18px_rgba(69,26,3,0.18)]" />
-
-      <div class="space-y-1 min-w-0 flex-1">
-          <h3 class="text-xl md:text-2xl font-bold text-stone-900 leading-tight break-words">
-          লিপিপ্রবাহে <span class="text-amber-800">স্বাগতম</span>
-            </h3>
-        <p class="text-xs text-stone-600 leading-relaxed pt-0.3">
-          জিমেইল বা ইমেইলে পাঠানো OTP / Magic Link দিয়ে প্রবেশ করুন
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 pt-12 pb-10 md:pt-16 md:pb-14">
+    <div class="grid md:grid-cols-12 gap-8 items-center bg-white rounded-3xl border border-stone-200 p-7 md:p-12 shadow-sm">
+      <div class="md:col-span-8 space-y-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium">
+          বিজ্ঞাপনমুক্ত বাংলা সাহিত্য মঞ্চ
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold text-amber-950 leading-tight">
+          শব্দের স্রোতে ভেসে থাকুক আপনাদের লেখনী
+        </h1>
+        <p class="text-base md:text-lg text-stone-600 leading-relaxed max-w-2xl">
+          লিপিপ্রবাহে প্রতিটি বিভাগ আলাদাভাবে সাজানো—যাতে পাঠক সহজে পছন্দের লেখা খুঁজে পান, আর লেখকেরা নির্বিঘ্নে নিজের কবিতা, গল্প বা ভ্রমণকাহিনী জমা দিতে পারেন।
         </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="writings.html" class="px-6 py-3 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900 transition">
+            আপনাদের লেখনী পড়ুন →
+          </a>
+          <a href="writings.html#submit" class="px-6 py-3 rounded-xl border border-stone-300 text-stone-800 text-sm font-semibold hover:bg-stone-100 transition">
+            নতুন লেখা জমা দিন
+          </a>
+          <a href="archive.html" class="px-5 py-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-sm font-medium hover:bg-amber-100 transition">
+            সুরক্ষিত আর্কাইভ
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 bg-[#fdfbf7] rounded-2xl border border-stone-200 p-6 space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-900">এক নজরে সাইট</p>
+        <ul class="space-y-3 text-sm text-stone-700">
+          <li class="flex items-center justify-between border-b border-stone-200 pb-2">
+            <span>সাহিত্য বিভাগ</span>
+            <strong class="text-amber-950">৭টি</strong>
+          </li>
+          <li class="flex items-center justify-between border-b border-stone-200 pb-2">
+            <span>লেখা জমা ও রেটিং</span>
+            <strong class="text-amber-950">লাইভ</strong>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>পাঠকের মন্তব্য</span>
+            <strong class="text-amber-950">সক্রিয়</strong>
+          </li>
+        </ul>
+        <a href="about.html" class="block text-center text-xs font-semibold text-amber-900 hover:underline pt-1">
+          আমাদের কথা ও নীতিমালা জানুন →
+        </a>
       </div>
     </div>
+  </section>
 
-    <button type="button" onclick="signInWithGoogle()"
-      class="w-full py-3 px-4 rounded-xl bg-white border border-stone-300 text-sm font-semibold text-stone-800 hover:bg-amber-50/50 hover:border-amber-700/40 transition flex items-center justify-center gap-2.5 shadow-sm whitespace-nowrap">
-        <span>Gmail দিয়ে চালিয়ে যান</span>
-    </button>
-
-    <div class="flex items-center py-0.5">
-      <div class="flex-grow border-t border-stone-200"></div>
-      <span class="px-3 text-[11px] text-stone-400">অথবা</span>
-      <div class="flex-grow border-t border-stone-200"></div>
-    </div>
-
-    <div class="space-y-3">
+  <!-- 7 Categories Direct Links -->
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
       <div>
-        <label for="authEmail" class="block text-xs font-semibold text-stone-800 mb-1.5">ইমেইল ঠিকানা</label>
-        <input id="authEmail" type="email" placeholder="আপনার ইমেইল"
-          class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-amber-800" />
+        <h2 class="text-2xl md:text-3xl font-bold text-amber-950">বিভাগ অনুযায়ী লেখনী</h2>
+        <p class="text-sm text-stone-600 mt-1">যেকোনো বিভাগে ক্লিক করলে সরাসরি সেই বিভাগের লেখাগুলো খুলে যাবে।</p>
       </div>
-
-      <button type="button" onclick="sendMagicLink()"
-        class="w-full py-3 px-4 rounded-xl bg-amber-950 hover:bg-amber-900 text-amber-50 text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
-        <span>ইমেলে OTP / Magic Link পাঠান</span>
-        <span aria-hidden="true">↗</span>
-      </button>
-
-      <div class="pt-1 text-center">
-        <button type="button" onclick="togglePasswordAuth()"
-          class="text-xs font-medium text-amber-900 hover:underline">
-          পাসওয়ার্ড দিয়ে লগইন বা নতুন অ্যাকাউন্ট তৈরি
-        </button>
-      </div>
-
-      <div id="passwordAuthBox" class="hidden space-y-2.5 pt-2 border-t border-stone-200/80">
-        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (অন্তত ৬ অক্ষর)"
-          class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-amber-800" />
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="signInWithPassword()"
-            class="text-xs py-2.5 px-3 rounded-xl bg-amber-800 text-white font-semibold hover:bg-amber-900 transition">
-            পাসওয়ার্ডে লগইন
-          </button>
-          <button type="button" onclick="signUpWithPassword()"
-            class="text-xs py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-800 font-semibold hover:bg-stone-50 transition">
-            নতুন অ্যাকাউন্ট
-          </button>
-        </div>
-      </div>
+      <a href="writings.html" class="text-sm font-semibold text-amber-900 hover:underline">সব লেখা দেখুন →</a>
     </div>
 
-    <p id="authStatus" class="text-xs text-stone-600 min-h-[1rem] border-t border-stone-100 pt-3"></p>
-  </div>
-</div>
-    
-    <!-- Submission Modal -->
-    <div id="submitModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="bg-stone-900 text-stone-100 px-6 py-4 flex items-center justify-between">
-                <h3 class="font-bold text-lg">আপনার লেখা জমা দিন</h3>
-                <button onclick="closeSubmitModal()" class="text-stone-400 hover:text-white text-lg font-bold px-2">✕</button>
-            </div>
-            <form id="submissionForm" onsubmit="handleSubmission(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">আপনার নাম / লেখকের নাম</label>
-                    <input id="authorName" type="text" required placeholder="যেমন: সুমিত্র সেনগুপ্ত" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">বিভাগ</label>
-                    <select id="category" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800">
-                        <option value="কবিতা">কবিতা</option>
-                        <option value="ছোটগল্প">ছোটগল্প</option>
-                        <option value="প্রবন্ধ">প্রবন্ধ</option>
-                        <option value="অণুকবিতা">অণুকবিতা</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">লেখার শিরোনাম</label>
-                    <input id="title" type="text" required placeholder="লেখার নাম দিন" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">আপনার কবিতা বা গল্প এখানে লিখুন বা পেস্ট করুন</label>
-                    <textarea id="content" rows="5" required placeholder="আপনার লেখাটি এখানে লিখুন..." class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:border-amber-800"></textarea>
-                </div>
-                <button id="submitBtn" type="submit" class="w-full bg-amber-800 hover:bg-amber-900 text-white py-2.5 rounded-lg text-sm font-semibold transition">
-                    প্রকাশের জন্য পাঠান
-                </button>
-            </form>
-        </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <a href="writings.html?category=%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A6%BE" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">কবিতা</p>
+        <p class="text-xs text-stone-500 mt-1">ছন্দ, ভাবনা ও আধুনিক পদ্য</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%89%E0%A6%AA%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">উপন্যাস</p>
+        <p class="text-xs text-stone-500 mt-1">ধারাবাহিক ও পূর্ণাঙ্গ আখ্যান</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%9B%E0%A7%8B%E0%A6%9F%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">ছোট গল্প</p>
+        <p class="text-xs text-stone-500 mt-1">জীবনের টুকরো ও পূর্ণাঙ্গ গল্প</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%85%E0%A6%A3%E0%A7%81%20%E0%A6%97%E0%A6%B2%E0%A7%8D%E0%A6%AA" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">অণু গল্প</p>
+        <p class="text-xs text-stone-500 mt-1">সংক্ষিপ্ত অথচ তীক্ষ্ণ কাহিনী</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%85%E0%A6%A3%E0%A7%81%20%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%A4%E0%A6%BE" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">অণু কবিতা</p>
+        <p class="text-xs text-stone-500 mt-1">স্বল্প পঙ্‌ক্তিতে গভীর অনুভব</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%AE%E0%A6%A3%20%E0%A6%95%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A8%E0%A7%80" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">ভ্রমণ কাহিনী</p>
+        <p class="text-xs text-stone-500 mt-1">পাহাড়, পথ ও স্মৃতির ডায়েরি</p>
+      </a>
+      <a href="writings.html?category=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7" class="group bg-white rounded-2xl border border-stone-200 p-5 hover:border-amber-800 hover:shadow-sm transition">
+        <p class="text-lg font-bold text-amber-950 group-hover:text-amber-800">প্রবন্ধ</p>
+        <p class="text-xs text-stone-500 mt-1">বিশ্লেষণ, সংস্কৃতি ও সমাজচিন্তা</p>
+      </a>
+      <a href="writings.html" class="group bg-amber-950 text-white rounded-2xl p-5 hover:bg-amber-900 transition flex flex-col justify-between">
+        <p class="text-lg font-bold">সব বিভাগ</p>
+        <p class="text-xs text-amber-100 mt-1">একসাথে সব প্রকাশিত লেখা →</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Published Writings (Dynamic from Supabase) -->
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-amber-950">সাম্প্রতিক প্রকাশিত লেখা</h2>
+        <p class="text-sm text-stone-600 mt-0.5">সর্বশেষ অনুমোদিত লেখাগুলো এখান থেকেই রিডার পেজে খুলবে।</p>
+      </div>
+      <a href="writings.html" class="text-sm font-semibold text-amber-900 hover:underline">সব দেখুন</a>
     </div>
 
-    <!-- Secure Reader Modal -->
-    <div id="secureReaderModal" class="fixed inset-0 bg-stone-950/80 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="bg-stone-900 text-stone-100 px-6 py-4 flex items-center justify-between">
-                <div>
-                    <h3 id="modalBookTitle" class="font-bold text-lg">বইয়ের নাম</h3>
-                    <p class="text-xs text-amber-400">⚠️ সুরক্ষিত রিডার মোড: ডাউনলোড, কপি ও স্ক্রিনশট নিষিদ্ধ</p>
-                </div>
-                <button onclick="closeSecureReader()" class="text-stone-400 hover:text-white text-lg font-bold px-2">✕</button>
-            </div>
-            <div class="p-8 overflow-y-auto secure-reader bg-stone-50 select-none text-stone-800 leading-loose text-base space-y-4">
-                <p>পৃষ্ঠা ১: এই অংশটি সম্পূর্ণ নিরাপদ এবং এনক্রিপ্টেড মোডে প্রদর্শিত হচ্ছে। ব্রাউজারের কপি বা ডাউনলোড সুরক্ষা সক্রিয় থাকার কারণে এই পৃষ্ঠার কোনো লেখা কপি করা সম্ভব নয়।</p>
-                <p>অধ্যায় প্রথম: বাংলার মাঠঘাট, নদীমাতৃক প্রকৃতি এবং মানব মনের গভীরে লুকিয়ে থাকা আবেগগুলোই আমাদের সাহিত্যের মূল উৎস। লিপিপ্রবাহ এই ঐতিহ্যকে বাঁচিয়ে রাখতে বদ্ধপরিকর।</p>
-                <p>পৃষ্ঠা ২: সুরক্ষিত আর্কাইভের মূল উদ্দেশ্য হলো লেখকদের বুদ্ধিবৃত্তিক অধিকার রক্ষা করা এবং পাঠকদের সামনে বিশুদ্ধ সাহিত্য তুলে ধরা।</p>
-            </div>
-            <div class="bg-stone-100 px-6 py-3 border-t text-center text-xs text-stone-500">
-                লিপিপ্রবাহ ডিজিটাল প্রটেকশন সিস্টেম দ্বারা সুরক্ষিত © ২০২৬
-            </div>
-        </div>
+    <div id="latestWritings" class="grid md:grid-cols-3 gap-5">
+      <p class="text-sm text-stone-500">সাম্প্রতিক লেখা লোড হচ্ছে...</p>
     </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://jvzrbfvbcpymltyardza.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2enJiZnZiY3B5bWx0eWFyZHphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzYwMDQsImV4cCI6MjExMzQxMjAwNH0.pXj5hv-JGq5DqbFME7X-dmIdhz49uNuYmuS1qyUu6WA';
-        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  <!-- Separate Pages Hub -->
+  <section class="max-w-6xl mx-auto px-4 py-8 pb-16">
+    <div class="grid md:grid-cols-3 gap-5">
+      <a href="writings.html" class="bg-white rounded-2xl border border-stone-200 p-6 hover:border-amber-800 transition">
+        <h3 class="text-xl font-bold text-amber-950">আপনাদের লেখনী</h3>
+        <p class="text-sm text-stone-600 mt-2">৭টি বিভাগে ফিল্টার করে লেখা পড়ুন এবং নতুন লেখা জমা দিন।</p>
+      </a>
+      <a href="archive.html" class="bg-white rounded-2xl border border-stone-200 p-6 hover:border-amber-800 transition">
+        <h3 class="text-xl font-bold text-amber-950">🔒 সুরক্ষিত আর্কাইভ</h3>
+        <p class="text-sm text-stone-600 mt-2">সংরক্ষিত বই ও নির্বাচিত আর্কাইভ সংকলনের আলাদা পাতা।</p>
+      </a>
+      <a href="about.html" class="bg-white rounded-2xl border border-stone-200 p-6 hover:border-amber-800 transition">
+        <h3 class="text-xl font-bold text-amber-950">আমাদের কথা</h3>
+        <p class="text-sm text-stone-600 mt-2">লিপিপ্রবাহের উদ্দেশ্য, সম্পাদকীয় নীতি ও যোগাযোগের তথ্য।</p>
+      </a>
+    </div>
+  </section>
 
-        let currentUser = null;
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500">
+      <span>©️ Arnab Dutta Originals — লিপিপ্রবাহ</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-amber-900">হোম</a>
+        <a href="writings.html" class="hover:text-amber-900">আপনাদের লেখনী</a>
+        <a href="archive.html" class="hover:text-amber-900">আর্কাইভ</a>
+        <a href="about.html" class="hover:text-amber-900">আমাদের কথা</a>
+      </div>
+    </div>
+  </footer>
 
-function openAuthModal() {
-    const m = document.getElementById('authModal');
-    m.classList.remove('hidden');
-    m.classList.add('flex');
-}
-
-function closeAuthModal() {
-    const m = document.getElementById('authModal');
-    m.classList.add('hidden');
-    m.classList.remove('flex');
-}
-
-async function signInWithGoogle() {
-    const { error } = await db.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.origin }
-    });
-    if (error) document.getElementById('authStatus').textContent = error.message;
-}
-    function setAuthStatus(msg) {
-    document.getElementById('authStatus').textContent = msg;
-}
-
-        function getAuthInputs() {
-    const email = document.getElementById('authEmail').value.trim();
-    const password = document.getElementById('authPassword').value;
-    if (!email) {
-        setAuthStatus('অনুগ্রহ করে একটি ইমেইল ঠিকানা লিখুন।');
-        return null;
-    }
-    return { email, password };
-}
-        
-async function sendMagicLink() {
-    const input = getAuthInputs();
-    if (!input) return;
-    const { error } = await db.auth.signInWithOtp({
-        email: input.email,
-        options: { emailRedirectTo: window.location.origin }
-    });
-    setAuthStatus(error ? 'লগইন লিঙ্ক পাঠানো যায়নি। আবার চেষ্টা করুন।' : 'আপনার ইমেইলের ইনবক্স (বা Spam) চেক করুন—লগইন লিঙ্ক পাঠানো হয়েছে।');
-}
-
-async function signInWithPassword() {
-    const input = getAuthInputs();
-    if (!input) return;
-    if (!input.password) {
-        setAuthStatus('পাসওয়ার্ড লিখুন।');
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    async function loadLatestWritings() {
+      const box = document.getElementById('latestWritings');
+      if (typeof db === 'undefined' || !db) {
+        box.innerHTML = '<p class="text-sm text-stone-500">লেখাগুলো দেখতে <a href="writings.html" class="underline text-amber-900">আপনাদের লেখনী</a> পেজে যান।</p>';
         return;
-    }
-    const { error } = await db.auth.signInWithPassword({ email: input.email, password: input.password });
-    setAuthStatus(error ? 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।' : 'লগইন সফল!');
-    if (!error) closeAuthModal();
-}
+      }
 
-async function signUpWithPassword() {
-    const input = getAuthInputs();
-    if (!input) return;
-    if (input.password.length < 6) {
-        setAuthStatus('পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।');
+      const { data, error } = await db
+        .from('submissions')
+        .select('id, title, category, author_name, content, body, created_at')
+        .in('status', ['approved', 'published'])
+        .order('created_at', { ascending: false })
+        .limit(3);
+
+      if (error || !data || !data.length) {
+        box.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো প্রকাশিত লেখা নেই।</p>';
         return;
-    }
-    const { error } = await db.auth.signUp({ email: input.email, password: input.password });
-    setAuthStatus(error ? 'অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।' : 'সাইন আপ সম্পন্ন। ইমেইল ভেরিফাই করে লগইন করুন।');
-}
-        
-async function signOutUser() {
-    await db.auth.signOut();
-}
+      }
 
-async function syncAuthUI(session) {
-    currentUser = session?.user || null;
-    const openBtn = document.getElementById('openAuthBtn');
-    const badge = document.getElementById('userBadge');
-    const nameEl = document.getElementById('userName');
-    const avatarEl = document.getElementById('userAvatar');
-    const authorInput = document.getElementById('authorName');
-
-    if (!currentUser) {
-        if (openBtn) openBtn.classList.remove('hidden');
-        if (badge) {
-            badge.classList.add('hidden');
-            badge.classList.remove('flex');
-        }
-        if (authorInput) authorInput.value = '';
-        return;
+      box.innerHTML = data.map(item => `
+        <article class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-col justify-between shadow-sm">
+          <div class="space-y-2">
+            <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">${item.category || 'অন্যান্য'}</span>
+            <h3 class="text-lg font-bold text-amber-950">
+              <a href="writing.html?id=${encodeURIComponent(item.id)}" class="hover:underline">${item.title || ''}</a>
+            </h3>
+            <p class="text-sm text-stone-600 whitespace-pre-line line-clamp-3">${item.content || item.body || ''}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+            <span class="text-stone-500">লেখক: ${item.author_name || 'অজ্ঞাত'}</span>
+            <a href="writing.html?id=${encodeURIComponent(item.id)}" class="font-semibold text-amber-900 hover:underline">পুরোটা পড়ুন →</a>
+          </div>
+        </article>
+      `).join('');
     }
 
-    if (openBtn) openBtn.classList.add('hidden');
-    if (badge) {
-        badge.classList.remove('hidden');
-        badge.classList.add('flex');
-    }
-
-    const metaName =
-        currentUser.user_metadata?.full_name ||
-        currentUser.user_metadata?.name ||
-        currentUser.email.split('@')[0];
-    const metaAvatar = currentUser.user_metadata?.avatar_url || '';
-
-    if (nameEl) nameEl.textContent = metaName;
-    if (authorInput && !authorInput.value.trim()) authorInput.value = metaName;
-    if (avatarEl) {
-        if (metaAvatar) {
-            avatarEl.src = metaAvatar;
-            avatarEl.classList.remove('hidden');
-        } else {
-            avatarEl.classList.add('hidden');
-        }
-    }
-}
-
-db.auth.onAuthStateChange((_event, session) => syncAuthUI(session));
-db.auth.getSession().then(({ data }) => syncAuthUI(data.session));
-        
-        function openSubmitModal() {
-            if (!currentUser) {
-                openAuthModal();
-                return;
-            }
-            document.getElementById('submitModal').classList.remove('hidden');
-        }
-        function closeSubmitModal() {
-            document.getElementById('submitModal').classList.add('hidden');
-        }
-        async function handleSubmission(event) {
-            event.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
-            btn.innerText = 'পাঠানো হচ্ছে...';
-
-            const payload = {
-                author_id: currentUser.id,
-                author_name: document.getElementById('authorName').value.trim(),
-                category: document.getElementById('category').value,
-                title: document.getElementById('title').value.trim(),
-                content: document.getElementById('content').value.trim()
-            };
-
-            const { error } = await db.from('submissions').insert([payload]);
-
-            btn.disabled = false;
-            btn.innerText = 'প্রকাশের জন্য পাঠান';
-
-            if (error) {
-                alert('দুঃখিত, লেখা জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
-                return;
-            }
-
-            alert('আপনার লেখা সফলভাবে জমা হয়েছে! প্রাথমিক পর্যালোচনার পর এটি লিপিপ্রবাহে প্রকাশিত হবে।');
-            document.getElementById('submissionForm').reset();
-            closeSubmitModal();
-        }        
-        function openSecureReader(bookName) {
-            document.getElementById('modalBookTitle').innerText = bookName;
-            document.getElementById('secureReaderModal').classList.remove('hidden');
-        }
-        function closeSecureReader() {
-            document.getElementById('secureReaderModal').classList.add('hidden');
-        }
-
-        function escapeHtml(text = '') {
-            return String(text)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-        }
-
-function getShareUrl(postId) {
-    const url = new URL(window.location.href);
-    url.searchParams.set('post', postId);
-    url.hash = 'feed';
-    return url.toString();
-}
-
-async function copyPostLink(postId, btnEl) {
-    const shareUrl = getShareUrl(postId);
-    try {
-        await navigator.clipboard.writeText(shareUrl);
-        const oldText = btnEl.textContent;
-        btnEl.textContent = 'লিংক কপি হয়েছে';
-        setTimeout(() => { btnEl.textContent = oldText; }, 1800);
-    } catch {
-        prompt('এই লিঙ্কটি কপি করুন:', shareUrl);
-    }
-}
-
-async function loadCommentsForPosts(postIds) {
-    if (!postIds || !postIds.length) return {};
-    try {
-        const { data, error } = await db
-            .from('comments')
-            .select('id, submission_id, author_name, comment_text, created_at')
-            .in('submission_id', postIds)
-            .eq('status', 'approved')
-            .order('created_at', { ascending: true });
-
-        if (error || !data) return {};
-        return data.reduce((acc, row) => {
-            acc[row.submission_id] = acc[row.submission_id] || [];
-            acc[row.submission_id].push(row);
-            return acc;
-        }, {});
-    } catch {
-        return {};
-    }
-}
-
-async function submitComment(event, postId) {
-    event.preventDefault();
-    const form = event.target;
-    const nameInput = form.querySelector('input[name="commenter_name"]');
-    const textInput = form.querySelector('textarea[name="comment_text"]');
-    const btn = form.querySelector('button[type="submit"]');
-
-    const payload = {
-        submission_id: postId,
-        author_name: nameInput.value.trim(),
-        comment_text: textInput.value.trim()
-    };
-    if (!payload.author_name || !payload.comment_text) return;
-
-    btn.disabled = true;
-    const { error } = await db.from('comments').insert([payload]);
-    btn.disabled = false;
-
-    if (error) {
-        alert('মন্তব্য পাঠানো যায়নি, আবার চেষ্টা করুন।');
-        return;
-    }
-    form.reset();
-    alert('আপনার মন্তব্য জমা হয়েছে। অনুমোদনের পর দেখা যাবে।');
-}
-
-async function loadApprovedSubmissions() {
-    try {
-        const { data, error } = await db
-            .from('submissions')
-            .select('id, author_name, category, title, content, created_at')
-            .eq('status', 'approved')
-            .order('created_at', { ascending: false })
-            .limit(10);
-
-        if (error || !data || data.length === 0) return;
-
-        const postIds = data.map(item => item.id);
-        const commentsByPost = await loadCommentsForPosts(postIds);
-
-        const container = document.querySelector('#feed .md\\:col-span-2');
-        if (!container) return;
-        const heading = container.firstElementChild;
-
-        const cardsHtml = data.map(item => {
-            const safeId = escapeHtml(item.id);
-            const category = escapeHtml(item.category || 'কবিতা');
-            const title = escapeHtml(item.title || '');
-            const author = escapeHtml(item.author_name || '');
-            const content = escapeHtml(item.content || '').trim();
-            const isPoem = category.includes('কবিতা');
-            const alignClass = isPoem ? 'text-left pl-1' : 'text-justify';
-
-            const commentsHtml = (commentsByPost[item.id] || []).map(c => `
-                <div class="bg-stone-50 p-3 rounded-lg border border-stone-200/70">
-                    <div class="text-xs font-semibold text-stone-800">${escapeHtml(c.author_name)}</div>
-                    <p class="text-sm text-stone-700 whitespace-pre-line mt-1">${escapeHtml(c.comment_text)}</p>
-                </div>
-            `).join('') || '<p class="text-xs text-stone-500">এখনো কোনো অনুমোদিত মন্তব্য নেই।</p>';
-
-            return `
-                <article id="post-${safeId}" class="bg-white p-6 md:p-7 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center space-x-2 text-xs text-stone-500 mb-2">
-                        <span class="bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded font-medium border border-amber-200">${category}</span>
-                        <span>•</span>
-                        <span>প্রকাশিত</span>
-                    </div>
-                    <h2 class="text-xl md:text-2xl font-bold text-stone-900 mb-1 leading-snug">${title}</h2>
-                    <p class="text-xs md:text-sm text-stone-600 font-medium mb-4 pb-2 border-b border-stone-100">লেখক: ${author}</p>
-                    <p class="text-stone-700 text-[15px] md:text-base whitespace-pre-line leading-loose ${alignClass}">${content}</p>
-
-                    <div class="mt-5 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
-                        <button
-                            type="button"
-                            onclick="copyPostLink('${safeId}', this)"
-                            class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 transition"
-                        >
-                            লিংক শেয়ার করুন
-                        </button>
-                    </div>
-
-                    <div class="mt-4 pt-4 border-t border-stone-100 space-y-3">
-                        <h3 class="text-sm font-semibold text-stone-800">পাঠকের মন্তব্য ও রিভিউ</h3>
-                        <div class="space-y-2">
-                            ${commentsHtml}
-                        </div>
-
-                        <form onsubmit="submitComment(event, '${safeId}')" class="space-y-2 pt-1">
-                            <input
-                                type="text"
-                                name="commenter_name"
-                                required
-                                placeholder="আপনার নাম"
-                                class="w-full text-sm px-3 py-2 rounded-lg border border-stone-300 focus:outline-none focus:border-amber-700"
-                            />
-                            <textarea
-                                name="comment_text"
-                                required
-                                rows="2"
-                                placeholder="লেখাটি নিয়ে আপনার মতামত বা রিভিউ লিখুন..."
-                                class="w-full text-sm px-3 py-2 rounded-lg border border-stone-300 focus:outline-none focus:border-amber-700"
-                            ></textarea>
-                            <button
-                                type="submit"
-                                class="text-xs bg-amber-900 text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition"
-                            >
-                                মন্তব্য পাঠান
-                            </button>
-                        </form>
-                    </div>
-                </article>
-            `;
-        }).join('');
-
-        container.innerHTML = (heading ? heading.outerHTML : '') + cardsHtml;
-
-        const selectedId = new URLSearchParams(window.location.search).get('post');
-        if (selectedId) {
-            const target = document.getElementById(`post-${selectedId}`);
-            if (target) {
-                target.classList.add('ring-2', 'ring-amber-600');
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-    } catch (err) {
-        console.error('Feed load error:', err);
-    }
-}
-        
-loadApprovedSubmissions();
-    </script>
+    document.addEventListener('DOMContentLoaded', loadLatestWritings);
+  </script>
 </body>
 </html>
