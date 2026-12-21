@@ -1,5 +1,5 @@
 
-const SUPABASE_URL = 'https://jvrzrfvbcpymltyardza.supabase.co';
+const SUPABASE_URL = 'https://jvzrbfvbcpymltyardza.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2enJiZnZiY3B5bWx0eWFyZHphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MzYwMDQsImV4cCI6MjExMzQxMjAwNH0.pXj5hv-JGq5DqbFME7X-dmIdhz49uNuYmuS1qyUu6WA';
 
 window.db = window.supabase
