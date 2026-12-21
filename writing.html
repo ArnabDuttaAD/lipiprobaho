@@ -185,9 +185,22 @@
       summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
     }
 
+    function getVoterKey() {
+      const storageKey = 'lipiprobaho_voter_key';
+      let key = localStorage.getItem(storageKey);
+      if (!key) {
+        key = (crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : `voter_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem(storageKey, key);
+      }
+      return key;
+    }
+
     function setupStarButtons(submissionId) {
       const buttons = document.querySelectorAll('.star-btn');
       const msg = document.getElementById('ratingMessage');
+      const voterKey = getVoterKey();
 
       buttons.forEach(btn => {
         btn.addEventListener('click', async () => {
@@ -199,12 +212,14 @@
 
           const { error } = await db.from('ratings').insert({
             writing_id: submissionId,
-            stars: score
+            stars: score,
+            voter_key: voterKey
           });
 
           if (!msg) return;
           msg.classList.remove('hidden');
           if (error) {
+            console.error('rating insert error:', error);
             msg.className = 'text-xs text-red-600 mt-2';
             msg.textContent = 'রেটিং সেভ হয়নি — RLS বা কলামের নাম চেক করুন।';
           } else {
