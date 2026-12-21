@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লগইন — লিপিপ্রবাহ</title>
+  <link rel="icon" href="assets/lipiprobaho-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    body, button, input, select, textarea { font-family: 'Hind Siliguri', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Noto Serif Bengali', serif; }
+  </style>
+</head>
+<body class="bg-[#fdfbf7] text-stone-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#fdfbf7]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="h-9 w-9 rounded-lg object-cover border border-stone-200" />
+        <span class="font-display text-2xl font-bold text-amber-950">লিপিপ্রবাহ</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="index.html" class="hover:text-amber-900">হোম</a>
+        <a href="writings.html" class="hover:text-amber-900">আপনাদের লেখনী</a>
+        <a href="archive.html" class="hover:text-amber-900">🔒 সুরক্ষিত আর্কাইভ</a>
+        <a href="about.html" class="hover:text-amber-900">আমাদের কথা</a>
+      </nav>
+      <a href="index.html" class="px-4 py-1.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100">
+        হোম ফিড
+      </a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <section class="w-full max-w-md bg-white rounded-3xl border border-stone-200 p-8 md:p-10 shadow-sm text-center space-y-6">
+      <img src="assets/lipiprobaho-logo.png" alt="লিপিপ্রবাহ" class="h-14 w-14 mx-auto rounded-2xl object-cover border border-stone-200" />
+
+      <div class="space-y-2">
+        <h1 class="text-2xl md:text-3xl font-bold text-amber-950">লিপিপ্রবাহে স্বাগতম</h1>
+        <p id="loginReason" class="text-sm text-stone-600 leading-relaxed">
+          লেখা জমা দেওয়া, নিজের লেখা এডিট করা ও লেখক প্রোফাইল ম্যানেজ করতে জিমেইল দিয়ে লগইন করুন।
+        </p>
+      </div>
+
+      <button id="googleLoginBtn" type="button"
+        class="w-full py-3.5 px-5 rounded-2xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900 transition flex items-center justify-center gap-2.5">
+        <span>Google (Gmail) দিয়ে লগইন করুন</span>
+      </button>
+
+      <div id="alreadyLoggedInBox" class="hidden pt-4 border-t border-stone-200 space-y-3">
+        <p id="loggedInEmail" class="text-xs text-stone-500"></p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <a id="goProfileBtn" href="profile.html" class="px-4 py-2 rounded-xl bg-amber-900 text-white text-xs font-semibold hover:bg-amber-800">
+            আমার প্রোফাইলে যান
+          </a>
+          <a href="index.html" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100">
+            হোম ফিডে যান
+          </a>
+        </div>
+      </div>
+
+      <p id="loginError" class="text-xs text-red-700 min-h-[1rem]"></p>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white">
+    <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500">
+      <span>©️ Arnab Dutta Originals — লিপিপ্রবাহ</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-amber-900">হোম</a>
+        <a href="writings.html" class="hover:text-amber-900">আপনাদের লেখনী</a>
+        <a href="profile.html" class="hover:text-amber-900">প্রোফাইল</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    function getClient() {
+      if (typeof db !== 'undefined' && db) return db;
+      if (window.db) return window.db;
+      if (window.supabaseClient) return window.supabaseClient;
+      return null;
+    }
+
+    function getSafeNextUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get('next') || '';
+      if (!next) return '';
+      // Open redirect ঠেকাতে শুধু রিলেটিভ লোকাল পাথ অনুমোদিত
+      if (next.startsWith('http://') || next.startsWith('https://') || next.startsWith('//')) {
+        return '';
+      }
+      return next;
+    }
+
+    async function initLoginPage() {
+      const client = getClient();
+      const errEl = document.getElementById('loginError');
+      const reasonEl = document.getElementById('loginReason');
+      const nextUrl = getSafeNextUrl();
+
+      if (nextUrl.includes('writings.html')) {
+        reasonEl.textContent = 'নতুন লেখা জমা দিতে বা এডিট করতে আগে জিমেইল দিয়ে লগইন করুন। লগইনের পর আপনার প্রোফাইল হয়ে পরবর্তী ধাপে যাওয়া যাবে।';
+      }
+
+      if (!client) {
+        errEl.textContent = 'Supabase ক্লায়েন্ট লোড হয়নি।';
+        return;
+      }
+
+      // OAuth এরর থাকলে দেখানো
+      const urlParams = new URLSearchParams(window.location.search);
+      const errDesc = urlParams.get('error_description');
+      if (errDesc) {
+        errEl.textContent = decodeURIComponent(errDesc.replace(/\+/g, ' '));
+      }
+
+      // লগইন শেষে আগে profile.html-এ যাবে; next থাকলে query-তে ধরে রাখবে
+      const profileTarget = nextUrl
+        ? `profile.html?next=${encodeURIComponent(nextUrl)}`
+        : 'profile.html';
+
+      document.getElementById('goProfileBtn').href = profileTarget;
+
+      const { data: { session } } = await client.auth.getSession();
+      if (session) {
+        document.getElementById('alreadyLoggedInBox').classList.remove('hidden');
+        document.getElementById('loggedInEmail').textContent = `লগইন করা আছে: ${session.user.email || ''}`;
+        // সদ্য লগইন হয়ে ফিরলে সরাসরি নিজের প্রোফাইলে পাঠান
+        if (window.location.hash.includes('access_token') || urlParams.get('code')) {
+          window.location.replace(profileTarget);
+          return;
+        }
+      }
+
+      document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+        errEl.textContent = '';
+        const redirectTo = `${window.location.origin}/lipiprobaho/login.html${nextUrl ? `?next=${encodeURIComponent(nextUrl)}` : ''}`;
+        const { error } = await client.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo }
+        });
+        if (error) {
+          errEl.textContent = 'লগইন শুরু করা যায়নি: ' + error.message;
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initLoginPage);
+  </script>
+</body>
+</html>
