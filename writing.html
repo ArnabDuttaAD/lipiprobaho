@@ -156,7 +156,7 @@
       const summary = document.getElementById('ratingSummary');
       const { data, error } = await db
         .from('ratings')
-        .select('rating')
+        ..select('stars')
         .eq('submission_id', submissionId);
 
       if (error) {
@@ -169,7 +169,7 @@
         return;
       }
 
-      const avg = (data.reduce((sum, r) => sum + Number(r.rating || 0), 0) / data.length).toFixed(1);
+      const avg = (data.reduce((sum, r) => sum + Number(r.stars || 0), 0) / data.length).toFixed(1);
       summary.textContent = `গড় রেটিং: ${avg} / 5 (${data.length} জন দিয়েছেন)`;
     }
 
@@ -187,7 +187,7 @@
 
           const { error } = await db.from('ratings').insert({
             submission_id: submissionId,
-            rating: score
+            stars: score
           });
 
           msg.classList.remove('hidden');
@@ -229,7 +229,7 @@
               <strong class="text-stone-800">${c.author_name || 'অজ্ঞাত'}</strong>
               <span>${d}</span>
             </div>
-            <p class="text-sm text-stone-700 whitespace-pre-line">${c.content || ''}</p>
+            <p class="text-sm text-stone-700 whitespace-pre-line">${c.comment || c.content || ''}</p>
           </div>
         `;
       }).join('');
@@ -249,7 +249,7 @@
         const { error } = await db.from('comments').insert({
           submission_id: submissionId,
           author_name: author,
-          content: content
+          comment: content
         });
 
         if (error) {
