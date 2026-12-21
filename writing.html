@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>লিপিপ্রবাহ — লেখা পড়ুন</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/common.css" />
+</head>
+<body class="bg-[#fdfbf7] text-stone-800 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#fdfbf7]/90 backdrop-blur border-b border-stone-200">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="writings.html" class="text-sm font-medium text-amber-900 hover:text-amber-700 transition">
+        ← আপনাদের লেখনীতে ফিরে যান
+      </a>
+      <a href="index.html" class="font-bold text-lg text-amber-950">লিপিপ্রবাহ</a>
+    </div>
+  </header>
+
+  <!-- Main Reader -->
+  <main class="max-w-3xl mx-auto px-4 py-10">
+    <article id="writingContainer" class="bg-white rounded-2xl border border-stone-200 p-6 md:p-10 shadow-sm">
+      <p class="text-sm text-stone-500">লেখা লোড হচ্ছে...</p>
+    </article>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    async function loadSingleWriting() {
+      const container = document.getElementById('writingContainer');
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+
+      if (!id) {
+        container.innerHTML = '<p class="text-sm text-red-600">লেখাটি খুঁজে পাওয়া যায়নি (ID নেই)।</p>';
+        return;
+      }
+
+      if (typeof db === 'undefined' || !db) {
+        container.innerHTML = '<p class="text-sm text-red-600">ডেটাবেস কানেকশন পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      const { data, error } = await db
+        .from('submissions')
+        .select('*')
+        .eq('id', id)
+        .in('status', ['approved', 'published'])
+        .single();
+
+      if (error || !data) {
+        container.innerHTML = '<p class="text-sm text-red-600">লেখাটি পাওয়া যায়নি বা এখনো প্রকাশিত হয়নি।</p>';
+        return;
+      }
+
+      document.title = `${data.title} — লিপিপ্রবাহ`;
+
+      const dateText = data.created_at
+        ? new Date(data.created_at).toLocaleDateString('bn-BD', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          })
+        : '';
+
+      container.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium mb-4">
+          ${data.category || 'অন্যান্য'}
+        </span>
+        <h1 class="text-2xl md:text-3xl font-bold text-amber-950 mb-3">
+          ${data.title || 'শিরোনামহীন'}
+        </h1>
+        <div class="flex flex-wrap items-center gap-3 text-sm text-stone-500 pb-6 mb-6 border-b border-stone-200">
+          <span>লেখক: <strong class="text-stone-700">${data.author_name || 'অজ্ঞাত'}</strong></span>
+          ${dateText ? `<span>•</span><span>${dateText}</span>` : ''}
+        </div>
+        <div class="text-base md:text-lg leading-relaxed text-stone-800 whitespace-pre-line">
+          ${data.content || data.body || ''}
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadSingleWriting);
+  </script>
+</body>
+</html>
