@@ -133,6 +133,15 @@
       m.classList.remove('flex');
     }
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCategory = urlParams.get('category');
+    if (initialCategory && CATEGORIES.includes(initialCategory)) {
+      activeCategory = initialCategory;
+    }
+    if (window.location.hash === '#submit' && typeof openSubmitModal === 'function') {
+      openSubmitModal();
+    }
+
     function renderTabs() {
       const wrap = document.getElementById('categoryTabs');
       wrap.innerHTML = CATEGORIES.map(cat => {
