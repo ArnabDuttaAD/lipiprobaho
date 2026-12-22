@@ -237,8 +237,9 @@
 
       const { data, error } = await db
         .from('comments')
-        .select('*')
+        .select('id, author_name, comment_text, created_at, status')
         .eq('submission_id', submissionId)
+        .in('status', ['approved', 'published'])
         .order('created_at', { ascending: false });
 
       if (error) {
