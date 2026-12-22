@@ -48,7 +48,15 @@
           <button type="button" data-star="5" class="star-btn text-stone-300 hover:text-amber-500 transition">★</button>
         </div>
       </div>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <span id="selectedRatingText" class="text-xs text-stone-500">একটি স্টার বেছে নিন</span>
+        <button id="submitRatingBtn" type="button" disabled
+          class="px-4 py-1.5 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          রেটিং জমা দিন
+        </button>
+      </div>
       <p id="ratingMessage" class="text-xs text-emerald-700 mt-2 hidden"></p>
+    </section>
     </section>
 
     <!-- Comments Section -->
@@ -199,35 +207,61 @@
 
     function setupStarButtons(submissionId) {
       const buttons = document.querySelectorAll('.star-btn');
+      const submitBtn = document.getElementById('submitRatingBtn');
+      const selectedText = document.getElementById('selectedRatingText');
       const msg = document.getElementById('ratingMessage');
       const voterKey = getVoterKey();
+      if (!buttons.length || !submitBtn) return;
 
+      let selectedScore = 0;
+
+      function highlightStars(score) {
+        buttons.forEach(b => {
+          const val = Number(b.dataset.star);
+          b.classList.toggle('text-amber-500', val <= score);
+          b.classList.toggle('text-stone-300', val > score);
+        });
+      }
+
+      // স্টারে ক্লিক করলে শুধু সিলেক্ট ও রঙ বদলাবে, সেভ হবে না
       buttons.forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const score = Number(btn.dataset.star);
-          buttons.forEach(b => {
-            b.classList.toggle('text-amber-500', Number(b.dataset.star) <= score);
-            b.classList.toggle('text-stone-300', Number(b.dataset.star) > score);
-          });
+        btn.addEventListener('click', () => {
+          selectedScore = Number(btn.dataset.star);
+          highlightStars(selectedScore);
+          if (selectedText) selectedText.textContent = `নির্বাচিত রেটিং: ${selectedScore} স্টার`;
+          if (msg) msg.classList.add('hidden');
+          submitBtn.disabled = false;
+        });
+      });
 
-          const { error } = await db.from('ratings').insert({
-            writing_id: submissionId,
-            stars: score,
-            voter_key: voterKey
-          });
+      // আলাদা বাটনে ক্লিক করলে তবেই Supabase-এ রেটিং জমা হবে
+      submitBtn.addEventListener('click', async () => {
+        if (!selectedScore) return;
+        submitBtn.disabled = true;
 
-          if (!msg) return;
-          msg.classList.remove('hidden');
-          if (error) {
-            console.error('rating insert error:', error);
-            msg.className = 'text-xs text-red-600 mt-2';
-            msg.textContent = 'রেটিং সেভ হয়নি — RLS বা কলামের নাম চেক করুন।';
-          } else {
-            msg.className = 'text-xs text-emerald-700 mt-2';
-            msg.textContent = `ধন্যবাদ! আপনি ${score} স্টার দিয়েছেন।`;
+        const { error } = await db.from('ratings').insert({
+          writing_id: submissionId,
+          stars: selectedScore,
+          voter_key: voterKey
+        });
+
+        if (!msg) return;
+        msg.classList.remove('hidden');
+        if (error) {
+          console.error('rating insert error:', error);
+          msg.className = 'text-xs text-red-600 mt-2';
+          msg.textContent = 'দুঃখিত, রেটিংটি সেভ হয়নি';
+          submitBtn.disabled = false;
+        } else {
+          msg.className = 'text-xs text-emerald-700 mt-2';
+          msg.textContent = `ধন্যবাদ! আপনি ${selectedScore} স্টার দিয়েছেন।`;
+          if (selectedText) selectedText.textContent = 'একটি স্টার বেছে নিন';
+          selectedScore = 0;
+          highlightStars(0);
+          if (typeof loadRatings === 'function') {
             loadRatings(submissionId);
           }
-        });
+        }
       });
     }
 
