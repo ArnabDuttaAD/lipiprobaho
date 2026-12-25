@@ -54,7 +54,26 @@
       font-weight: 700;
     }
 
+    .lp-author-float {
+      float: right;
+      width: 5.5rem;
+      margin: 0.15rem 0 0.9rem 1rem;
+      padding: 0.25rem;
+      border-radius: 0.875rem;
+      background: #fdfbf7;
+      border: 1px solid rgba(120, 53, 15, 0.18);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .lp-author-float {
+        width: 6.5rem;
+        margin: 0.2rem 0 1rem 1.25rem;
+      }
+    }
+
     .lp-divider {
+      clear: both;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -285,24 +304,14 @@
             </button>
           </div>
 
-          <h1 class="text-2xl md:text-4xl font-bold text-amber-950 leading-snug mb-3">${escapeHtml(data.title || 'শিরোনামহীন')}</h1>
+          <h1 class="text-2xl md:text-4xl font-bold text-amber-950 leading-snug mb-2">${escapeHtml(data.title || 'শিরোনামহীন')}</h1>
 
-          <div class="flex items-center justify-between gap-4 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
-            <div class="space-y-1 min-w-0">
-              <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
-              <span id="copyFeedback" class="block text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
-            </div>
-            <a ${authorHref} class="shrink-0" aria-label="${escapeHtml(authorName)}">
-              <img
-                src="${escapeHtml(authorAvatar)}"
-                alt="${escapeHtml(authorName)}"
-                onerror="this.onerror=null;this.src='assets/lipiprobaho-logo.png';"
-                class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover object-top border border-amber-900/20 shadow-sm bg-[#fdfbf7]"
-              />
-            </a>
+          <div class="text-sm text-stone-500 pb-4 mb-5 border-b border-stone-200">
+            <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
+            <span id="copyFeedback" class="ml-3 text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
           </div>
 
-          <div class="reader-body lp-article-body ${isPoetry ? 'is-poetry' : ''} no-copy whitespace-pre-line">${escapeHtml(rawBody)}</div>
+          <div class="reader-body lp-article-body ${isPoetry ? 'is-poetry' : ''} no-copy whitespace-pre-line"><a ${authorHref} class="lp-author-float" aria-label="${escapeHtml(authorName)}"><img src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" onerror="this.onerror=null;this.src='assets/lipiprobaho-logo.png';" class="w-full aspect-[4/5] rounded-xl object-cover object-top bg-stone-100" /></a>${escapeHtml(rawBody)}</div>
 
           <div class="lp-divider" aria-hidden="true">✦</div>
         `;
