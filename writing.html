@@ -11,13 +11,19 @@
   <meta property="og:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
   <meta property="og:description" content="লিপিপ্রবাহে প্রকাশিত কবিতা, গল্প, অণুগল্প ও প্রবন্ধ।" />
   <meta property="og:url" content="https://arnabduttaad.github.io/lipiprobaho/writing.html" />
-  <meta property="og:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png" />
+  <meta property="og:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png?v=2" />
+  <meta property="og:image:secure_url" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png?v=2" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-মঞ্চ" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
   <meta name="twitter:description" content="লিপিপ্রবাহে প্রকাশিত কবিতা, গল্প, অণুগল্প ও প্রবন্ধ।" />
-  <meta name="twitter:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png" />
-  
+  <meta name="twitter:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png?v=2" />
+  <meta name="twitter:image:alt" content="লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-মঞ্চ" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
@@ -150,7 +156,7 @@
         <p class="text-sm text-stone-500">মন্তব্য লোড হচ্ছে...</p>
       </div>
     </section>
-    
+
   </main>
 
   <!-- Scripts -->
@@ -173,6 +179,31 @@
       readerContainer.addEventListener('cut', (e) => e.preventDefault());
       readerContainer.addEventListener('contextmenu', (e) => e.preventDefault());
       readerContainer.addEventListener('selectstart', (e) => e.preventDefault());
+    }
+
+    async function resolveAuthorAvatar(isArchive, authorName, userId) {
+      const fallback = 'assets/lipiprobaho-logo.png';
+      try {
+        if (isArchive && authorName) {
+          const { data } = await db
+            .from('archive_authors')
+            .select('portrait_url')
+            .eq('name', authorName)
+            .maybeSingle();
+          return data?.portrait_url || fallback;
+        }
+        if (userId) {
+          const { data } = await db
+            .from('profiles')
+            .select('avatar_url')
+            .eq('id', userId)
+            .maybeSingle();
+          return data?.avatar_url || fallback;
+        }
+      } catch {
+        // Fallback to site logo if lookup fails
+      }
+      return fallback;
     }
 
     async function loadSingleWriting() {
@@ -210,7 +241,7 @@
 
         db.rpc('increment_submission_views', { submission_id: data.id })
           .then(() => {});
-        
+
         const dateText = data.created_at
           ? new Date(data.created_at).toLocaleDateString('bn-BD', {
               year: 'numeric',
@@ -238,6 +269,8 @@
           ? `href="archive.html?author=${encodeURIComponent(authorName)}"`
           : (data.user_id ? `href="profile.html?id=${encodeURIComponent(data.user_id)}"` : '');
 
+        const authorAvatar = await resolveAuthorAvatar(isArchive, authorName, data.user_id);
+
         container.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500">
@@ -254,9 +287,19 @@
 
           <h1 class="text-2xl md:text-4xl font-bold text-amber-950 leading-snug mb-3">${escapeHtml(data.title || 'শিরোনামহীন')}</h1>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
-            <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
-            <span id="copyFeedback" class="text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
+          <div class="flex items-center justify-between gap-3 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
+            <div class="space-y-1">
+              <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
+              <span id="copyFeedback" class="block text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
+            </div>
+            <a ${authorHref} class="shrink-0" aria-label="${escapeHtml(authorName)}">
+              <img
+                src="${escapeHtml(authorAvatar)}"
+                alt="${escapeHtml(authorName)}"
+                onerror="this.onerror=null;this.src='assets/lipiprobaho-logo.png';"
+                class="h-12 w-12 rounded-full object-cover border border-amber-900/20 shadow-sm bg-stone-100"
+              />
+            </a>
           </div>
 
           <div class="reader-body lp-article-body ${isPoetry ? 'is-poetry' : ''} no-copy whitespace-pre-line">${escapeHtml(rawBody)}</div>
@@ -376,7 +419,6 @@
         });
       }
 
-      // স্টারে ক্লিক করলে শুধু সিলেক্ট ও রঙ বদলাবে, সেভ হবে না
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
           selectedScore = Number(btn.dataset.star);
@@ -387,7 +429,6 @@
         });
       });
 
-      // আলাদা বাটনে ক্লিক করলে তবেই Supabase-এ রেটিং জমা হবে
       submitBtn.addEventListener('click', async () => {
         if (!selectedScore) return;
         submitBtn.disabled = true;
