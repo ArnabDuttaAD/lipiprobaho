@@ -258,7 +258,6 @@
               await navigator.share({
                 title: `${data.title || 'লেখনী'} — লিপিপ্রবাহ`,
                 text: shareText,
-                url: window.location.href
               });
             } else {
               await navigator.clipboard.writeText(shareText);
