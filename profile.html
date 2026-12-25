@@ -67,7 +67,12 @@
           <div class="flex items-end gap-4">
             <img id="profileAvatar" src="assets/lipiprobaho-logo.png" alt="Avatar" class="h-24 w-24 md:h-28 md:w-28 rounded-full object-cover ring-4 ring-white shadow bg-stone-100" />
             <div class="pb-1">
-              <h1 id="profileName" class="font-display text-2xl md:text-3xl font-bold text-amber-950">লেখক</h1>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="profileName" class="font-display text-2xl md:text-3xl font-bold text-amber-950">লেখক</h1>
+                <span id="adminBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-xs font-semibold border border-amber-300">
+                  সম্পাদক / অ্যাডমিন
+                </span>
+              </div>
               <p id="totalReads" class="text-sm text-stone-600">০ জন পড়েছেন</p>
               <p id="profileLocation" class="text-xs text-stone-500 mt-0.5"></p>
             </div>
@@ -89,6 +94,16 @@
         </div>
 
         <p id="profileBio" class="text-sm md:text-base text-stone-700 leading-relaxed mt-3 whitespace-pre-line"></p>
+
+        <!-- Follow Login Notice (shown if logged-out visitor clicks follow) -->
+        <div id="followLoginNotice" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm text-amber-950">
+            এই লেখককে অনুসরণ করতে আগে Google (Gmail) দিয়ে লগইন করুন; লগইন শেষে আবার অনুসরণ বাটন চাপলেই অনুমোদিত হবে।
+          </p>
+          <button id="noticeLoginBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
+            এখনই লগইন করুন
+          </button>
+        </div>
 
         <!-- Tabs -->
         <div class="mt-6 border-t border-stone-200 pt-4 flex flex-wrap gap-6 text-sm font-semibold">
@@ -145,6 +160,52 @@
           </div>
         </form>
       </div>
+    </section>
+
+    <!-- Admin Quick Publish Panel (Admin role only) -->
+    <section id="adminPublishSection" class="hidden bg-white rounded-3xl border border-amber-300/80 p-6 md:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+        <div>
+          <h2 class="text-xl font-bold text-amber-950">দ্রুত লেখা প্রকাশ (অ্যাডমিন)</h2>
+          <p class="text-xs text-stone-500">শুধু অনুমোদিত অ্যাডমিন অ্যাকাউন্ট থেকে সরাসরি প্রকাশিত লেখনী যুক্ত হবে।</p>
+        </div>
+        <button id="adminPublishToggle" type="button" class="px-4 py-2 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
+          ফর্ম খুলুন / লুকান
+        </button>
+      </div>
+
+      <form id="adminPublishForm" class="hidden space-y-4 pt-2">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">শিরোনাম</label>
+            <input id="adminTitle" type="text" required placeholder="লেখার শিরোনাম" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">বিভাগ</label>
+            <select id="adminCategory" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="কবিতা">কবিতা</option>
+              <option value="গল্প">গল্প</option>
+              <option value="অণুগল্প">অণুগল্প</option>
+              <option value="প্রবন্ধ">প্রবন্ধ</option>
+              <option value="আর্কাইভ">আর্কাইভ</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">লেখকের নাম (পাবলিক ডোমেইন হলে মূল লেখক)</label>
+          <input id="adminAuthorName" type="text" required placeholder="যেমন: রবীন্দ্রনাথ ঠাকুর বা অর্ণব দত্ত" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">মূল লেখা</label>
+          <textarea id="adminContent" rows="7" required placeholder="এখানে লেখাটি লিখুন বা পেস্ট করুন..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-900 text-white text-sm font-semibold hover:bg-amber-800 transition">
+            সরাসরি প্রকাশ করুন
+          </button>
+          <span id="adminPublishStatus" class="text-xs text-stone-600"></span>
+        </div>
+      </form>
     </section>
 
     <!-- Published Writings -->
@@ -278,12 +339,69 @@
       document.getElementById('writingsSection').classList.remove('hidden');
 
       document.getElementById('profileName').textContent = profile.display_name || 'লেখক';
+      if (profile.role === 'admin') {
+        document.getElementById('adminBadge').classList.remove('hidden');
+      }
       if (profile.avatar_url) document.getElementById('profileAvatar').src = profile.avatar_url;
       if (profile.cover_url) document.getElementById('coverImg').src = profile.cover_url;
 
       const locParts = [profile.city, profile.country].filter(Boolean);
       document.getElementById('profileLocation').textContent = locParts.length ? locParts.join(', ') : '';
       document.getElementById('profileBio').textContent = profile.bio || (isOwner ? 'এখনো কোনো বায়ো যোগ করা হয়নি। "প্রোফাইল এডিট করুন" বাটনে ক্লিক করে লিখুন।' : '');
+
+      // Admin quick-publish setup (verified from DB role, never UI-only security)
+      if (session) {
+        const { data: currentProfile } = await client
+          .from('profiles')
+          .select('role, display_name')
+          .eq('id', session.user.id)
+          .maybeSingle();
+
+        if (currentProfile?.role === 'admin' && isOwner) {
+          const adminSection = document.getElementById('adminPublishSection');
+          const adminToggle = document.getElementById('adminPublishToggle');
+          const adminForm = document.getElementById('adminPublishForm');
+          const adminStatus = document.getElementById('adminPublishStatus');
+
+          adminSection.classList.remove('hidden');
+          document.getElementById('adminAuthorName').value = currentProfile.display_name || profile.display_name || '';
+
+          adminToggle.addEventListener('click', () => {
+            adminForm.classList.toggle('hidden');
+          });
+
+          adminForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            adminStatus.textContent = 'প্রকাশ হচ্ছে...';
+
+            const payload = {
+              title: document.getElementById('adminTitle').value.trim(),
+              category: document.getElementById('adminCategory').value,
+              author_name: document.getElementById('adminAuthorName').value.trim(),
+              content: document.getElementById('adminContent').value.trim(),
+              status: 'published',
+              user_id: session.user.id
+            };
+
+            const { data: inserted, error } = await client
+              .from('submissions')
+              .insert(payload)
+              .select('id')
+              .single();
+
+            if (error) {
+              adminStatus.textContent = 'প্রকাশ হয়নি: ' + error.message;
+              return;
+            }
+
+            adminStatus.textContent = 'সফলভাবে প্রকাশিত হয়েছে!';
+            adminForm.reset();
+            setTimeout(() => {
+              window.location.href = `writing.html?id=${encodeURIComponent(inserted.id)}`;
+            }, 600);
+          });
+        }
+      }
 
       // Edit form (owner only)
       if (isOwner) {
@@ -347,13 +465,19 @@
       const followWrap = document.getElementById('followActionWrap');
       const followBtn = document.getElementById('followBtn');
       const followBtnCount = document.getElementById('followBtnCount');
+      const followNotice = document.getElementById('followLoginNotice');
+      const noticeLoginBtn = document.getElementById('noticeLoginBtn');
 
       if (!isOwner) {
         followWrap.classList.remove('hidden');
 
         if (!session) {
           followBtn.textContent = 'অনুসরণ করুন';
-          followBtn.addEventListener('click', signInWithGoogle);
+          followBtn.addEventListener('click', () => {
+            followNotice.classList.remove('hidden');
+            followNotice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          noticeLoginBtn.addEventListener('click', signInWithGoogle);
         } else {
           const { data: existing } = await client
             .from('follows')
