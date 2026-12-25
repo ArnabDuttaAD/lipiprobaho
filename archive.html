@@ -54,7 +54,7 @@
         সাহিত্য আর্কাইভ
       </h1>
       <p class="max-w-2xl text-sm sm:text-base text-stone-600 leading-relaxed">
-        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর পরিচিতি ও রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
+        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর ছবি, পরিচিতি ও রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
       </p>
 
       <!-- Alphabet Index -->
@@ -62,7 +62,7 @@
     </section>
 
     <!-- Author View (shown when ?author= is selected) -->
-    <section id="authorDetailSection" class="hidden bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+    <section id="authorDetailSection" class="hidden bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-7">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
         <div>
           <p class="text-xs font-semibold text-amber-900/80">লেখক পাতা</p>
@@ -72,10 +72,22 @@
           ← সব লেখকের সূচিতে ফিরুন
         </button>
       </div>
-      <div id="authorBioCard" class="hidden p-4 sm:p-5 rounded-2xl bg-[#fdfbf7] border border-amber-200/70 space-y-1">
-        <p id="authorSpanText" class="text-xs font-semibold text-amber-900"></p>
-        <p id="authorBioText" class="text-sm text-stone-700 leading-relaxed"></p>
+
+      <!-- Author Portrait + Meta + Detailed Bio -->
+      <div id="authorBioCard" class="p-5 sm:p-6 rounded-2xl bg-[#fdfbf7] border border-amber-200/80 grid sm:grid-cols-[180px_1fr] gap-5 items-start">
+        <img
+          id="authorPortrait"
+          src="assets/lipiprobaho-logo.png"
+          alt="লেখকের ছবি"
+          class="w-full max-w-[180px] aspect-[4/5] object-cover rounded-2xl border border-stone-200 shadow-sm bg-stone-100"
+        />
+        <div class="space-y-3">
+          <dl id="authorMetaTable" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm border-b border-stone-200/80 pb-3"></dl>
+          <div id="authorBioText" class="text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line"></div>
+        </div>
       </div>
+
+      <!-- Works Grouped by Genre -->
       <div id="authorGenreGroups" class="space-y-6"></div>
     </section>
 
@@ -105,20 +117,36 @@
 
     const AUTHOR_META = {
       'মাইকেল মধুসূদন দত্ত': {
+        portrait: 'assets/authors/madhusudan.jpg',
         span: '১৮২৪ – ১৮৭৩',
-        bio: 'বাংলা সাহিত্যে অমিত্রাক্ষর ছন্দ ও আধুনিক মহাকাব্যের প্রবর্তক। মেঘনাদবধ কাব্য ও শর্মিষ্ঠা তাঁর অমর কীর্তি।'
+        birthplace: 'সাগরদাঁড়ি, যশোর',
+        death: '২৯ জুন ১৮৭৩ (কলকাতা)',
+        burial: 'লোয়ার সার্কুলার রোড সমাধিস্থল, কলকাতা',
+        bio: 'মাইকেল মধুসূদন দত্ত আধুনিক বাংলা সাহিত্যের অন্যতম প্রধান রূপকার। বাংলা কাব্যে অমিত্রাক্ষর ছন্দ প্রবর্তন করে তিনি মহাকাব্য, পত্রকাব্য ও নাটকের ধারায় যুগান্তর আনেন। মেঘনাদবধ কাব্য, বীরাঙ্গনা, শর্মিষ্ঠা ও প্রবাসজীবনে রচিত চতুর্দশপদী কবিতাগুলো বাংলা সাহিত্যের অমূল্য সম্পদ।'
       },
       'রবীন্দ্রনাথ ঠাকুর': {
+        portrait: 'assets/authors/rabindranath.jpg',
         span: '১৮৬১ – ১৯৪১',
-        bio: 'কবি, ঔপন্যাসিক, নাট্যকার ও দার্শনিক; আধুনিক বাংলা সাহিত্য ও সংগীতের অন্যতম প্রধান রূপকার।'
+        birthplace: 'জোড়াসাঁকো, কলকাতা',
+        death: '৭ আগস্ট ১৯৪১ (কলকাতা)',
+        burial: 'নিমতলা মহাশ্মশান প্রাঙ্গণ, কলকাতা',
+        bio: 'কবি, ঔপন্যাসিক, নাট্যকার, প্রাবন্ধিক ও সংগীতস্রষ্টা। কবিতা, ছোটগল্প, উপন্যাস ও গানে বাংলা সাহিত্যকে বিশ্বদরবারে প্রতিষ্ঠিত করেছেন।'
       },
       'শরৎচন্দ্র চট্টোপাধ্যায়': {
+        portrait: 'assets/authors/sarat Chandra.jpg',
         span: '১৮৭৬ – ১৯৩৮',
-        bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার।'
+        birthplace: 'দেবানন্দপুর, হুগলি',
+        death: '১৬ জানুয়ারি ১৯৩৮ (কলকাতা)',
+        burial: 'কেওড়াতলা মহাশ্মশান, কলকাতা',
+        bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার। গ্রামীণ ও মধ্যবিত্ত সমাজের সূক্ষ্ম মনস্তত্ত্ব তাঁর রচনায় জীবন্ত হয়ে উঠেছে।'
       },
       'মৃত্যুঞ্জয় বিদ্যালঙ্কার': {
+        portrait: 'assets/authors/mrityunjay.jpg',
         span: '১৭৬২ – ১৮১৯',
-        bio: 'ফোর্ট উইলিয়াম কলেজের পণ্ডিত ও বাংলা গদ্যসাহিত্যের অন্যতম আদি পথিকৃৎ।'
+        birthplace: 'মেদিনীপুর অঞ্চল',
+        death: '১৮১৯ (কলকাতা)',
+        burial: '—',
+        bio: 'ফোর্ট উইলিয়াম কলেজের পণ্ডিত ও বাংলা গদ্যসাহিত্যের অন্যতম আদি পথিকৃৎ। বত্রিশ পুত্তলিকার সিংহাসন ও প্রবোধচন্দ্রিকা তাঁর উল্লেখযোগ্য গ্রন্থ।'
       }
     };
 
@@ -262,23 +290,34 @@
         return;
       }
 
-      grid.innerHTML = filtered.map((a) => `
-        <a
-          href="archive.html?author=${encodeURIComponent(a.name)}"
-          class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition"
-        >
-          <p class="font-display text-lg font-bold text-amber-950">${escapeHtml(a.name)}</p>
-          <p class="text-xs text-stone-500 mt-1">${a.works.length.toLocaleString('bn-BD')}টি রচনা</p>
-        </a>
-      `).join('');
+      grid.innerHTML = filtered.map((a) => {
+        const portrait = AUTHOR_META[a.name]?.portrait || 'assets/lipiprobaho-logo.png';
+        return `
+          <a
+            href="archive.html?author=${encodeURIComponent(a.name)}"
+            class="flex items-center gap-3.5 p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition"
+          >
+            <img
+              src="${escapeHtml(portrait)}"
+              alt="${escapeHtml(a.name)}"
+              onerror="this.onerror=null;this.src='assets/lipiprobaho-logo.png';"
+              class="h-12 w-12 rounded-full object-cover border border-stone-200 shrink-0 bg-stone-100"
+            />
+            <div class="min-w-0">
+              <p class="font-display text-base font-bold text-amber-950 truncate">${escapeHtml(a.name)}</p>
+              <p class="text-xs text-stone-500 mt-0.5">${a.works.length.toLocaleString('bn-BD')}টি রচনা</p>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
 
     function renderAuthorDetail(authors, authorName) {
       const detailSec = document.getElementById('authorDetailSection');
       const listSec = document.getElementById('authorsListSection');
       const nameEl = document.getElementById('selectedAuthorName');
-      const bioCard = document.getElementById('authorBioCard');
-      const spanEl = document.getElementById('authorSpanText');
+      const portraitEl = document.getElementById('authorPortrait');
+      const metaTableEl = document.getElementById('authorMetaTable');
       const bioEl = document.getElementById('authorBioText');
       const groupsEl = document.getElementById('authorGenreGroups');
 
@@ -289,14 +328,29 @@
       detailSec.classList.remove('hidden');
       nameEl.textContent = cleanName;
 
-      const meta = AUTHOR_META[cleanName];
-      if (meta) {
-        bioCard.classList.remove('hidden');
-        spanEl.textContent = `সময়কাল: ${meta.span}`;
-        bioEl.textContent = meta.bio;
-      } else {
-        bioCard.classList.add('hidden');
-      }
+      const meta = AUTHOR_META[cleanName] || {};
+      portraitEl.alt = `${cleanName} — ছবি`;
+      portraitEl.onerror = () => {
+        portraitEl.onerror = null;
+        portraitEl.src = 'assets/lipiprobaho-logo.png';
+      };
+      portraitEl.src = meta.portrait || 'assets/lipiprobaho-logo.png';
+
+      const metaRows = [
+        meta.span ? ['সময়কাল', meta.span] : null,
+        meta.birthplace ? ['জন্মস্থান', meta.birthplace] : null,
+        meta.death ? ['মৃত্যু', meta.death] : null,
+        meta.burial ? ['সমাধি', meta.burial] : null
+      ].filter(Boolean);
+
+      metaTableEl.innerHTML = metaRows.map(([label, value]) => `
+        <div class="flex flex-col">
+          <dt class="text-xs text-stone-500">${escapeHtml(label)}</dt>
+          <dd class="font-semibold text-amber-950">${escapeHtml(value)}</dd>
+        </div>
+      `).join('');
+
+      bioEl.textContent = meta.bio || 'এই লেখকের বিস্তারিত পরিচিতি শীঘ্রই সংযোজিত হবে।';
 
       if (!author || !author.works.length) {
         groupsEl.innerHTML = '<p class="text-sm text-stone-500">এই লেখকের কোনো আর্কাইভ রচনা পাওয়া যায়নি।</p>';
@@ -316,8 +370,7 @@
           </h3>
           <div class="space-y-2.5">
             ${works.map((w) => {
-              const isSample = String(w.id).startsWith('sample-');
-              const href = isSample ? '#archive-sample' : `writing.html?id=${encodeURIComponent(w.id)}`;
+              const href = `writing.html?id=${encodeURIComponent(w.id)}`;
               return `
                 <a href="${href}" class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
                   <div class="flex items-center justify-between gap-3">
