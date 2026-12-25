@@ -86,7 +86,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">ছবির লিংক (ঐচ্ছিক URL)</label>
-            <input id="authorPortraitUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="authorPortraitUrl" type="text" placeholder="https://... (ফাইল আপলোড করলে ফাঁকা রাখুন)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">সময়কাল</label>
@@ -174,7 +174,7 @@
 
     const FALLBACK_AUTHOR_META = {
       'মাইকেল মধুসূদন দত্ত': {
-        portrait_url: 'assets/authors/madhusudan.jpg',
+        portrait_url: 'assets/lipiprobaho-logo.png',
         span: '১৮২৪ – ১৮৭৩',
         birthplace: 'সাগরদাঁড়ি, যশোর',
         death: '২৯ জুন ১৮৭৩ (কলকাতা)',
@@ -182,7 +182,7 @@
         bio: 'মাইকেল মধুসূদন দত্ত আধুনিক বাংলা সাহিত্যের অন্যতম প্রধান রূপকার। বাংলা কাব্যে অমিত্রাক্ষর ছন্দ প্রবর্তন করে তিনি মহাকাব্য, পত্রকাব্য ও নাটকের ধারায় যুগান্তর আনেন।'
       },
       'রবীন্দ্রনাথ ঠাকুর': {
-        portrait_url: 'assets/authors/rabindranath.jpg',
+        portrait_url: 'assets/lipiprobaho-logo.png',
         span: '১৮৬১ – ১৯৪১',
         birthplace: 'জোড়াসাঁকো, কলকাতা',
         death: '৭ আগস্ট ১৯৪১ (কলকাতা)',
@@ -190,7 +190,7 @@
         bio: 'কবি, ঔপন্যাসিক, নাট্যকার, প্রাবন্ধিক ও সংগীতস্রষ্টা।'
       },
       'শরৎচন্দ্র চট্টোপাধ্যায়': {
-        portrait_url: 'assets/authors/saratchandra.jpg',
+        portrait_url: 'assets/lipiprobaho-logo.png',
         span: '১৮৭৬ – ১৯৩৮',
         birthplace: 'দেবানন্দপুর, হুগলি',
         death: '১৬ জানুয়ারি ১৯৩৮ (কলকাতা)',
@@ -198,7 +198,7 @@
         bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার।'
       },
       'মৃত্যুঞ্জয় বিদ্যালঙ্কার': {
-        portrait_url: 'assets/authors/mrityunjay.jpg',
+        portrait_url: 'assets/lipiprobaho-logo.png',
         span: '১৭৬২ – ১৮১৯',
         birthplace: 'মেদিনীপুর অঞ্চল',
         death: '১৮১৯ (কলকাতা)',
@@ -236,6 +236,16 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function toAsciiSlug(name) {
+      const cleaned = String(name || '')
+        .normalize('NFKD')
+        .replace(/[^\x00-\x7F]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return cleaned || 'author';
     }
 
     function getDb() {
@@ -515,9 +525,9 @@
           const file = document.getElementById('authorPortraitFile').files?.[0];
 
           if (file) {
-            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-            const safeSlug = encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'));
-            const path = `archive-portraits/${safeSlug}-${Date.now()}.${ext}`;
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+            const slug = toAsciiSlug(name);
+            const path = `archive-portraits/${slug}-${Date.now()}.${ext}`;
             const { error: upErr } = await client.storage
               .from('profile-media')
               .upload(path, file, { upsert: true });
@@ -543,6 +553,8 @@
           if (dbErr) throw dbErr;
 
           AUTHOR_META[name] = payload;
+          document.getElementById('authorPortraitFile').value = '';
+          document.getElementById('authorPortraitUrl').value = portraitUrl;
           statusEl.textContent = 'লেখকের ছবি ও তথ্য সেভ হয়েছে!';
 
           const params = new URLSearchParams(window.location.search);
