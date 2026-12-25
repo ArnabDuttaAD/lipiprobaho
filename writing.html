@@ -8,7 +8,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="লিপিপ্রবাহ" />
   <meta property="og:locale" content="bn_IN" />
-  <meta property="og:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
+  <meta property="og:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
   <meta property="og:description" content="লিপিপ্রবাহে প্রকাশিত কবিতা, গল্প, অণুগল্প ও প্রবন্ধ।" />
   <meta property="og:url" content="https://arnabduttaad.github.io/lipiprobaho/writing.html" />
   <meta property="og:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png?v=2" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-মঞ্চ" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
+  <meta name="twitter:title" content="লিপিপ্রবাহ — লেখা পড়ুন" />
   <meta name="twitter:description" content="লিপিপ্রবাহে প্রকাশিত কবিতা, গল্প, অণুগল্প ও প্রবন্ধ।" />
   <meta name="twitter:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png?v=2" />
   <meta name="twitter:image:alt" content="লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-মঞ্চ" />
@@ -77,6 +77,11 @@
       line-height: 2.08;
       color: #292524;
       letter-spacing: 0.005em;
+    }
+
+    .lp-article-body.is-poetry {
+      white-space: pre-wrap;
+      tab-size: 4;
     }
 
     .lp-article-body:not(.is-poetry) > p:first-of-type::first-letter {
@@ -200,10 +205,10 @@
   <script>
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
 
     function setupCopyProtection() {
@@ -299,10 +304,10 @@
 
             <div class="text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
               <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
-              <span id="copyFeedback" class="ml-3 text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
+              <span id="copyFeedback" class="ml-3 text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
             </div>
 
-            <div class="reader-body lp-article-body ${isPoetry ? 'is-poetry' : ''} no-copy whitespace-pre-line">${escapeHtml(rawBody)}</div>
+            <div class="reader-body lp-article-body ${isPoetry ? 'is-poetry' : ''} no-copy whitespace-pre-wrap">${escapeHtml(rawBody)}</div>
 
             <div class="lp-divider" aria-hidden="true">✦</div>
           </div>
@@ -320,7 +325,7 @@
         const shareText = [
           `${data.title || 'শিরোনামহীন'} — ${authorName}`,
           excerptLines,
-          `পড়ুন লিপিপ্রবাহে: ${window.location.href}`
+          `পড়ুন লিপিপ্রবাহে: ${window.location.href}`
         ].filter(Boolean).join('\n');
 
         if (copyBtn) {
@@ -335,7 +340,7 @@
                 await navigator.clipboard.writeText(shareText);
               }
               if (copyFeedback) {
-                copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
+                copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
                 copyFeedback.classList.remove('hidden');
                 setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
               }
@@ -343,7 +348,7 @@
               try {
                 await navigator.clipboard.writeText(shareText);
                 if (copyFeedback) {
-                  copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
+                  copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
                   copyFeedback.classList.remove('hidden');
                   setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
                 }
