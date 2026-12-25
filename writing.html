@@ -38,8 +38,7 @@
       letter-spacing: 0.005em;
     }
 
-    .lp-article-body:not(.is-poetry) > p:first-of-type::first-letter,
-    .reader-body:not(.is-poetry)::first-letter {
+    .lp-article-body:not(.is-poetry) > p:first-of-type::first-letter {
       float: left;
       font-size: 3.1rem;
       line-height: 0.95;
@@ -224,7 +223,7 @@
         const readMinutes = rawBody.trim() ? Math.max(1, Math.round(words / 160)) : 1;
         const toBengaliDigits = (num) =>
           String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
-        const isPoetry = /কবিতা|অণুকবিতা/.test((data.category || '').trim());
+        const isPoetry = /কবিতা|অণুকবিতা|আর্কাইভ/.test((data.category || '').trim());
         const authorHref = data.user_id
           ? `href="profile.html?id=${encodeURIComponent(data.user_id)}"`
           : '';
