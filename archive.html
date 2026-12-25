@@ -3,33 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আর্কাইভ — শীঘ্রই আসছে | লিপিপ্রবাহ</title>
+  <title>আর্কাইভ — লিপিপ্রবাহ</title>
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="লিপিপ্রবাহ" />
   <meta property="og:locale" content="bn_IN" />
-  <meta property="og:title" content="লিপিপ্রবাহ আর্কাইভ — শীঘ্রই আসছে" />
-  <meta property="og:description" content="দুষ্প্রাপ্য বাংলা লেখা, পুরোনো পত্রিকা ও সংকলনের এক বিশেষ আর্কাইভ সাজছে। সাথে থাকুন।" />
+  <meta property="og:title" content="লিপিপ্রবাহ আর্কাইভ — লেখক ও রচনা সূচি" />
+  <meta property="og:description" content="বর্ণমালার অক্ষর অনুযায়ী লেখক সূচি এবং বিভাগভিত্তিক দুষ্প্রাপ্য বাংলা সাহিত্য আর্কাইভ।" />
   <meta property="og:url" content="https://arnabduttaad.github.io/lipiprobaho/archive.html" />
   <meta property="og:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="লিপিপ্রবাহ আর্কাইভ — শীঘ্রই আসছে" />
-  <meta name="twitter:description" content="দুষ্প্রাপ্য বাংলা লেখা, পুরোনো পত্রিকা ও সংকলনের এক বিশেষ আর্কাইভ সাজছে। সাথে থাকুন।" />
+  <meta name="twitter:title" content="লিপিপ্রবাহ আর্কাইভ — লেখক ও রচনা সূচি" />
+  <meta name="twitter:description" content="বর্ণমালার অক্ষর অনুযায়ী লেখক সূচি এবং বিভাগভিত্তিক দুষ্প্রাপ্য বাংলা সাহিত্য আর্কাইভ।" />
   <meta name="twitter:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png" />
 
+  <link rel="icon" href="assets/lipiprobaho-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
     body { font-family: 'Hind Siliguri', 'Adorsho Lipi', 'Kalpurush', sans-serif; }
-    h1, h2, .font-display { font-family: 'Noto Serif Bengali', 'Kalpurush', 'Adorsho Lipi', serif; }
+    h1, h2, h3, .font-display { font-family: 'Noto Serif Bengali', 'Kalpurush', 'Adorsho Lipi', serif; }
   </style>
 </head>
 <body class="bg-[#fdfbf7] text-stone-800 antialiased min-h-screen flex flex-col justify-between">
-  <header class="border-b border-stone-200/80 bg-[#fdfbf7]/90">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+  <header class="border-b border-stone-200/80 bg-[#fdfbf7]/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
       <a href="index.html" class="font-display text-xl font-bold text-amber-950">লিপিপ্রবাহ</a>
       <nav class="flex items-center gap-4 text-sm text-stone-600">
+        <a href="index.html" class="hover:text-amber-950 transition">হোম</a>
         <a href="writings.html" class="hover:text-amber-950 transition">লেখাগুলো</a>
         <a href="about.html" class="hover:text-amber-950 transition">পরিচিতি</a>
         <a href="profile.html" class="hover:text-amber-950 transition">প্রোফাইল</a>
@@ -37,50 +42,308 @@
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-16">
-    <section class="bg-white border border-stone-200/80 rounded-3xl p-8 sm:p-14 shadow-sm text-center space-y-6">
+  <main class="max-w-5xl mx-auto w-full px-4 py-10 space-y-8">
+    <!-- Hero / Header -->
+    <section class="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-10 shadow-sm space-y-4">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-950/5 border border-amber-900/15 text-xs font-semibold text-amber-950">
-        <span>শীঘ্রই আসছে</span>
+        <span>পাবলিক ডোমেইন আর্কাইভ</span>
         <span aria-hidden="true">•</span>
-        <span>দুষ্প্রাপ্য সাহিত্য সংরক্ষণ</span>
+        <span>বর্ণমালা অনুযায়ী লেখক সূচি</span>
       </div>
-
       <h1 class="font-display text-3xl sm:text-4xl font-bold text-amber-950 leading-snug">
-        ধুলোঝাড়া পাতা থেকে<br class="hidden sm:inline" /> নতুন আর্কাইভের জন্ম হচ্ছে
+        সাহিত্য আর্কাইভ
       </h1>
-
-      <p class="max-w-xl mx-auto text-sm sm:text-base text-stone-600 leading-relaxed">
-        হারিয়ে যেতে বসা সাময়িকী, পুরোনো সংকলন আর দুষ্প্রাপ্য বাংলা লেখাকে এক ছাদের নিচে গুছিয়ে আনার কাজ চলছে। খুব শিগগিরই পাতাগুলো খুলছে—সাথে থাকুন।
+      <p class="max-w-2xl text-sm sm:text-base text-stone-600 leading-relaxed">
+        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
       </p>
 
-      <div class="grid sm:grid-cols-3 gap-3 pt-2 text-left">
-        <div class="p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200/70">
-          <p class="text-xs font-semibold text-amber-900/80 mb-1">০১ • উৎস ও সন</p>
-          <p class="text-sm text-stone-700">পত্রিকা, সাল ও সংকলনের নির্ভুল পরিচিতি।</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200/70">
-          <p class="text-xs font-semibold text-amber-900/80 mb-1">০২ • যত্নশীল পাঠ</p>
-          <p class="text-sm text-stone-700">স্বচ্ছ বিন্যাস ও সংরক্ষিত পাণ্ডুলিপির ছোঁয়া।</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200/70">
-          <p class="text-xs font-semibold text-amber-900/80 mb-1">০৩ • ক্রেডিট ও নোট</p>
-          <p class="text-sm text-stone-700">সংগ্রাহক ও প্রকাশের স্বচ্ছ ঐতিহাসিক তথ্য।</p>
-        </div>
-      </div>
+      <!-- Alphabet Index -->
+      <div id="alphabetBar" class="pt-2 flex flex-wrap gap-1.5"></div>
+    </section>
 
-      <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
-        <a href="writings.html" class="px-5 py-2.5 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900 transition">
-          বর্তমান লেখাগুলো পড়ুন
-        </a>
-        <a href="about.html" class="px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 text-sm font-semibold hover:bg-stone-100 transition">
-          লিপিপ্রবাহ সম্পর্কে
-        </a>
+    <!-- Author View (shown when ?author= is selected) -->
+    <section id="authorDetailSection" class="hidden bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+        <div>
+          <p class="text-xs font-semibold text-amber-900/80">লেখক পাতা</p>
+          <h2 id="selectedAuthorName" class="font-display text-2xl sm:text-3xl font-bold text-amber-950"></h2>
+        </div>
+        <button id="backToAuthorsBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition">
+          ← সব লেখকের সূচিতে ফিরুন
+        </button>
       </div>
+      <div id="authorGenreGroups" class="space-y-6"></div>
+    </section>
+
+    <!-- Authors List View -->
+    <section id="authorsListSection" class="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+        <h2 id="letterHeading" class="font-display text-xl sm:text-2xl font-bold text-amber-950">সকল লেখক</h2>
+        <span id="archiveStatusNote" class="text-xs text-stone-500">লোড হচ্ছে...</span>
+      </div>
+      <div id="authorsGrid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
     </section>
   </main>
 
   <footer class="border-t border-stone-200/80 py-6 text-center text-xs text-stone-500">
     লিপিপ্রবাহ • মুক্ত সাহিত্য ও সুরক্ষিত আর্কাইভ
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const BENGALI_LETTERS = [
+      'সব', 'অ', 'আ', 'ই', 'ঈ', 'উ', 'ঊ', 'ঋ', 'এ', 'ঐ', 'ও', 'ঔ',
+      'ক', 'খ', 'গ', 'ঘ', 'চ', 'ছ', 'জ', 'ঝ', 'ট', 'ঠ', 'ড', 'ঢ',
+      'ত', 'থ', 'দ', 'ধ', 'ন', 'প', 'ফ', 'ব', 'ভ', 'ম', 'য', 'র',
+      'ল', 'শ', 'ষ', 'স', 'হ'
+    ];
+
+    const FALLBACK_ARCHIVE = [
+      {
+        id: 'sample-madhusudan-1',
+        title: 'মেঘনাদবধ কাব্য (প্রথম সর্গ — পরিচিতি)',
+        author_name: 'মাইকেল মধুসূদন দত্ত',
+        category: 'আর্কাইভ',
+        genre: 'পদ্য',
+        year_label: '১৮৬১',
+        excerpt: 'বাংলা অমিত্রাক্ষর ছন্দের যুগান্তকারী মহাকাব্য।'
+      },
+      {
+        id: 'sample-madhusudan-2',
+        title: 'শর্মিষ্ঠা',
+        author_name: 'মাইকেল মধুসূদন দত্ত',
+        category: 'আর্কাইভ',
+        genre: 'নাটক',
+        year_label: '১৮৫৯',
+        excerpt: 'আধুনিক বাংলা নাট্যধারার অন্যতম সূচনাকীর্তি।'
+      },
+      {
+        id: 'sample-mrityunjay-1',
+        title: 'বত্রিশ পুত্তলিকার সিংহাসন',
+        author_name: 'মৃত্যুঞ্জয় বিদ্যালঙ্কার',
+        category: 'আর্কাইভ',
+        genre: 'গদ্য',
+        year_label: '১৮০৮',
+        excerpt: 'প্রাচীন বাংলা গদ্যসাহিত্যের ঐতিহাসিক সংকলন।'
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function getDb() {
+      if (typeof db !== 'undefined' && db) return db;
+      if (window.db) return window.db;
+      if (window.supabaseClient) return window.supabaseClient;
+      return null;
+    }
+
+    // Extract genre from optional prefix like "[নাটক] শিরোনাম" or fallback to category
+    function parseGenreAndTitle(row) {
+      const rawTitle = String(row.title || 'শিরোনামহীন');
+      const match = rawTitle.match(/^\[(পদ্য|কবিতা|গদ্য|নাটক|গল্প|অণুগল্প|প্রবন্ধ|সংকলন)\]\s*(.+)$/);
+      if (match) {
+        return { genre: match[1], cleanTitle: match[2] };
+      }
+      const genre = row.genre || (row.category && row.category !== 'আর্কাইভ' ? row.category : 'অন্যান্য সংকলন');
+      return { genre, cleanTitle: rawTitle };
+    }
+
+    function getInitialLetter(name) {
+      const trimmed = String(name || '').trim();
+      if (!trimmed) return 'অন্যান্য';
+      const first = trimmed[0];
+      if (first === 'আ') return 'আ';
+      if (first === 'ই') return 'ই';
+      if (first === 'ঈ') return 'ঈ';
+      if (first === 'উ') return 'উ';
+      if (first === 'ঊ') return 'ঊ';
+      if (first === 'ঋ') return 'ঋ';
+      if (first === 'এ') return 'এ';
+      if (first === 'ঐ') return 'ঐ';
+      if (first === 'ও') return 'ও';
+      if (first === 'ঔ') return 'ঔ';
+      return BENGALI_LETTERS.includes(first) ? first : 'অ';
+    }
+
+    async function loadArchiveRows() {
+      const client = getDb();
+      if (!client) return { rows: FALLBACK_ARCHIVE, fromDb: false };
+
+      const { data, error } = await client
+        .from('submissions')
+        .select('id, title, author_name, category, created_at')
+        .in('status', ['approved', 'published'])
+        .eq('category', 'আর্কাইভ')
+        .order('created_at', { ascending: false });
+
+      if (error || !data || !data.length) {
+        return { rows: FALLBACK_ARCHIVE, fromDb: false };
+      }
+      return { rows: data, fromDb: true };
+    }
+
+    function groupByAuthor(rows) {
+      const map = new Map();
+      for (const row of rows) {
+        const author = String(row.author_name || 'অজ্ঞাত লেখক').trim();
+        if (!map.has(author)) {
+          map.set(author, { name: author, letter: getInitialLetter(author), works: [] });
+        }
+        const parsed = parseGenreAndTitle(row);
+        map.get(author).works.push({
+          ...row,
+          genre: parsed.genre,
+          cleanTitle: parsed.cleanTitle
+        });
+      }
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+    }
+
+    function renderAlphabetBar(activeLetter, onSelect) {
+      const bar = document.getElementById('alphabetBar');
+      bar.innerHTML = BENGALI_LETTERS.map((ch) => {
+        const active = ch === activeLetter;
+        return `
+          <button
+            type="button"
+            data-letter="${escapeHtml(ch)}"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+              active
+                ? 'bg-amber-950 text-white border-amber-950'
+                : 'bg-[#fdfbf7] text-stone-700 border-stone-200 hover:border-amber-800'
+            }"
+          >${escapeHtml(ch)}</button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => onSelect(btn.dataset.letter));
+      });
+    }
+
+    function renderAuthorsList(authors, activeLetter) {
+      const detailSec = document.getElementById('authorDetailSection');
+      const listSec = document.getElementById('authorsListSection');
+      const grid = document.getElementById('authorsGrid');
+      const heading = document.getElementById('letterHeading');
+
+      detailSec.classList.add('hidden');
+      listSec.classList.remove('hidden');
+
+      const filtered = activeLetter === 'সব'
+        ? authors
+        : authors.filter((a) => a.letter === activeLetter);
+
+      heading.textContent = activeLetter === 'সব'
+        ? 'সকল লেখক'
+        : `«${activeLetter}» দিয়ে শুরু লেখকগণ`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="text-sm text-stone-500 col-span-full">এই অক্ষরে এখনো কোনো আর্কাইভ লেখক যুক্ত হয়নি।</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((a) => `
+        <a
+          href="archive.html?author=${encodeURIComponent(a.name)}"
+          class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition"
+        >
+          <p class="font-display text-lg font-bold text-amber-950">${escapeHtml(a.name)}</p>
+          <p class="text-xs text-stone-500 mt-1">${a.works.length.toLocaleString('bn-BD')}টি রচনা</p>
+        </a>
+      `).join('');
+    }
+
+    function renderAuthorDetail(authors, authorName) {
+      const detailSec = document.getElementById('authorDetailSection');
+      const listSec = document.getElementById('authorsListSection');
+      const nameEl = document.getElementById('selectedAuthorName');
+      const groupsEl = document.getElementById('authorGenreGroups');
+
+      const author = authors.find((a) => a.name === authorName);
+      listSec.classList.add('hidden');
+      detailSec.classList.remove('hidden');
+      nameEl.textContent = authorName;
+
+      if (!author || !author.works.length) {
+        groupsEl.innerHTML = '<p class="text-sm text-stone-500">এই লেখকের কোনো আর্কাইভ রচনা পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      const byGenre = new Map();
+      for (const w of author.works) {
+        if (!byGenre.has(w.genre)) byGenre.set(w.genre, []);
+        byGenre.get(w.genre).push(w);
+      }
+
+      groupsEl.innerHTML = Array.from(byGenre.entries()).map(([genre, works]) => `
+        <div class="space-y-3">
+          <h3 class="font-display text-xl font-bold text-amber-900 border-b border-amber-200/80 pb-1.5">
+            ${escapeHtml(genre)}
+          </h3>
+          <div class="space-y-2.5">
+            ${works.map((w) => {
+              const isSample = String(w.id).startsWith('sample-');
+              const href = isSample ? '#archive-sample' : `writing.html?id=${encodeURIComponent(w.id)}`;
+              return `
+                <a href="${href}" class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="font-semibold text-amber-950">${escapeHtml(w.cleanTitle)}</span>
+                    ${w.year_label ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.year_label)}</span>` : ''}
+                  </div>
+                  ${w.excerpt ? `<p class="text-xs text-stone-600 mt-1.5">${escapeHtml(w.excerpt)}</p>` : ''}
+                </a>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function initArchivePage() {
+      const { rows, fromDb } = await loadArchiveRows();
+      const authors = groupByAuthor(rows);
+
+      document.getElementById('archiveStatusNote').textContent = fromDb
+        ? `মোট ${authors.length.toLocaleString('bn-BD')} জন লেখক`
+        : 'প্রাথমিক নমুনা সূচি (Supabase-এ «আর্কাইভ» লেখা যুক্ত হলে লাইভ দেখাবে)';
+
+      const params = new URLSearchParams(window.location.search);
+      const selectedAuthor = params.get('author');
+      let activeLetter = params.get('letter') || 'সব';
+
+      const handleLetterSelect = (letter) => {
+        activeLetter = letter;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('author');
+        if (letter === 'সব') url.searchParams.delete('letter');
+        else url.searchParams.set('letter', letter);
+        window.history.replaceState({}, '', url);
+        renderAlphabetBar(activeLetter, handleLetterSelect);
+        renderAuthorsList(authors, activeLetter);
+      };
+
+      document.getElementById('backToAuthorsBtn').addEventListener('click', () => {
+        handleLetterSelect(activeLetter);
+      });
+
+      renderAlphabetBar(activeLetter, handleLetterSelect);
+
+      if (selectedAuthor) {
+        renderAuthorDetail(authors, selectedAuthor);
+      } else {
+        renderAuthorsList(authors, activeLetter);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initArchivePage);
+  </script>
 </body>
 </html>
