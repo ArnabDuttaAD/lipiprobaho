@@ -16,7 +16,7 @@
   <meta name="twitter:title" content="লিপিপ্রবাহ — বাংলা সাহিত্য ও পাঠক-মঞ্চ" />
   <meta name="twitter:description" content="কবিতা, গল্প, অণুগল্প ও প্রবন্ধের শান্ত লিটল-ম্যাগাজিন ও পাঠক-মঞ্চ।" />
   <meta name="twitter:image" content="https://arnabduttaad.github.io/lipiprobaho/assets/lipiprobaho-og.png" />
-  
+
   <link rel="icon" href="assets/lipiprobaho-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,27 +52,51 @@
     <section id="loginBox" class="hidden bg-white rounded-3xl border border-stone-200 p-10 text-center space-y-4 shadow-sm">
       <h1 class="text-2xl font-bold text-amber-950">আপনার লেখক প্রোফাইল</h1>
       <p class="text-sm text-stone-600 max-w-md mx-auto">
-        জিমেইল দিয়ে লগইন করলে আপনার নিজের প্রোফাইল, বায়ো, ছবি এবং প্রকাশিত সব লেখনী এক জায়গায় সাজিয়ে রাখতে পারবেন।
+        জিমেইল দিয়ে লগইন করলে আপনার নিজের প্রোফাইল, বায়ো, ছবি এবং প্রকাশিত সব লেখনী এক জায়গায় সাজিয়ে রাখতে পারবেন।
       </p>
       <button id="googleLoginBtn" class="px-6 py-3 rounded-xl bg-amber-950 text-white text-sm font-semibold hover:bg-amber-900 transition">
-        Google (Gmail) দিয়ে লগইন করুন
+        Google (Gmail) দিয়ে লগইন করুন
       </button>
     </section>
 
     <!-- Profile Card -->
     <section id="profileCard" class="hidden bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
-      <div class="h-32 md:h-40 bg-gradient-to-r from-amber-900 via-amber-800 to-stone-800"></div>
+      <img id="coverImg" src="assets/lipiprobaho-og.png" alt="কভার ছবি" class="w-full h-40 md:h-52 object-cover bg-stone-100" />
       <div class="px-6 md:px-8 pb-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 -mt-12 mb-5">
-          <img id="profileAvatar" src="assets/lipiprobaho-logo.png" alt="Avatar" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow bg-stone-100" />
-          <button id="editProfileToggle" class="hidden px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">
-            প্রোফাইল এডিট করুন
-          </button>
+        <div class="flex flex-wrap items-end justify-between gap-4 -mt-12 mb-4">
+          <div class="flex items-end gap-4">
+            <img id="profileAvatar" src="assets/lipiprobaho-logo.png" alt="Avatar" class="h-24 w-24 md:h-28 md:w-28 rounded-full object-cover ring-4 ring-white shadow bg-stone-100" />
+            <div class="pb-1">
+              <h1 id="profileName" class="font-display text-2xl md:text-3xl font-bold text-amber-950">লেখক</h1>
+              <p id="totalReads" class="text-sm text-stone-600">০ জন পড়েছেন</p>
+              <p id="profileLocation" class="text-xs text-stone-500 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="followBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
+              অনুসরণ করুন
+            </button>
+            <button id="editProfileToggle" type="button" class="hidden px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">
+              প্রোফাইল এডিট করুন
+            </button>
+          </div>
         </div>
 
-        <h1 id="profileName" class="text-2xl md:text-3xl font-bold text-amber-950">লেখক</h1>
-        <p id="profileLocation" class="text-sm text-stone-500 mt-1"></p>
-        <p id="profileBio" class="text-sm md:text-base text-stone-700 leading-relaxed mt-4 whitespace-pre-line"></p>
+        <p id="profileBio" class="text-sm md:text-base text-stone-700 leading-relaxed mt-3 whitespace-pre-line"></p>
+
+        <!-- Tabs -->
+        <div class="mt-6 border-t border-stone-200 pt-4 flex flex-wrap gap-6 text-sm font-semibold">
+          <button type="button" data-tab="writings" class="profile-tab text-amber-950 border-b-2 border-amber-950 pb-1">
+            <span id="writingsTabCount">০</span> প্রকাশিত
+          </button>
+          <button type="button" data-tab="followers" class="profile-tab text-stone-500 hover:text-amber-950 pb-1">
+            <span id="followersCount">০</span> অনুসরণকারী
+          </button>
+          <button type="button" data-tab="following" class="profile-tab text-stone-500 hover:text-amber-950 pb-1">
+            <span id="followingCount">০</span> অনুসরণ করছেন
+          </button>
+        </div>
 
         <!-- Edit Form (Owner only) -->
         <form id="editProfileForm" class="hidden mt-6 pt-6 border-t border-stone-200 space-y-4">
@@ -86,6 +110,18 @@
               <input id="editAvatar" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
             </div>
             <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">কভার ছবির লিংক (Cover URL)</label>
+              <input id="editCover" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">প্রোফাইল ছবি আপলোড</label>
+              <input id="avatarFileInput" type="file" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-amber-950 file:text-white file:font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">কভার ছবি আপলোড</label>
+              <input id="coverFileInput" type="file" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-stone-800 file:text-white file:font-semibold" />
+            </div>
+            <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">শহর</label>
               <input id="editCity" type="text" placeholder="যেমন: কলকাতা" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
             </div>
@@ -96,7 +132,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">নিজের কথা (Bio)</label>
-            <textarea id="editBio" rows="4" placeholder="আপনার লেখালেখি ও পরিচয় সম্পর্কে কিছু লিখুন..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+            <textarea id="editBio" rows="4" placeholder="আপনার লেখালেখি ও পরিচয় সম্পর্কে কিছু লিখুন..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
           </div>
           <div class="flex items-center gap-3">
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-900 text-white text-sm font-semibold hover:bg-amber-800">সেভ করুন</button>
@@ -109,7 +145,7 @@
     <!-- Published Writings -->
     <section id="writingsSection" class="hidden bg-white rounded-3xl border border-stone-200 p-6 md:p-8 shadow-sm space-y-4">
       <div class="flex items-center justify-between border-b border-stone-200 pb-3">
-        <h2 class="text-xl font-bold text-amber-950">প্রকাশিত লেখনী</h2>
+        <h2 id="sectionHeading" class="text-xl font-bold text-amber-950">প্রকাশিত লেখনী</h2>
         <span id="writingsCount" class="text-xs font-medium text-stone-500">০টি লেখা</span>
       </div>
       <div id="authorWritingsList" class="space-y-3">
@@ -145,7 +181,7 @@
           redirectTo: `${window.location.origin}/lipiprobaho/profile.html`
         }
       });
-      if (error) alert('লগইন শুরু করা যায়নি: ' + error.message);
+      if (error) alert('লগইন শুরু করা যায়নি: ' + error.message);
     }
 
     async function signOut() {
@@ -153,6 +189,17 @@
       if (!client) return;
       await client.auth.signOut();
       window.location.reload();
+    }
+
+    async function uploadMediaFile(client, userId, kind, file) {
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase();
+      const path = `${userId}/${kind}-${Date.now()}.${ext}`;
+      const { error } = await client.storage
+        .from('profile-media')
+        .upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data } = client.storage.from('profile-media').getPublicUrl(path);
+      return data?.publicUrl || '';
     }
 
     async function initProfilePage() {
@@ -183,26 +230,26 @@
         .from('profiles')
         .select('*')
         .eq('id', targetId)
-        .single();
+        .maybeSingle();
 
-      const nextAfterProfile = new URLSearchParams(window.location.search).get('next') || '';
-    const safeNext = !/^(https?:|\/\/|javascript:|data:)/i.test(nextAfterProfile.trim())
-      ? nextAfterProfile.trim()
-      : '';
+      const nextAfterProfile = params.get('next') || '';
+      const safeNext = !/^(https?:|\/\/|javascript:|data:)/i.test(nextAfterProfile.trim())
+        ? nextAfterProfile.trim()
+        : '';
 
-    if (isOwner && safeNext) {
-      const bar = document.createElement('div');
-      bar.className = 'bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3';
-      const ctaLabel = safeNext.includes('writings.html') ? 'লেখা জমা দিন →' : 'পরবর্তী পাতায় যান →';
-      bar.innerHTML = `
-        <span class="text-sm text-amber-950">লগইন সম্পন্ন! চাইলে এখনই পরবর্তী ধাপে যেতে পারেন।</span>
-        <div class="flex items-center gap-2">
-          <a href="${escapeHtml(safeNext)}" class="px-4 py-1.5 rounded-xl bg-amber-950 text-white text-xs font-semibold">${ctaLabel}</a>
-          <a href="index.html" class="px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white">হোম ফিড</a>
-        </div>
-      `;
-      document.querySelector('main').prepend(bar);
-    }
+      if (isOwner && safeNext) {
+        const bar = document.createElement('div');
+        bar.className = 'bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3';
+        const ctaLabel = safeNext.includes('writings.html') ? 'লেখা জমা দিন →' : 'পরবর্তী পাতায় যান →';
+        bar.innerHTML = `
+          <span class="text-sm text-amber-950">লগইন সম্পন্ন! চাইলে এখনই পরবর্তী ধাপে যেতে পারেন।</span>
+          <div class="flex items-center gap-2">
+            <a href="${escapeHtml(safeNext)}" class="px-4 py-1.5 rounded-xl bg-amber-950 text-white text-xs font-semibold">${ctaLabel}</a>
+            <a href="index.html" class="px-4 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white">হোম ফিড</a>
+          </div>
+        `;
+        document.querySelector('main').prepend(bar);
+      }
 
       if (!profile && isOwner) {
         const meta = session.user.user_metadata || {};
@@ -226,11 +273,13 @@
 
       document.getElementById('profileName').textContent = profile.display_name || 'লেখক';
       if (profile.avatar_url) document.getElementById('profileAvatar').src = profile.avatar_url;
+      if (profile.cover_url) document.getElementById('coverImg').src = profile.cover_url;
 
       const locParts = [profile.city, profile.country].filter(Boolean);
       document.getElementById('profileLocation').textContent = locParts.length ? locParts.join(', ') : '';
-      document.getElementById('profileBio').textContent = profile.bio || (isOwner ? 'এখনো কোনো বায়ো যোগ করা হয়নি। "প্রোফাইল এডিট করুন" বাটনে ক্লিক করে লিখুন।' : '');
+      document.getElementById('profileBio').textContent = profile.bio || (isOwner ? 'এখনো কোনো বায়ো যোগ করা হয়নি। "প্রোফাইল এডিট করুন" বাটনে ক্লিক করে লিখুন।' : '');
 
+      // Edit form (owner only)
       if (isOwner) {
         const toggleBtn = document.getElementById('editProfileToggle');
         const form = document.getElementById('editProfileForm');
@@ -238,6 +287,7 @@
 
         document.getElementById('editName').value = profile.display_name || '';
         document.getElementById('editAvatar').value = profile.avatar_url || '';
+        document.getElementById('editCover').value = profile.cover_url || '';
         document.getElementById('editCity').value = profile.city || '';
         document.getElementById('editCountry').value = profile.country || '';
         document.getElementById('editBio').value = profile.bio || '';
@@ -249,50 +299,175 @@
           const status = document.getElementById('saveStatus');
           status.textContent = 'সেভ হচ্ছে...';
 
-          const updates = {
-            display_name: document.getElementById('editName').value.trim(),
-            avatar_url: document.getElementById('editAvatar').value.trim(),
-            city: document.getElementById('editCity').value.trim(),
-            country: document.getElementById('editCountry').value.trim(),
-            bio: document.getElementById('editBio').value.trim(),
-            updated_at: new Date().toISOString()
-          };
+          try {
+            let avatarUrl = document.getElementById('editAvatar').value.trim();
+            let coverUrl = document.getElementById('editCover').value.trim();
 
-          const { error } = await client.from('profiles').update(updates).eq('id', session.user.id);
-          if (error) {
-            status.textContent = 'সেভ হয়নি: ' + error.message;
-          } else {
-            status.textContent = 'সফলভাবে সেভ হয়েছে!';
-            setTimeout(() => window.location.reload(), 600);
+            const avatarFile = document.getElementById('avatarFileInput').files?.[0];
+            const coverFile = document.getElementById('coverFileInput').files?.[0];
+
+            if (avatarFile) {
+              avatarUrl = await uploadMediaFile(client, session.user.id, 'avatar', avatarFile);
+            }
+            if (coverFile) {
+              coverUrl = await uploadMediaFile(client, session.user.id, 'cover', coverFile);
+            }
+
+            const updates = {
+              display_name: document.getElementById('editName').value.trim(),
+              avatar_url: avatarUrl,
+              cover_url: coverUrl,
+              city: document.getElementById('editCity').value.trim(),
+              country: document.getElementById('editCountry').value.trim(),
+              bio: document.getElementById('editBio').value.trim(),
+              updated_at: new Date().toISOString()
+            };
+
+            const { error } = await client.from('profiles').update(updates).eq('id', session.user.id);
+            if (error) {
+              status.textContent = 'সেভ হয়নি: ' + error.message;
+            } else {
+              status.textContent = 'সফলভাবে সেভ হয়েছে!';
+              setTimeout(() => window.location.reload(), 600);
+            }
+          } catch (err) {
+            status.textContent = 'ছবি আপলোড হয়নি: ' + (err?.message || err);
           }
         });
       }
 
-      const { data: writings } = await client
+      // Follow button
+      const followBtn = document.getElementById('followBtn');
+      if (session && session.user.id !== profile.id) {
+        followBtn.classList.remove('hidden');
+        const { data: existing } = await client
+          .from('follows')
+          .select('follower_id')
+          .eq('follower_id', session.user.id)
+          .eq('following_id', profile.id)
+          .maybeSingle();
+
+        let isFollowing = Boolean(existing);
+        followBtn.textContent = isFollowing ? 'অনুসরণ করছেন' : 'অনুসরণ করুন';
+
+        followBtn.addEventListener('click', async () => {
+          if (isFollowing) {
+            await client.from('follows').delete().eq('follower_id', session.user.id).eq('following_id', profile.id);
+            isFollowing = false;
+          } else {
+            await client.from('follows').insert({ follower_id: session.user.id, following_id: profile.id });
+            isFollowing = true;
+          }
+          followBtn.textContent = isFollowing ? 'অনুসরণ করছেন' : 'অনুসরণ করুন';
+          await refreshCounts();
+        });
+      }
+
+      // Writings query (user_id first, fallback to author_name if submissions has no user_id)
+      let { data: writings, error: worksErr } = await client
         .from('submissions')
-        .select('id, title, category, created_at')
+        .select('id, title, category, created_at, views_count')
         .eq('user_id', targetId)
         .in('status', ['approved', 'published'])
         .order('created_at', { ascending: false });
 
-      const list = document.getElementById('authorWritingsList');
-      const countEl = document.getElementById('writingsCount');
-      const items = writings || [];
-      countEl.textContent = `${items.length.toLocaleString('bn-BD')}টি লেখা`;
-
-      if (!items.length) {
-        list.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো প্রকাশিত লেখা এই প্রোফাইলে যুক্ত হয়নি।</p>';
-        return;
+      if (worksErr && profile.display_name) {
+        const res = await client
+          .from('submissions')
+          .select('id, title, category, created_at, views_count')
+          .eq('author_name', profile.display_name)
+          .in('status', ['approved', 'published'])
+          .order('created_at', { ascending: false });
+        writings = res.data || [];
       }
 
-      list.innerHTML = items.map(w => `
-        <a href="writing.html?id=${encodeURIComponent(w.id)}" class="block p-4 rounded-xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
-          <div class="flex items-center justify-between gap-3">
-            <h3 class="font-bold text-amber-950">${escapeHtml(w.title || 'শিরোনামহীন')}</h3>
-            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.category || 'অন্যান্য')}</span>
-          </div>
-        </a>
-      `).join('');
+      const items = writings || [];
+      const totalReads = items.reduce((sum, w) => sum + (w.views_count || 0), 0);
+      document.getElementById('totalReads').textContent = `${totalReads.toLocaleString('bn-BD')} জন পড়েছেন`;
+      document.getElementById('writingsTabCount').textContent = items.length.toLocaleString('bn-BD');
+      document.getElementById('writingsCount').textContent = `${items.length.toLocaleString('bn-BD')}টি লেখা`;
+
+      async function refreshCounts() {
+        const [{ count: followers }, { count: following }] = await Promise.all([
+          client.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', profile.id),
+          client.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', profile.id)
+        ]);
+        document.getElementById('followersCount').textContent = (followers || 0).toLocaleString('bn-BD');
+        document.getElementById('followingCount').textContent = (following || 0).toLocaleString('bn-BD');
+      }
+      await refreshCounts();
+
+      const list = document.getElementById('authorWritingsList');
+      const heading = document.getElementById('sectionHeading');
+
+      function renderWritingsTab() {
+        heading.textContent = 'প্রকাশিত লেখনী';
+        document.getElementById('writingsCount').textContent = `${items.length.toLocaleString('bn-BD')}টি লেখা`;
+        if (!items.length) {
+          list.innerHTML = '<p class="text-sm text-stone-500">এখনো কোনো প্রকাশিত লেখা এই প্রোফাইলে যুক্ত হয়নি।</p>';
+          return;
+        }
+        list.innerHTML = items.map(w => `
+          <a href="writing.html?id=${encodeURIComponent(w.id)}" class="block p-4 rounded-xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-bold text-amber-950">${escapeHtml(w.title || 'শিরোনামহীন')}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.category || 'অন্যান্য')}</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1.5">${(w.views_count || 0).toLocaleString('bn-BD')} বার পঠিত</p>
+          </a>
+        `).join('');
+      }
+
+      async function renderFollowListTab(type) {
+        const isFollowers = type === 'followers';
+        heading.textContent = isFollowers ? 'অনুসরণকারী' : 'অনুসরণ করছেন';
+        list.innerHTML = '<p class="text-sm text-stone-500">লোড হচ্ছে...</p>';
+
+        const { data: rows } = await client
+          .from('follows')
+          .select(isFollowers ? 'follower_id' : 'following_id')
+          .eq(isFollowers ? 'following_id' : 'follower_id', profile.id);
+
+        const ids = (rows || []).map(r => isFollowers ? r.follower_id : r.following_id);
+        document.getElementById('writingsCount').textContent = `${ids.length.toLocaleString('bn-BD')} জন`;
+
+        if (!ids.length) {
+          list.innerHTML = `<p class="text-sm text-stone-500">${isFollowers ? 'এখনো কেউ অনুসরণ করেননি।' : 'এখনো কাউকে অনুসরণ করা হয়নি।'}</p>`;
+          return;
+        }
+
+        const { data: people } = await client
+          .from('profiles')
+          .select('id, display_name, avatar_url, city, country')
+          .in('id', ids);
+
+        list.innerHTML = (people || []).map(p => `
+          <a href="profile.html?id=${encodeURIComponent(p.id)}" class="flex items-center gap-3 p-3.5 rounded-xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
+            <img src="${escapeHtml(p.avatar_url || 'assets/lipiprobaho-logo.png')}" alt="" class="h-11 w-11 rounded-full object-cover border border-stone-200" />
+            <div>
+              <p class="font-bold text-amber-950 text-sm">${escapeHtml(p.display_name || 'লেখক')}</p>
+              <p class="text-xs text-stone-500">${escapeHtml([p.city, p.country].filter(Boolean).join(', ') || 'লিপিপ্রবাহ লেখক')}</p>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      document.querySelectorAll('.profile-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.profile-tab').forEach(b => {
+            b.classList.remove('text-amber-950', 'border-b-2', 'border-amber-950');
+            b.classList.add('text-stone-500');
+          });
+          btn.classList.add('text-amber-950', 'border-b-2', 'border-amber-950');
+          btn.classList.remove('text-stone-500');
+
+          const tab = btn.dataset.tab;
+          if (tab === 'writings') renderWritingsTab();
+          else renderFollowListTab(tab);
+        });
+      });
+
+      renderWritingsTab();
     }
 
     document.addEventListener('DOMContentLoaded', initProfilePage);
