@@ -13,6 +13,46 @@
     h1, h2, h3, .font-display {
       font-family: 'Noto Serif Bengali', 'Kalpurush', 'Adorsho Lipi', serif;
     }
+
+    .lp-article-body {
+    max-width: 64ch;
+    margin-inline: auto;
+    font-family: "Noto Serif Bengali", Georgia, serif;
+    font-size: clamp(1.0625rem, 0.4vw + 0.98rem, 1.1875rem);
+    line-height: 2.08;
+    color: #292524;
+    letter-spacing: 0.005em;
+  }
+
+  .lp-article-body:not(.is-poetry) > p:first-of-type::first-letter,
+  .reader-body:not(.is-poetry)::first-letter {
+    float: left;
+    font-size: 3.1rem;
+    line-height: 0.95;
+    padding-right: 0.55rem;
+    padding-top: 0.15rem;
+    color: #451a03;
+    font-weight: 700;
+  }
+
+  .lp-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 2.25rem auto 0;
+    color: #a8a29e;
+    font-size: 0.875rem;
+  }
+
+  .lp-divider::before,
+  .lp-divider::after {
+    content: "";
+    height: 1px;
+    width: 3.5rem;
+    background: rgba(120, 113, 108, 0.25);
+  }
+    
   </style>
 </head>
 <body class="bg-[#fdfbf7] text-stone-800 antialiased">
