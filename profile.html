@@ -61,7 +61,7 @@
 
     <!-- Profile Card -->
     <section id="profileCard" class="hidden bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm">
-      <img id="coverImg" src="assets/lipiprobaho-og.png" alt="কভার ছবি" class="w-full h-40 md:h-52 object-cover bg-stone-100" />
+      <img id="coverImg" src="assets/lipiprobaho-og.png" alt="কভার ছবি" class="w-full h-40 md:h-52 object-cover object-center bg-stone-100" />
       <div class="px-6 md:px-8 pb-8">
         <div class="flex flex-wrap items-end justify-between gap-4 -mt-12 mb-4">
           <div class="flex items-end gap-4">
@@ -74,9 +74,14 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="followBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
-              অনুসরণ করুন
-            </button>
+            <div id="followActionWrap" class="hidden inline-flex items-center">
+              <button id="followBtn" type="button" class="px-4 py-2 rounded-l-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
+                অনুসরণ করুন
+              </button>
+              <span id="followBtnCount" class="px-3 py-2 rounded-r-xl border border-l-0 border-amber-950 bg-white text-amber-950 text-xs font-semibold">
+                ০
+              </span>
+            </div>
             <button id="editProfileToggle" type="button" class="hidden px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">
               প্রোফাইল এডিট করুন
             </button>
@@ -175,10 +180,11 @@
     async function signInWithGoogle() {
       const client = getDb();
       if (!client) return;
+      const returnUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/lipiprobaho/profile.html`
+          redirectTo: returnUrl
         }
       });
       if (error) alert('লগইন শুরু করা যায়নি: ' + error.message);
@@ -328,6 +334,7 @@
               status.textContent = 'সেভ হয়নি: ' + error.message;
             } else {
               status.textContent = 'সফলভাবে সেভ হয়েছে!';
+              form.classList.add('hidden');
               setTimeout(() => window.location.reload(), 600);
             }
           } catch (err) {
@@ -336,31 +343,45 @@
         });
       }
 
-      // Follow button
+      // Follow button (shown for everyone except the profile owner)
+      const followWrap = document.getElementById('followActionWrap');
       const followBtn = document.getElementById('followBtn');
-      if (session && session.user.id !== profile.id) {
-        followBtn.classList.remove('hidden');
-        const { data: existing } = await client
-          .from('follows')
-          .select('follower_id')
-          .eq('follower_id', session.user.id)
-          .eq('following_id', profile.id)
-          .maybeSingle();
+      const followBtnCount = document.getElementById('followBtnCount');
 
-        let isFollowing = Boolean(existing);
-        followBtn.textContent = isFollowing ? 'অনুসরণ করছেন' : 'অনুসরণ করুন';
+      if (!isOwner) {
+        followWrap.classList.remove('hidden');
 
-        followBtn.addEventListener('click', async () => {
-          if (isFollowing) {
-            await client.from('follows').delete().eq('follower_id', session.user.id).eq('following_id', profile.id);
-            isFollowing = false;
-          } else {
-            await client.from('follows').insert({ follower_id: session.user.id, following_id: profile.id });
-            isFollowing = true;
-          }
+        if (!session) {
+          followBtn.textContent = 'অনুসরণ করুন';
+          followBtn.addEventListener('click', signInWithGoogle);
+        } else {
+          const { data: existing } = await client
+            .from('follows')
+            .select('follower_id')
+            .eq('follower_id', session.user.id)
+            .eq('following_id', profile.id)
+            .maybeSingle();
+
+          let isFollowing = Boolean(existing);
           followBtn.textContent = isFollowing ? 'অনুসরণ করছেন' : 'অনুসরণ করুন';
-          await refreshCounts();
-        });
+
+          followBtn.addEventListener('click', async () => {
+            followBtn.disabled = true;
+            try {
+              if (isFollowing) {
+                await client.from('follows').delete().eq('follower_id', session.user.id).eq('following_id', profile.id);
+                isFollowing = false;
+              } else {
+                await client.from('follows').insert({ follower_id: session.user.id, following_id: profile.id });
+                isFollowing = true;
+              }
+              followBtn.textContent = isFollowing ? 'অনুসরণ করছেন' : 'অনুসরণ করুন';
+              await refreshCounts();
+            } finally {
+              followBtn.disabled = false;
+            }
+          });
+        }
       }
 
       // Writings query (user_id first, fallback to author_name if submissions has no user_id)
@@ -392,8 +413,11 @@
           client.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', profile.id),
           client.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', profile.id)
         ]);
-        document.getElementById('followersCount').textContent = (followers || 0).toLocaleString('bn-BD');
-        document.getElementById('followingCount').textContent = (following || 0).toLocaleString('bn-BD');
+        const followersBn = (followers || 0).toLocaleString('bn-BD');
+        const followingBn = (following || 0).toLocaleString('bn-BD');
+        document.getElementById('followersCount').textContent = followersBn;
+        document.getElementById('followingCount').textContent = followingBn;
+        if (followBtnCount) followBtnCount.textContent = followersBn;
       }
       await refreshCounts();
 
