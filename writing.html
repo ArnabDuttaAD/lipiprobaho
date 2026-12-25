@@ -192,6 +192,9 @@
 
         document.title = `${data.title || 'লেখনী'} — লিপিপ্রবাহ`;
 
+        db.rpc('increment_submission_views', { submission_id: data.id })
+          .then(() => {});
+        
         const dateText = data.created_at
           ? new Date(data.created_at).toLocaleDateString('bn-BD', {
               year: 'numeric',
