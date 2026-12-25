@@ -287,8 +287,8 @@
 
           <h1 class="text-2xl md:text-4xl font-bold text-amber-950 leading-snug mb-3">${escapeHtml(data.title || 'শিরোনামহীন')}</h1>
 
-          <div class="flex items-center justify-between gap-3 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
-            <div class="space-y-1">
+          <div class="flex items-center justify-between gap-4 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
+            <div class="space-y-1 min-w-0">
               <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
               <span id="copyFeedback" class="block text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
             </div>
@@ -297,7 +297,7 @@
                 src="${escapeHtml(authorAvatar)}"
                 alt="${escapeHtml(authorName)}"
                 onerror="this.onerror=null;this.src='assets/lipiprobaho-logo.png';"
-                class="h-12 w-12 rounded-full object-cover border border-amber-900/20 shadow-sm bg-stone-100"
+                class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover object-top border border-amber-900/20 shadow-sm bg-[#fdfbf7]"
               />
             </a>
           </div>
