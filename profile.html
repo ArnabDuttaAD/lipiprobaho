@@ -225,10 +225,10 @@
   <script>
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function getDb() {
@@ -508,11 +508,12 @@
         }
       }
 
-      // Writings query (user_id first, fallback to author_name if submissions has no user_id)
+      // Writings query (exclude archive items from personal author profile)
       let { data: writings, error: worksErr } = await client
         .from('submissions')
         .select('id, title, category, created_at, views_count')
         .eq('user_id', targetId)
+        .neq('category', 'আর্কাইভ')
         .in('status', ['approved', 'published'])
         .order('created_at', { ascending: false });
 
@@ -521,12 +522,13 @@
           .from('submissions')
           .select('id, title, category, created_at, views_count')
           .eq('author_name', profile.display_name)
+          .neq('category', 'আর্কাইভ')
           .in('status', ['approved', 'published'])
           .order('created_at', { ascending: false });
         writings = res.data || [];
       }
 
-      const items = writings || [];
+      const items = (writings || []).filter(w => (w.category || '').trim() !== 'আর্কাইভ');
       const totalReads = items.reduce((sum, w) => sum + (w.views_count || 0), 0);
       document.getElementById('totalReads').textContent = `${totalReads.toLocaleString('bn-BD')} জন পড়েছেন`;
       document.getElementById('writingsTabCount').textContent = items.length.toLocaleString('bn-BD');
