@@ -54,7 +54,7 @@
         সাহিত্য আর্কাইভ
       </h1>
       <p class="max-w-2xl text-sm sm:text-base text-stone-600 leading-relaxed">
-        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
+        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর পরিচিতি ও রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
       </p>
 
       <!-- Alphabet Index -->
@@ -71,6 +71,10 @@
         <button id="backToAuthorsBtn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition">
           ← সব লেখকের সূচিতে ফিরুন
         </button>
+      </div>
+      <div id="authorBioCard" class="hidden p-4 sm:p-5 rounded-2xl bg-[#fdfbf7] border border-amber-200/70 space-y-1">
+        <p id="authorSpanText" class="text-xs font-semibold text-amber-900"></p>
+        <p id="authorBioText" class="text-sm text-stone-700 leading-relaxed"></p>
       </div>
       <div id="authorGenreGroups" class="space-y-6"></div>
     </section>
@@ -99,10 +103,29 @@
       'ল', 'শ', 'ষ', 'স', 'হ'
     ];
 
+    const AUTHOR_META = {
+      'মাইকেল মধুসূদন দত্ত': {
+        span: '১৮২৪ – ১৮৭৩',
+        bio: 'বাংলা সাহিত্যে অমিত্রাক্ষর ছন্দ ও আধুনিক মহাকাব্যের প্রবর্তক। মেঘনাদবধ কাব্য ও শর্মিষ্ঠা তাঁর অমর কীর্তি।'
+      },
+      'রবীন্দ্রনাথ ঠাকুর': {
+        span: '১৮৬১ – ১৯৪১',
+        bio: 'কবি, ঔপন্যাসিক, নাট্যকার ও দার্শনিক; আধুনিক বাংলা সাহিত্য ও সংগীতের অন্যতম প্রধান রূপকার।'
+      },
+      'শরৎচন্দ্র চট্টোপাধ্যায়': {
+        span: '১৮৭৬ – ১৯৩৮',
+        bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার।'
+      },
+      'মৃত্যুঞ্জয় বিদ্যালঙ্কার': {
+        span: '১৭৬২ – ১৮১৯',
+        bio: 'ফোর্ট উইলিয়াম কলেজের পণ্ডিত ও বাংলা গদ্যসাহিত্যের অন্যতম আদি পথিকৃৎ।'
+      }
+    };
+
     const FALLBACK_ARCHIVE = [
       {
         id: 'sample-madhusudan-1',
-        title: 'মেঘনাদবধ কাব্য (প্রথম সর্গ — পরিচিতি)',
+        title: '[পদ্য] মেঘনাদবধ কাব্য (প্রথম সর্গ — পরিচিতি)',
         author_name: 'মাইকেল মধুসূদন দত্ত',
         category: 'আর্কাইভ',
         genre: 'পদ্য',
@@ -111,7 +134,7 @@
       },
       {
         id: 'sample-madhusudan-2',
-        title: 'শর্মিষ্ঠা',
+        title: '[নাটক] শর্মিষ্ঠা',
         author_name: 'মাইকেল মধুসূদন দত্ত',
         category: 'আর্কাইভ',
         genre: 'নাটক',
@@ -120,7 +143,7 @@
       },
       {
         id: 'sample-mrityunjay-1',
-        title: 'বত্রিশ পুত্তলিকার সিংহাসন',
+        title: '[গদ্য] বত্রিশ পুত্তলিকার সিংহাসন',
         author_name: 'মৃত্যুঞ্জয় বিদ্যালঙ্কার',
         category: 'আর্কাইভ',
         genre: 'গদ্য',
@@ -131,10 +154,10 @@
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function getDb() {
@@ -144,9 +167,8 @@
       return null;
     }
 
-    // Extract genre from optional prefix like "[নাটক] শিরোনাম" or fallback to category
     function parseGenreAndTitle(row) {
-      const rawTitle = String(row.title || 'শিরোনামহীন');
+      const rawTitle = String(row.title || 'শিরোনামহীন').trim();
       const match = rawTitle.match(/^\[(পদ্য|কবিতা|গদ্য|নাটক|গল্প|অণুগল্প|প্রবন্ধ|সংকলন)\]\s*(.+)$/);
       if (match) {
         return { genre: match[1], cleanTitle: match[2] };
@@ -157,18 +179,8 @@
 
     function getInitialLetter(name) {
       const trimmed = String(name || '').trim();
-      if (!trimmed) return 'অন্যান্য';
+      if (!trimmed) return 'অ';
       const first = trimmed[0];
-      if (first === 'আ') return 'আ';
-      if (first === 'ই') return 'ই';
-      if (first === 'ঈ') return 'ঈ';
-      if (first === 'উ') return 'উ';
-      if (first === 'ঊ') return 'ঊ';
-      if (first === 'ঋ') return 'ঋ';
-      if (first === 'এ') return 'এ';
-      if (first === 'ঐ') return 'ঐ';
-      if (first === 'ও') return 'ও';
-      if (first === 'ঔ') return 'ঔ';
       return BENGALI_LETTERS.includes(first) ? first : 'অ';
     }
 
@@ -265,12 +277,26 @@
       const detailSec = document.getElementById('authorDetailSection');
       const listSec = document.getElementById('authorsListSection');
       const nameEl = document.getElementById('selectedAuthorName');
+      const bioCard = document.getElementById('authorBioCard');
+      const spanEl = document.getElementById('authorSpanText');
+      const bioEl = document.getElementById('authorBioText');
       const groupsEl = document.getElementById('authorGenreGroups');
 
-      const author = authors.find((a) => a.name === authorName);
+      const cleanName = String(authorName || '').trim();
+      const author = authors.find((a) => a.name.trim() === cleanName);
+
       listSec.classList.add('hidden');
       detailSec.classList.remove('hidden');
-      nameEl.textContent = authorName;
+      nameEl.textContent = cleanName;
+
+      const meta = AUTHOR_META[cleanName];
+      if (meta) {
+        bioCard.classList.remove('hidden');
+        spanEl.textContent = `সময়কাল: ${meta.span}`;
+        bioEl.textContent = meta.bio;
+      } else {
+        bioCard.classList.add('hidden');
+      }
 
       if (!author || !author.works.length) {
         groupsEl.innerHTML = '<p class="text-sm text-stone-500">এই লেখকের কোনো আর্কাইভ রচনা পাওয়া যায়নি।</p>';
