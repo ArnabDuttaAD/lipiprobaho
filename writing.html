@@ -238,19 +238,49 @@
 
       const copyBtn = document.getElementById('copyLinkBtn');
       const copyFeedback = document.getElementById('copyFeedback');
+      const excerptLines = (data.content || data.body || '')
+        .trim()
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(0, 2)
+        .join('\n');
+      const shareText = [
+        `${data.title || 'শিরোনামহীন'} — ${data.author_name || 'অজ্ঞাত'}`,
+        excerptLines,
+        `পড়ুন লিপিপ্রবাহে: ${window.location.href}`
+      ].filter(Boolean).join('\n');
+
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
           try {
-            await navigator.clipboard.writeText(window.location.href);
+            if (navigator.share) {
+              await navigator.share({
+                title: `${data.title || 'লেখনী'} — লিপিপ্রবাহ`,
+                text: shareText,
+                url: window.location.href
+              });
+            } else {
+              await navigator.clipboard.writeText(shareText);
+            }
             if (copyFeedback) {
-              copyFeedback.textContent = 'লিংক কপি হয়েছে';
+              copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
               copyFeedback.classList.remove('hidden');
               setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
             }
           } catch {
-            if (copyFeedback) {
-              copyFeedback.textContent = 'অ্যাড্রেস বার থেকে লিংক কপি করুন';
-              copyFeedback.classList.remove('hidden');
+            try {
+              await navigator.clipboard.writeText(shareText);
+              if (copyFeedback) {
+                copyFeedback.textContent = 'শেয়ার টেক্সট কপি হয়েছে';
+                copyFeedback.classList.remove('hidden');
+                setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
+              }
+            } catch {
+              if (copyFeedback) {
+                copyFeedback.textContent = 'অ্যাড্রেস বার থেকে লিংক কপি করুন';
+                copyFeedback.classList.remove('hidden');
+              }
             }
           }
         });
