@@ -80,7 +80,7 @@
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-[#fdfbf7]/90 backdrop-blur border-b border-stone-200">
     <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="writings.html" class="text-sm font-medium text-amber-900 hover:text-amber-700 transition">
+      <a id="backLink" href="writings.html" class="text-sm font-medium text-amber-900 hover:text-amber-700 transition">
         ← আপনাদের লেখনীতে ফিরে যান
       </a>
       <a href="index.html" class="font-bold text-lg text-amber-950">লিপিপ্রবাহ</a>
@@ -177,6 +177,7 @@
 
     async function loadSingleWriting() {
       const container = document.getElementById('writingContainer');
+      const backLink = document.getElementById('backLink');
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
 
@@ -223,15 +224,24 @@
         const readMinutes = rawBody.trim() ? Math.max(1, Math.round(words / 160)) : 1;
         const toBengaliDigits = (num) =>
           String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
-        const isPoetry = /কবিতা|অণুকবিতা|আর্কাইভ/.test((data.category || '').trim());
-        const authorHref = data.user_id
-          ? `href="profile.html?id=${encodeURIComponent(data.user_id)}"`
-          : '';
+        const categoryText = (data.category || '').trim();
+        const isArchive = categoryText === 'আর্কাইভ';
+        const isPoetry = /কবিতা|অণুকবিতা|আর্কাইভ/.test(categoryText);
+        const authorName = (data.author_name || 'অজ্ঞাত').trim();
+
+        if (backLink && isArchive) {
+          backLink.href = `archive.html?author=${encodeURIComponent(authorName)}`;
+          backLink.textContent = '← সাহিত্য আর্কাইভে ফিরে যান';
+        }
+
+        const authorHref = isArchive
+          ? `href="archive.html?author=${encodeURIComponent(authorName)}"`
+          : (data.user_id ? `href="profile.html?id=${encodeURIComponent(data.user_id)}"` : '');
 
         container.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">${escapeHtml(data.category || 'অন্যান্য')}</span>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-medium">${escapeHtml(categoryText || 'অন্যান্য')}</span>
               ${dateText ? `<span>•</span><span>${escapeHtml(dateText)}</span>` : ''}
               <span>•</span>
               <span>আনুমানিক ${toBengaliDigits(readMinutes)} মিনিট পাঠ</span>
@@ -245,7 +255,7 @@
           <h1 class="text-2xl md:text-4xl font-bold text-amber-950 leading-snug mb-3">${escapeHtml(data.title || 'শিরোনামহীন')}</h1>
 
           <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-stone-500 pb-6 mb-8 border-b border-stone-200">
-            <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(data.author_name || 'অজ্ঞাত')}</a></span>
+            <span>লেখক: <a ${authorHref} class="font-semibold text-amber-950 hover:underline">${escapeHtml(authorName)}</a></span>
             <span id="copyFeedback" class="text-xs text-emerald-700 hidden">লিংক কপি হয়েছে</span>
           </div>
 
@@ -264,7 +274,7 @@
           .slice(0, 2)
           .join('\n');
         const shareText = [
-          `${data.title || 'শিরোনামহীন'} — ${data.author_name || 'অজ্ঞাত'}`,
+          `${data.title || 'শিরোনামহীন'} — ${authorName}`,
           excerptLines,
           `পড়ুন লিপিপ্রবাহে: ${window.location.href}`
         ].filter(Boolean).join('\n');
