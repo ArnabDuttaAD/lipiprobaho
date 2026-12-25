@@ -54,11 +54,68 @@
         সাহিত্য আর্কাইভ
       </h1>
       <p class="max-w-2xl text-sm sm:text-base text-stone-600 leading-relaxed">
-        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর ছবি, পরিচিতি ও রচনাগুলো পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
+        প্রথমে বর্ণমালার অক্ষর বেছে নিন, তারপর লেখকের নামে ক্লিক করলে তাঁর ছবি, পরিচিতি ও রচনাগুলো কবিতা, পদ্য, নাটক, গদ্য বা গল্পের মতো বিভাগে সাজানো দেখতে পাবেন।
       </p>
 
       <!-- Alphabet Index -->
       <div id="alphabetBar" class="pt-2 flex flex-wrap gap-1.5"></div>
+    </section>
+
+    <!-- Admin Author Manager (DB role === 'admin' only) -->
+    <section id="adminAuthorSection" class="hidden bg-white border border-amber-300/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+        <div>
+          <h2 class="font-display text-xl font-bold text-amber-950">আর্কাইভ লেখক ছবি ও পরিচিতি (অ্যাডমিন)</h2>
+          <p class="text-xs text-stone-500">যেকোনো আর্কাইভ লেখকের ছবি আপলোড ও জীবনী সরাসরি ডেটাবেসে সেভ করুন।</p>
+        </div>
+        <button id="adminAuthorToggle" type="button" class="px-4 py-2 rounded-xl bg-amber-950 text-white text-xs font-semibold hover:bg-amber-900 transition">
+          ফর্ম খুলুন / লুকান
+        </button>
+      </div>
+
+      <form id="adminAuthorForm" class="hidden space-y-4 pt-2">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">লেখকের নাম</label>
+            <input id="authorNameInput" list="archiveAuthorSuggestions" type="text" required placeholder="যেমন: মাইকেল মধুসূদন দত্ত" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <datalist id="archiveAuthorSuggestions"></datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">ছবি আপলোড করুন</label>
+            <input id="authorPortraitFile" type="file" accept="image/*" class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-amber-950 file:text-white file:font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">ছবির লিংক (ঐচ্ছিক URL)</label>
+            <input id="authorPortraitUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">সময়কাল</label>
+            <input id="authorSpanInput" type="text" placeholder="যেমন: ১৮২৪ – ১৮৭৩" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">জন্মস্থান</label>
+            <input id="authorBirthplaceInput" type="text" placeholder="যেমন: সাগরদাঁড়ি, যশোর" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">মৃত্যু</label>
+            <input id="authorDeathInput" type="text" placeholder="যেমন: ২৯ জুন ১৮৭৩ (কলকাতা)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-stone-600 mb-1">সমাধি</label>
+            <input id="authorBurialInput" type="text" placeholder="যেমন: লোয়ার সার্কুলার রোড সমাধিস্থল, কলকাতা" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">বিস্তারিত বিবরণ / জীবনী</label>
+          <textarea id="authorBioInput" rows="4" placeholder="লেখকের পরিচিতি ও সাহিত্যকর্ম সম্পর্কে লিখুন..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-900 text-white text-sm font-semibold hover:bg-amber-800 transition">
+            লেখক তথ্য সেভ করুন
+          </button>
+          <span id="adminAuthorStatus" class="text-xs text-stone-600"></span>
+        </div>
+      </form>
     </section>
 
     <!-- Author View (shown when ?author= is selected) -->
@@ -115,48 +172,48 @@
       'ল', 'শ', 'ষ', 'স', 'হ'
     ];
 
-    const AUTHOR_META = {
+    const FALLBACK_AUTHOR_META = {
       'মাইকেল মধুসূদন দত্ত': {
-        portrait: 'assets/authors/madhusudan.jpg',
+        portrait_url: 'assets/authors/madhusudan.jpg',
         span: '১৮২৪ – ১৮৭৩',
         birthplace: 'সাগরদাঁড়ি, যশোর',
         death: '২৯ জুন ১৮৭৩ (কলকাতা)',
         burial: 'লোয়ার সার্কুলার রোড সমাধিস্থল, কলকাতা',
-        bio: 'মাইকেল মধুসূদন দত্ত আধুনিক বাংলা সাহিত্যের অন্যতম প্রধান রূপকার। বাংলা কাব্যে অমিত্রাক্ষর ছন্দ প্রবর্তন করে তিনি মহাকাব্য, পত্রকাব্য ও নাটকের ধারায় যুগান্তর আনেন। মেঘনাদবধ কাব্য, বীরাঙ্গনা, শর্মিষ্ঠা ও প্রবাসজীবনে রচিত চতুর্দশপদী কবিতাগুলো বাংলা সাহিত্যের অমূল্য সম্পদ।'
+        bio: 'মাইকেল মধুসূদন দত্ত আধুনিক বাংলা সাহিত্যের অন্যতম প্রধান রূপকার। বাংলা কাব্যে অমিত্রাক্ষর ছন্দ প্রবর্তন করে তিনি মহাকাব্য, পত্রকাব্য ও নাটকের ধারায় যুগান্তর আনেন।'
       },
       'রবীন্দ্রনাথ ঠাকুর': {
-        portrait: 'assets/authors/rabindranath.jpg',
+        portrait_url: 'assets/authors/rabindranath.jpg',
         span: '১৮৬১ – ১৯৪১',
         birthplace: 'জোড়াসাঁকো, কলকাতা',
         death: '৭ আগস্ট ১৯৪১ (কলকাতা)',
         burial: 'নিমতলা মহাশ্মশান প্রাঙ্গণ, কলকাতা',
-        bio: 'কবি, ঔপন্যাসিক, নাট্যকার, প্রাবন্ধিক ও সংগীতস্রষ্টা। কবিতা, ছোটগল্প, উপন্যাস ও গানে বাংলা সাহিত্যকে বিশ্বদরবারে প্রতিষ্ঠিত করেছেন।'
+        bio: 'কবি, ঔপন্যাসিক, নাট্যকার, প্রাবন্ধিক ও সংগীতস্রষ্টা।'
       },
       'শরৎচন্দ্র চট্টোপাধ্যায়': {
-        portrait: 'assets/authors/sarat Chandra.jpg',
+        portrait_url: 'assets/authors/saratchandra.jpg',
         span: '১৮৭৬ – ১৯৩৮',
         birthplace: 'দেবানন্দপুর, হুগলি',
         death: '১৬ জানুয়ারি ১৯৩৮ (কলকাতা)',
         burial: 'কেওড়াতলা মহাশ্মশান, কলকাতা',
-        bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার। গ্রামীণ ও মধ্যবিত্ত সমাজের সূক্ষ্ম মনস্তত্ত্ব তাঁর রচনায় জীবন্ত হয়ে উঠেছে।'
+        bio: 'বাংলা কথাসাহিত্যের অত্যন্ত জনপ্রিয় ঔপন্যাসিক ও গল্পকার।'
       },
       'মৃত্যুঞ্জয় বিদ্যালঙ্কার': {
-        portrait: 'assets/authors/mrityunjay.jpg',
+        portrait_url: 'assets/authors/mrityunjay.jpg',
         span: '১৭৬২ – ১৮১৯',
         birthplace: 'মেদিনীপুর অঞ্চল',
         death: '১৮১৯ (কলকাতা)',
         burial: '—',
-        bio: 'ফোর্ট উইলিয়াম কলেজের পণ্ডিত ও বাংলা গদ্যসাহিত্যের অন্যতম আদি পথিকৃৎ। বত্রিশ পুত্তলিকার সিংহাসন ও প্রবোধচন্দ্রিকা তাঁর উল্লেখযোগ্য গ্রন্থ।'
+        bio: 'ফোর্ট উইলিয়াম কলেজের পণ্ডিত ও বাংলা গদ্যসাহিত্যের অন্যতম আদি পথিকৃৎ।'
       }
     };
 
     const FALLBACK_ARCHIVE = [
       {
         id: 'sample-madhusudan-1',
-        title: '[পদ্য] মেঘনাদবধ কাব্য (প্রথম সর্গ — পরিচিতি)',
+        title: '[কবিতা] মেঘনাদবধ কাব্য (প্রথম সর্গ — পরিচিতি)',
         author_name: 'মাইকেল মধুসূদন দত্ত',
         category: 'আর্কাইভ',
-        genre: 'পদ্য',
+        genre: 'কবিতা',
         year_label: '১৮৬১',
         excerpt: 'বাংলা অমিত্রাক্ষর ছন্দের যুগান্তকারী মহাকাব্য।'
       },
@@ -168,17 +225,10 @@
         genre: 'নাটক',
         year_label: '১৮৫৯',
         excerpt: 'আধুনিক বাংলা নাট্যধারার অন্যতম সূচনাকীর্তি।'
-      },
-      {
-        id: 'sample-mrityunjay-1',
-        title: '[গদ্য] বত্রিশ পুত্তলিকার সিংহাসন',
-        author_name: 'মৃত্যুঞ্জয় বিদ্যালঙ্কার',
-        category: 'আর্কাইভ',
-        genre: 'গদ্য',
-        year_label: '১৮০৮',
-        excerpt: 'প্রাচীন বাংলা গদ্যসাহিত্যের ঐতিহাসিক সংকলন।'
       }
     ];
+
+    let AUTHOR_META = { ...FALLBACK_AUTHOR_META };
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -201,8 +251,11 @@
       if (match) {
         return { genre: match[1], cleanTitle: match[2] };
       }
-      const genre = row.genre || (row.category && row.category !== 'আর্কাইভ' ? row.category : 'অন্যান্য সংকলন');
-      return { genre, cleanTitle: rawTitle };
+      if (row.genre) return { genre: row.genre, cleanTitle: rawTitle };
+      if (row.category && row.category !== 'আর্কাইভ') {
+        return { genre: row.category, cleanTitle: rawTitle };
+      }
+      return { genre: 'কবিতা', cleanTitle: rawTitle };
     }
 
     function getInitialLetter(name) {
@@ -210,6 +263,31 @@
       if (!trimmed) return 'অ';
       const first = trimmed[0];
       return BENGALI_LETTERS.includes(first) ? first : 'অ';
+    }
+
+    async function loadAuthorMetaFromDb() {
+      const client = getDb();
+      if (!client) return;
+
+      const { data, error } = await client
+        .from('archive_authors')
+        .select('name, portrait_url, span, birthplace, death, burial, bio');
+
+      if (!error && Array.isArray(data)) {
+        for (const row of data) {
+          const key = String(row.name || '').trim();
+          if (!key) continue;
+          AUTHOR_META[key] = {
+            ...(FALLBACK_AUTHOR_META[key] || {}),
+            portrait_url: row.portrait_url || FALLBACK_AUTHOR_META[key]?.portrait_url || '',
+            span: row.span ?? FALLBACK_AUTHOR_META[key]?.span ?? '',
+            birthplace: row.birthplace ?? FALLBACK_AUTHOR_META[key]?.birthplace ?? '',
+            death: row.death ?? FALLBACK_AUTHOR_META[key]?.death ?? '',
+            burial: row.burial ?? FALLBACK_AUTHOR_META[key]?.burial ?? '',
+            bio: row.bio ?? FALLBACK_AUTHOR_META[key]?.bio ?? ''
+          };
+        }
+      }
     }
 
     async function loadArchiveRows() {
@@ -291,7 +369,7 @@
       }
 
       grid.innerHTML = filtered.map((a) => {
-        const portrait = AUTHOR_META[a.name]?.portrait || 'assets/lipiprobaho-logo.png';
+        const portrait = AUTHOR_META[a.name]?.portrait_url || 'assets/lipiprobaho-logo.png';
         return `
           <a
             href="archive.html?author=${encodeURIComponent(a.name)}"
@@ -334,7 +412,7 @@
         portraitEl.onerror = null;
         portraitEl.src = 'assets/lipiprobaho-logo.png';
       };
-      portraitEl.src = meta.portrait || 'assets/lipiprobaho-logo.png';
+      portraitEl.src = meta.portrait_url || 'assets/lipiprobaho-logo.png';
 
       const metaRows = [
         meta.span ? ['সময়কাল', meta.span] : null,
@@ -369,24 +447,119 @@
             ${escapeHtml(genre)}
           </h3>
           <div class="space-y-2.5">
-            ${works.map((w) => {
-              const href = `writing.html?id=${encodeURIComponent(w.id)}`;
-              return `
-                <a href="${href}" class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="font-semibold text-amber-950">${escapeHtml(w.cleanTitle)}</span>
-                    ${w.year_label ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.year_label)}</span>` : ''}
-                  </div>
-                  ${w.excerpt ? `<p class="text-xs text-stone-600 mt-1.5">${escapeHtml(w.excerpt)}</p>` : ''}
-                </a>
-              `;
-            }).join('')}
+            ${works.map((w) => `
+              <a href="writing.html?id=${encodeURIComponent(w.id)}" class="block p-4 rounded-2xl bg-[#fdfbf7] border border-stone-200 hover:border-amber-800 transition">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-semibold text-amber-950">${escapeHtml(w.cleanTitle)}</span>
+                  ${w.year_label ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0">${escapeHtml(w.year_label)}</span>` : ''}
+                </div>
+                ${w.excerpt ? `<p class="text-xs text-stone-600 mt-1.5">${escapeHtml(w.excerpt)}</p>` : ''}
+              </a>
+            `).join('')}
           </div>
         </div>
       `).join('');
     }
 
+    function fillAdminAuthorForm(name) {
+      const cleanName = String(name || '').trim();
+      const meta = AUTHOR_META[cleanName] || {};
+      document.getElementById('authorNameInput').value = cleanName;
+      document.getElementById('authorPortraitUrl').value = meta.portrait_url || '';
+      document.getElementById('authorSpanInput').value = meta.span || '';
+      document.getElementById('authorBirthplaceInput').value = meta.birthplace || '';
+      document.getElementById('authorDeathInput').value = meta.death || '';
+      document.getElementById('authorBurialInput').value = meta.burial || '';
+      document.getElementById('authorBioInput').value = meta.bio || '';
+    }
+
+    async function setupAdminAuthorManager(client, authors, selectedAuthor) {
+      if (!client) return;
+      const { data: { session } } = await client.auth.getSession();
+      if (!session) return;
+
+      const { data: profile } = await client
+        .from('profiles')
+        .select('role')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (profile?.role !== 'admin') return;
+
+      const section = document.getElementById('adminAuthorSection');
+      const toggleBtn = document.getElementById('adminAuthorToggle');
+      const form = document.getElementById('adminAuthorForm');
+      const statusEl = document.getElementById('adminAuthorStatus');
+      const datalist = document.getElementById('archiveAuthorSuggestions');
+
+      section.classList.remove('hidden');
+      datalist.innerHTML = authors.map((a) => `<option value="${escapeHtml(a.name)}"></option>`).join('');
+
+      const initialName = selectedAuthor || authors[0]?.name || '';
+      if (initialName) fillAdminAuthorForm(initialName);
+
+      toggleBtn.addEventListener('click', () => form.classList.toggle('hidden'));
+
+      document.getElementById('authorNameInput').addEventListener('change', (e) => {
+        fillAdminAuthorForm(e.target.value);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('authorNameInput').value.trim();
+        if (!name) return;
+
+        statusEl.textContent = 'সেভ হচ্ছে...';
+        try {
+          let portraitUrl = document.getElementById('authorPortraitUrl').value.trim();
+          const file = document.getElementById('authorPortraitFile').files?.[0];
+
+          if (file) {
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const safeSlug = encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'));
+            const path = `archive-portraits/${safeSlug}-${Date.now()}.${ext}`;
+            const { error: upErr } = await client.storage
+              .from('profile-media')
+              .upload(path, file, { upsert: true });
+            if (upErr) throw upErr;
+            const { data: pub } = client.storage.from('profile-media').getPublicUrl(path);
+            portraitUrl = pub?.publicUrl || portraitUrl;
+          }
+
+          const payload = {
+            name,
+            portrait_url: portraitUrl,
+            span: document.getElementById('authorSpanInput').value.trim(),
+            birthplace: document.getElementById('authorBirthplaceInput').value.trim(),
+            death: document.getElementById('authorDeathInput').value.trim(),
+            burial: document.getElementById('authorBurialInput').value.trim(),
+            bio: document.getElementById('authorBioInput').value.trim(),
+            updated_at: new Date().toISOString()
+          };
+
+          const { error: dbErr } = await client
+            .from('archive_authors')
+            .upsert(payload, { onConflict: 'name' });
+          if (dbErr) throw dbErr;
+
+          AUTHOR_META[name] = payload;
+          statusEl.textContent = 'লেখকের ছবি ও তথ্য সেভ হয়েছে!';
+
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('author') === name) {
+            renderAuthorDetail(authors, name);
+          } else {
+            renderAuthorsList(authors, params.get('letter') || 'সব');
+          }
+        } catch (err) {
+          statusEl.textContent = 'সেভ হয়নি: ' + (err?.message || err);
+        }
+      });
+    }
+
     async function initArchivePage() {
+      const client = getDb();
+      await loadAuthorMetaFromDb();
       const { rows, fromDb } = await loadArchiveRows();
       const authors = groupByAuthor(rows);
 
@@ -420,6 +593,8 @@
       } else {
         renderAuthorsList(authors, activeLetter);
       }
+
+      await setupAdminAuthorManager(client, authors, selectedAuthor);
     }
 
     document.addEventListener('DOMContentLoaded', initArchivePage);
